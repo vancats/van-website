@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('pbz-collection-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+  <meta name="description" content="影之刃零武器、配件、药品与成就收集图鉴。">
+  <title>影之刃零 · 收集图鉴</title>
+  <style>
+    :root{color-scheme:dark;--bg:#121311;--panel:#1b1d1a;--panel2:#22251f;--line:#3b4038;--text:#ecece2;--muted:#a8aa9f;--gold:#d1b477;--red:#b95850}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+    body:before{content:"";position:absolute;inset:0 0 auto;height:480px;background:radial-gradient(ellipse at 82% -10%,#48302a 0,transparent 52%),radial-gradient(ellipse at 12% 8%,#2b322b 0,transparent 48%);pointer-events:none;opacity:.7}
+    .shell{position:relative;max-width:1460px;margin:auto;padding:0 28px 80px}
+    header{padding:54px 0 30px;border-bottom:1px solid var(--line)}
+    .header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.28em;font-weight:700}.title-row{display:flex;justify-content:space-between;align-items:end;gap:20px}
+    h1{font-size:clamp(32px,5vw,62px);line-height:1.14;letter-spacing:-.04em;margin:14px 0 12px;font-weight:750}h1 span{color:var(--gold)}
+    .intro{color:var(--muted);max-width:770px;font-size:15px;margin:0}.counts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+    .count{border:1px solid var(--line);background:#1d211c;padding:8px 13px;border-radius:3px;color:var(--muted);font-size:13px}.count strong{color:var(--text);font-size:18px;margin-right:6px}
+    .seal{width:96px;height:96px;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;transform:rotate(-8deg);font-size:22px;letter-spacing:.12em;font-weight:800;flex:none}
+    .toolbar{position:sticky;top:0;z-index:10;background:#121311ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:16px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:4px;padding:11px 14px;font:inherit;min-width:260px;flex:1;outline:none}
+    input[type=search]:focus{border-color:var(--gold)}button{font:inherit;cursor:pointer}.filters{display:flex;gap:6px;flex-wrap:wrap}
+    .filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 12px;border-radius:3px}.filter.active{border-color:var(--gold);background:#443a26;color:#f4e5c5}
+    section{padding-top:35px;scroll-margin-top:110px}.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:17px}.section-head h2{font-size:26px;letter-spacing:.03em;margin:0}.section-head small{color:var(--muted);font-size:13px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);background:var(--panel);border-radius:4px}
+    table{border-collapse:collapse;width:100%;min-width:1110px}th{position:sticky;top:0;background:#292d25;color:var(--gold);text-align:left;font-size:12px;letter-spacing:.08em;font-weight:700;padding:13px 15px;white-space:nowrap}
+    td{padding:14px 15px;border-top:1px solid #343831;vertical-align:top;font-size:13px;color:#d9dacf}tbody tr:nth-child(even){background:#1e211d}tbody tr:hover{background:#292d25}
+    .num{color:#777d71;width:35px}.weapon{min-width:185px;font-weight:700;color:var(--text)}.weapon small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:3px}.type{white-space:nowrap;color:var(--gold)}.desc{min-width:230px}.acquire,.temper{min-width:290px}.temper{color:#e5d6af}.note{color:var(--red);font-weight:700}
+    .check-line{display:flex;align-items:flex-start;gap:11px;cursor:pointer}.check-line span{min-width:0}.check-line input{appearance:none;flex:none;width:19px;height:19px;margin:1px 0 0;border:1px solid #747969;border-radius:3px;background:transparent;cursor:pointer}.check-line input:checked{background:var(--gold);border-color:var(--gold)}.check-line input:checked:after{content:"✓";color:#151611;font-weight:900;display:block;text-align:center;line-height:17px}.check-line input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.level-info{margin-top:8px;color:var(--muted);font-weight:400}.level-info summary{color:var(--gold);cursor:pointer}.level-info pre{white-space:pre-wrap;font:inherit;color:var(--text);min-width:250px}
+    .limit-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}.limit-text.expanded{display:block;-webkit-line-clamp:unset}.check-line .limit-text{flex:1}.more-button{display:block;margin:5px 0 0;padding:0;border:0;background:none;color:var(--gold);font:inherit;cursor:pointer}.more-button[hidden]{display:none}.chapter-row td{background:#292d25;color:var(--gold);font-weight:700;letter-spacing:.04em}
+    .empty{display:none;border:1px solid var(--line);padding:40px;text-align:center;color:var(--muted)}.meta{margin-top:38px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:13px}.meta a{color:var(--gold);text-decoration:none}.meta a:hover{text-decoration:underline}
+    .jump{display:flex;gap:16px;margin-top:24px}.jump a{color:var(--gold);text-decoration:none;border-bottom:1px solid #7c6d4a;padding-bottom:2px}.catalog-tabs{margin-top:28px}.category-filters{margin:0 0 17px}
+    .backup-actions,.status-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.status-row{margin-top:18px}.backup-actions{justify-content:flex-end;margin-left:auto;max-width:360px}.backup-actions span,.status-row>span{font-size:13px;color:var(--muted)}.backup-actions span{flex-basis:100%;text-align:right}.backup-actions span:empty{display:none}.backup-actions button{padding:7px 10px;flex:none}.risk-note{margin-top:7px;color:var(--muted);font-size:12px;font-weight:400}.risk-note summary{color:#e59f76;cursor:pointer}.risk-note a{color:var(--gold)}.parts{margin-top:10px;font-size:12px;color:var(--text)}.parts summary{color:var(--gold);cursor:pointer}.parts-list{display:grid;gap:6px;margin-top:8px}.parts-list label{display:flex;align-items:center;gap:8px;cursor:pointer}.parts-list input{accent-color:var(--gold)}.empty-row td{text-align:center;color:var(--muted);padding:24px}
+    @media(max-width:720px){.shell{padding:0 16px 60px}header{padding:35px 0 25px}.seal{display:none}.toolbar{position:static}.section-head{display:block}.section-head h2{font-size:23px}.section-head small{display:block;margin-top:3px}input[type=search]{min-width:100%}.filters{width:100%}.filter{flex:1}.table-wrap{margin:0 -16px;border-left:0;border-right:0;border-radius:0}table{min-width:950px}td{font-size:12px}}
+    /* Collection interface, inspired by magpie's restrained card-based design. */
+    :root{color-scheme:light;--bg:#fafafa;--panel:#fff;--panel2:#f1f1f2;--line:#e4e4e7;--text:#111112;--muted:#71717a;--gold:#34343a;--red:#a24740}
+    body{-webkit-font-smoothing:antialiased;line-height:1.6}body:before{display:none}
+    .shell{max-width:1440px;padding:0 32px 88px}
+    header{padding:28px 0 28px;border-color:var(--line)}
+    .header-top{align-items:center;min-height:40px}.eyebrow{font-size:12px;letter-spacing:.14em;color:#85858c}
+    .title-row{padding-top:56px;align-items:center}
+    h1{font-size:clamp(38px,5.2vw,64px);line-height:1.08;letter-spacing:-.035em;margin:0 0 18px;font-weight:700}h1 span{color:#85858c;margin-left:.16em}
+    .intro{font-size:17px;line-height:1.7;color:#4a4a50}
+    .seal{width:88px;height:88px;border:1px solid #e4e4e7;border-radius:20px;background:#fff;color:#85858c;transform:none;font-size:20px;box-shadow:0 12px 40px -24px #0003}
+    .catalog-tabs{margin-top:42px;gap:8px}.filter{background:transparent;border-color:var(--line);color:#4a4a50;border-radius:9px;padding:9px 15px;transition:background .15s,border-color .15s,color .15s}.filter:hover{border-color:#b8b8be;color:#111112}.filter.active{background:#111112;border-color:#111112;color:#fafafa}
+    .backup-actions button{background:#fff;color:#111112;border-color:var(--line);border-radius:8px}.backup-actions button:hover{background:#f1f1f2}
+    .counts{gap:12px;margin-top:22px}.count{background:#fff;border-color:var(--line);border-radius:12px;padding:13px 18px;min-width:190px;color:#71717a;box-shadow:0 1px 2px #00000008}.count strong{font-size:20px;color:#111112;margin-right:8px}
+    .jump{margin-top:22px}.jump a{color:#4a4a50;border-color:#d4d4d8}.jump a:hover{color:#111112;border-color:#111112}
+    .status-row{margin-top:20px}.status-row>span{color:#85858c}.status-row .filter,.category-filters .filter,.toolbar .filter{padding:7px 13px;font-size:13px}
+    .toolbar{background:#fafafaeF;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-color:var(--line);padding:16px 0}
+    input[type=search]{background:#fff;border-color:var(--line);border-radius:10px;padding:11px 15px;color:#111112}input[type=search]:focus{border-color:#85858c;box-shadow:0 0 0 3px #1111120c}
+    section{padding-top:42px}.section-head{align-items:baseline;margin-bottom:18px}.section-head h2{font-size:28px;letter-spacing:-.02em}.section-head small{color:#85858c}
+    section>p{color:#71717a;font-size:14px}section>p a{color:#34343a}
+    .table-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px #00000008,0 12px 40px -30px #0002}
+    th{background:#f8f8f9;color:#71717a;letter-spacing:.03em;padding:15px;font-size:12px}td{border-color:#eeeef0;color:#4a4a50;padding:17px 15px;line-height:1.65}tbody tr:nth-child(even){background:#fff}tbody tr:hover{background:#f8f8f9}
+    .weapon{color:#111112}.weapon small,.num{color:#85858c}.type{color:#4a4a50}.temper{color:#4a4a50}.note{color:#a24740}
+    .check-line input{border-color:#b8b8be;border-radius:5px;background:#fff}.check-line input:checked{background:#111112;border-color:#111112}.check-line input:checked:after{color:#fff}.check-line input:focus-visible{outline-color:#71717a}
+    .level-info summary,.more-button,.parts summary{color:#34343a}.level-info pre{color:#111112}.chapter-row td{background:#f4f4f5;color:#4a4a50}.risk-note summary{color:#a24740}.risk-note a,.meta a{color:#4a4a50}.parts-list input{accent-color:#111112}
+    .empty{border-radius:14px}.meta{color:#85858c}.meta a{text-decoration:underline;text-decoration-color:#d4d4d8;text-underline-offset:3px}
+    @media(max-width:720px){.shell{padding:0 16px 60px}header{padding:24px 0}.title-row{padding-top:42px}h1{font-size:38px}.intro{font-size:15px}.catalog-tabs{margin-top:30px}.counts{gap:8px}.count{min-width:0;flex:1 1 140px}.toolbar{position:static}.table-wrap{margin:0 -16px;border-radius:0}.backup-actions button{flex:none}.catalog-tabs .filter{flex:1}}
+    .theme-toggle{white-space:nowrap}.theme-toggle:focus-visible{outline:2px solid #85858c;outline-offset:3px}
+    :root[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0c;--panel:#161618;--panel2:#121214;--line:#26262a;--text:#f2f2f3;--muted:#a0a0a8;--gold:#d4d4d8;--red:#e49a91}
+    [data-theme="dark"] .eyebrow,[data-theme="dark"] h1 span,[data-theme="dark"] .num,[data-theme="dark"] .weapon small,[data-theme="dark"] .section-head small,[data-theme="dark"] .status-row>span,[data-theme="dark"] .meta{color:#94949d}
+    [data-theme="dark"] .intro,[data-theme="dark"] section>p,[data-theme="dark"] .count{color:#b3b3ba}
+    [data-theme="dark"] .seal,[data-theme="dark"] .count,[data-theme="dark"] .backup-actions button,[data-theme="dark"] input[type=search],[data-theme="dark"] .table-wrap{background:#161618;border-color:#26262a;color:#f2f2f3}
+    [data-theme="dark"] .seal{color:#a0a0a8}[data-theme="dark"] .count strong,[data-theme="dark"] .weapon{color:#f2f2f3}
+    [data-theme="dark"] .filter{color:#b3b3ba;border-color:#303035}[data-theme="dark"] .filter:hover,[data-theme="dark"] .backup-actions button:hover{background:#222226;color:#f2f2f3;border-color:#55555c}[data-theme="dark"] .filter.active{background:#f2f2f3;border-color:#f2f2f3;color:#0b0b0c}
+    [data-theme="dark"] .toolbar{background:#0b0b0cef}[data-theme="dark"] input[type=search]:focus{border-color:#85858c;box-shadow:0 0 0 3px #ffffff18}
+    [data-theme="dark"] th{background:#1d1d20;color:#a0a0a8}[data-theme="dark"] td{border-color:#29292d;color:#c7c7ce}[data-theme="dark"] tbody tr:nth-child(even){background:#161618}[data-theme="dark"] tbody tr:hover{background:#202023}
+    [data-theme="dark"] .chapter-row td{background:#222226;color:#d4d4d8}[data-theme="dark"] .type,[data-theme="dark"] .temper,[data-theme="dark"] .jump a,[data-theme="dark"] section>p a,[data-theme="dark"] .meta a,[data-theme="dark"] .risk-note a,[data-theme="dark"] .level-info summary,[data-theme="dark"] .more-button,[data-theme="dark"] .parts summary{color:#d4d4d8}
+    [data-theme="dark"] .jump a,[data-theme="dark"] .meta a{border-color:#55555c;text-decoration-color:#55555c}[data-theme="dark"] .level-info pre,[data-theme="dark"] .parts{color:#f2f2f3}[data-theme="dark"] .note,[data-theme="dark"] .risk-note summary{color:#e49a91}
+    [data-theme="dark"] .check-line input{background:#161618;border-color:#777780}[data-theme="dark"] .check-line input:checked{background:#f2f2f3;border-color:#f2f2f3}[data-theme="dark"] .check-line input:checked:after{color:#111112}[data-theme="dark"] .parts-list input{accent-color:#f2f2f3}
+
+    .fragment-region-summary{padding:12px 15px;border:1px solid var(--line);background:var(--panel);border-radius:10px;color:var(--muted);font-size:13px}.fragment-region-summary strong{color:var(--text)}
+    .task-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0}.task-tools input{min-width:240px}.task-list{display:grid;gap:12px}.task-group{margin:25px 0 3px;font-size:16px;color:var(--muted)}.task-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.task-card summary{cursor:pointer;font-weight:650}.task-title{display:flex;align-items:flex-start;gap:12px}.task-title>details{flex:1;min-width:0}.task-title .check-line{margin-top:2px}.task-meta{font-size:13px;color:var(--muted);margin:8px 0}.task-steps{display:grid;gap:10px;margin:16px 0}.task-step{display:flex;align-items:flex-start;gap:10px;font-size:14px}.task-step input{flex:none;margin-top:5px;accent-color:var(--text)}.task-step span{line-height:1.6}.task-card a{color:var(--gold)}.task-warning{color:var(--red);font-size:13px;line-height:1.6;margin:12px 0 0 31px}.task-warning strong{font-weight:700}.task-warning a{color:inherit;text-decoration:underline;text-underline-offset:3px}.task-note{color:var(--muted);font-size:13px}.task-card progress{display:block;width:100%;height:6px;accent-color:var(--text);margin-top:10px}.task-card .step-count{font-size:12px;color:var(--muted)}
+    .catalog-tabs{display:inline-flex;width:auto;max-width:100%;gap:4px;padding:5px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}.catalog-tabs .filter{border-color:transparent;padding:10px 20px;color:var(--muted);font-weight:600}.catalog-tabs .filter:hover{background:var(--panel);color:var(--text)}.catalog-tabs .filter.active,.catalog-tabs .filter.active:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+    .current-section{position:fixed;top:0;left:0;right:0;height:44px;z-index:30;display:flex;align-items:center;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .18s,transform .18s,visibility .18s;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 4px 18px #0000000a}.current-section.visible{visibility:visible;opacity:1;transform:translateY(0)}.current-section-inner{width:100%;max-width:1440px;margin:auto;padding:0 32px;color:var(--text);font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.current-section-label{color:var(--muted);font-weight:400;margin-right:10px}.section-bar-visible .toolbar{top:44px}.task-card{scroll-margin-top:60px}
+    @media(max-width:720px){.catalog-tabs{display:flex;width:100%;gap:2px}.catalog-tabs .filter{min-width:0;padding:9px 4px}.current-section-inner{padding:0 16px}}
+    @media(prefers-reduced-motion:reduce){.current-section{transition:none}}
+  </style>
+</head>
+<body>
+  <div class="current-section" id="current-section" aria-hidden="true"><div class="current-section-inner"><span class="current-section-label">当前位置</span><span id="current-section-name"></span></div></div>
+  <div class="shell">
+    <header>
+      <div class="header-top"><div class="eyebrow">PHANTOM BLADE ZERO · COLLECTION</div><div class="backup-actions"><button type="button" class="filter theme-toggle" id="theme-toggle" aria-label="切换到明亮模式">☀ 明亮模式</button><button type="button" class="filter" id="export-progress">导出进度</button><button type="button" class="filter" id="import-progress" title="导入会合并记录，备份中的同名记录优先。">导入进度</button><input id="import-file" type="file" accept=".json,application/json" hidden><span id="backup-status" role="status"></span></div></div>
+      <div class="title-row"><div><h1>影之刃零<span>收集图鉴</span></h1><p class="intro">查看武器、配件、药品和成就的收集线索，记录你的进度。</p></div></div>
+      <nav class="filters catalog-tabs" aria-label="图鉴分类"><button class="filter" data-tab="tasks">任务</button><button class="filter active" data-tab="weapons">武器</button><button class="filter" data-tab="accessories">配件</button><button class="filter" data-tab="medicine">药品</button><button class="filter" data-tab="amber">琥珀</button><button class="filter" data-tab="blackstone">黑石</button><button class="filter" data-tab="achievements">成就</button></nav>
+      <div class="counts" aria-live="polite"><div class="count"><strong id="main-progress">0 / 25</strong>主武器已获取</div><div class="count"><strong id="edge-progress">0 / 24</strong>影之武装已获取</div><div class="count"><strong id="material-progress">0 / 47</strong>铸魂道具已获取</div></div>
+      <div class="counts" id="accessory-counts" aria-live="polite" style="display:none"><div class="count"><strong id="accessory-progress">0 / 66</strong>配件已收集</div></div>
+      <div class="counts" id="medicine-counts" aria-live="polite" style="display:none"><div class="count"><strong id="medicine-progress">0 / 17</strong>药品已收集</div></div>
+      <div class="counts" id="amber-counts" aria-live="polite" style="display:none"><div class="count"><strong id="amber-progress">0 / 0</strong>杀气琥珀碎片已收集</div></div><div class="counts" id="stone-counts" aria-live="polite" style="display:none"><div class="count"><strong id="stone-progress">0 / 0</strong>黑石碎片已收集</div></div>
+      <div class="counts" id="achievement-counts" aria-live="polite" style="display:none"><div class="count"><strong id="achievement-progress">0 / 66</strong>成就已完成</div></div>
+      <div class="counts" id="task-counts" aria-live="polite" style="display:none"><div class="count"><strong id="task-progress">0 / 63</strong>任务已完成</div><div class="count"><strong id="task-step-progress">0 / 0</strong>步骤已完成</div></div>
+      <div class="status-row"><span>收集状态</span><div class="filters" id="status-filters" aria-label="收集状态筛选"></div></div>
+    </header>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="搜索武器、地点、首领或铸魂道具…" aria-label="搜索武器">
+      <div class="filters" aria-label="主武器类别筛选">
+        <button class="filter active" data-filter="全部">全部</button><button class="filter" data-filter="单手">单手</button><button class="filter" data-filter="双手">双手</button><button class="filter" data-filter="双持">双持</button>
+      </div>
+
+    </div>
+    <section id="main"><div class="section-head"><h2>主武器</h2><small>25 把 · 类别仅适用于此表</small></div><div class="table-wrap"><table><thead><tr><th>#</th><th>武器</th><th>获取方式</th><th>铸魂道具及获取方式</th><th>类别</th><th>特点</th></tr></thead><tbody id="main-body"></tbody></table></div></section>
+    <section id="edge"><div class="section-head"><h2>影之武装</h2><small>24 件 · 附带战斗与探索用途</small></div><div class="filters category-filters" aria-label="影之武装类别筛选"><button class="filter active" data-edge-filter="全部">全部</button><button class="filter" data-edge-filter="破坏">破坏</button><button class="filter" data-edge-filter="远程">远程</button><button class="filter" data-edge-filter="武学">武学</button><button class="filter" data-edge-filter="奇门">奇门</button><button class="filter" data-edge-filter="召唤">召唤</button></div><div class="table-wrap"><table><thead><tr><th>#</th><th>武器</th><th>获取方式</th><th>铸魂道具及获取方式</th><th>类别</th><th>特点与用途</th></tr></thead><tbody id="edge-body"></tbody></table></div></section>
+    <section id="accessories" hidden><div class="section-head"><h2>配件</h2><small>66 件 · 按获取地区顺序，部分需要回访</small></div><div class="filters category-filters" aria-label="配件类别筛选"><button class="filter active" data-accessory-filter="全部">全部</button><button class="filter" data-accessory-filter="攻击">攻击</button><button class="filter" data-accessory-filter="辅助">辅助</button><button class="filter" data-accessory-filter="生存">生存</button></div><div class="table-wrap"><table><thead><tr><th>#</th><th>配件</th><th>属性</th><th>获取方式</th><th>类别</th></tr></thead><tbody id="accessories-body"></tbody></table></div><div class="meta"><p>基础属性来自游戏资料库；39 件提供中文图文路线，其余提供区域或最近铃铛线索。<a href="https://www.gamersky.com/handbook/202610/2235544.shtml" target="_blank">查看中文图文攻略</a> · <a href="https://allthings.how/phantom-blade-zero-accessories-list/" target="_blank">查看区域线索来源</a></p></div></section>
+    <section id="medicine" hidden><div class="section-head"><h2>药品</h2><small>17 种 · 按获取地区顺序，部分需要回访</small></div><p>次数显示在对应属性中；悬停或点击“查看逐级属性”可查看已核实的等级数据。逐级数值按初始至 6 级整理，次数不含额外能力加成。<a href="https://wikily.gg/zh-cn/phantom-blade-zero/medicines" target="_blank" rel="noopener">资料来源</a></p><div class="table-wrap"><table><thead><tr><th>#</th><th>药品</th><th>初始属性</th><th>最终属性</th><th>获取方式</th><th>升级消耗</th></tr></thead><tbody id="medicine-body"></tbody></table></div></section>
+    <section id="fragments" hidden><div class="section-head"><h2 id="fragment-title">杀气琥珀碎片</h2><small>按地区整理 · 已收集置底</small></div><p>四块碎片可合成对应的完整物品：杀气琥珀用于提升杀气上限，黑石用于提升攻击能力。下方统计仅计算已列出的点位，并非游戏全部点位；部分位置及地区归属仍需核对。点位随版本可能变化，请以实际游戏为准。</p><p id="pangzhen-fragment-summary" class="fragment-region-summary"></p><div class="task-tools"><input id="fragment-search" type="search" placeholder="搜索地区、铃铛、地点或路线…" aria-label="搜索碎片"></div><div class="table-wrap"><table><thead><tr><th>#</th><th>碎片</th><th>获取地点及路线</th><th>类别</th></tr></thead><tbody id="fragment-body"></tbody></table></div><footer class="meta"><p>按可辨认的地图点位整理；部分攻略使用“上一处”描述，已保留相关参照，地区与章节不一定一一对应。参考：<a href="https://www.powerpyx.com/phantom-blade-zero-collectibles-guide-100-completion/" target="_blank" rel="noopener">PowerPyx 全区域收集路线</a> · <a href="https://www.powerpyx.com/phantom-blade-zero-mirage-estate-pangzhen-collectible-locations/" target="_blank" rel="noopener">戏梦山庄路线</a> · <a href="https://www.gamersky.com/handbook/202610/2235552.shtml" target="_blank" rel="noopener">游民星空黑石攻略</a> · <a href="https://www.gamersky.com/handbook/202610/2235549.shtml" target="_blank" rel="noopener">游民星空杀气琥珀攻略</a></p></footer></section>
+    <section id="achievements" hidden><div class="section-head"><h2>成就收集</h2><small>66 项 · 已完成置底</small></div><p>按成就类型筛选并勾选进度；清单包含剧情、首领和结局相关信息。资料参考 <a href="https://wiki.biligame.com/yingzhiren/%E9%9A%BE%E5%BA%A6%E4%B8%8E%E6%88%90%E5%B0%B1" target="_blank" rel="noopener">影之刃 WIKI 成就清单</a> 和 <a href="https://steamcommunity.com/achievements/4115450?l=schinese" target="_blank" rel="noopener">Steam 成就</a>。</p><div class="filters category-filters" aria-label="成就类别筛选"><button class="filter active" data-achievement-filter="全部">全部</button><button class="filter" data-achievement-filter="指定招式">指定招式</button><button class="filter" data-achievement-filter="战斗技巧">战斗技巧</button><button class="filter" data-achievement-filter="支线任务">支线任务</button><button class="filter" data-achievement-filter="主线进度">主线进度</button><button class="filter" data-achievement-filter="首领战">首领战</button><button class="filter" data-achievement-filter="养成与收集">养成与收集</button><button class="filter" data-achievement-filter="其他">其他</button></div><div class="table-wrap"><table><thead><tr><th>#</th><th>成就</th><th>完成条件</th><th>类别</th></tr></thead><tbody id="achievements-body"></tbody></table></div></section>
+    <section id="tasks" hidden><div class="section-head"><h2>任务攻略</h2><small>按下一步的已知地区整理 · 跨地区任务可能需要回访</small></div><p>有明确前置的步骤须先完成前置；可并行收集的目标可以自由勾选。跨地区任务随下一项未完成目标移动，地点不明时标为待确认。完成整项任务请另行勾选；标注“参考”或“待确认”的内容尚未充分核实，请以游戏任务日志为准。</p><div class="task-tools"><input id="task-search" type="search" placeholder="搜索任务、地点、人物或步骤…" aria-label="搜索任务"><div class="filters" id="task-types" aria-label="任务类型筛选"></div></div><div class="task-list" id="task-list"></div><footer class="meta"><p>名称与任务分类参考 <a href="https://wikily.gg/zh-cn/phantom-blade-zero/quests/" target="_blank" rel="noopener">任务资料库</a>；路线参考 <a href="https://www.gamersky.com/tools/guide-map/roadbooks/53" target="_blank" rel="noopener">游民星空中文全流程</a>、<a href="https://www.keengamer.com/articles/guides/phantom-blade-zero-all-33-tales-and-side-quests-walkthrough/" target="_blank" rel="noopener">支线流程</a>、<a href="https://allthings.how/phantom-blade-zero-side-quests/" target="_blank" rel="noopener">任务目标</a> 和 <a href="https://allthings.how/phantom-blade-zero-missables/" target="_blank" rel="noopener">易错过节点</a>。章节仅在能确认时标出，其他按相关地区排序。</p></footer></section>
+    <div id="empty" class="empty">没有匹配的武器，请换个关键词。</div>
+    <footer class="meta" id="weapon-meta"><p>「木制黑伤」暂无对应铸魂道具；「催心琵琶」通过任务修复为幻术琵琶。其他铸魂材料通常只对应一件装备。材料名称已按用户提供的实测目录校正；获取方式沿用此前资料整理。</p><p>资料：<a href="https://allthings.how/phantom-blade-zero-soul-tempering-materials/" target="_blank" rel="noopener">铸魂材料清单</a> · <a href="https://www.g2a.com/news/features/guide/all-weapons-phantom-blade-zero-where-you-get-them-minimal-spoilers/" target="_blank" rel="noopener">基础武器获取清单</a> · <a href="https://store.epicgames.com/news/phantom-blade-zero-phantom-edge-locations-guide" target="_blank" rel="noopener">影之武装区域攻略</a></p></footer>
+  </div>
+  <script>
+  (()=>{const root=document.documentElement,button=document.getElementById('theme-toggle'),meta=document.querySelector('meta[name="theme-color"]');function refresh(){const dark=root.dataset.theme==='dark';button.textContent=dark?'☀ 明亮模式':'☾ 暗夜模式';button.setAttribute('aria-label',dark?'切换到明亮模式':'切换到暗夜模式');meta.content=dark?'#0b0b0c':'#fafafa'}button.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('pbz-collection-theme',root.dataset.theme)}catch{}refresh()});refresh()})();
+  const main = [
+  ["木制黑伤 Wooden Sanguine","单手","木制练习刀，动作基础，能打出快速连斩。","序章教程使用。","无对应铸魂道具。"],
+  ["黑伤 Sanguine","单手","魂的标志性单手剑，打击感偏重，适合近距离连续进攻。","开局自带。","暗魔天堡面具：完成第五次龙柱挑战。铸魂后成为黑魔伤。"],
+  ["黑伤双刃 Sanguine Twin","双持","双持短刃，攻击速度快，适合快速连击。","悲泣溪谷瀑布附近，遇见玉儿后找武器架。","混沌双铁：收集「混沌残铁·之一」与「混沌残铁·之二」并合成，铸魂后成为绝影。"],
+  ["残钢刃 Jagged Steel","单手","锯齿旧刀，能累积流血，适合持续压制。","悲泣溪谷击败“痴狂暴徒：残钢”。","铁杀面具：击败囚山铁屠营地附近的蒙面敌人。"],
+  ["长形黑伤 Sanguine Reach","双手","双手长刃，攻击范围和伤害较高，适合横扫群敌。","悲泣溪谷前哨站 Forge 身后的武器架。","炎火之握：收集「炽热炎火」与「冷却的炎火之握」并合成，铸魂后成为炽刃。"],
+  ["红妆鬼斩 Scarlet Wraithblade","双手","重型大刀，可留下石蒜花限制敌人，并消耗其生命与杀气。","悲泣溪谷 Sha-Chi Tower 下方隐藏路线，击败华（Hua）。","绣花鞋：梅谷湖陆村浅滩码头附近清除红衣队敌人。"],
+  ["痴者残剑 The Fanatic’s Broken Blade","单手","饮酒后能放出飞剑远攻；基础形态的飞剑伤害会随距离下降。","赤红森林击败“剑痴”花千笑。","痴者执念：收集「残存的执念·执」与「残存的执念·痴」并合成，铸魂后成为痴者醉剑。"],
+  ["亡命斩马刀 Outlaw Warblade","双手","重型斩马刀，能吸血，也能消耗自身生命强化攻击。","赤红森林击败亡命徒景夜。","六道门缉拿令：梅谷湖歌楼码头附近拾取。"],
+  ["白蟒赤练 White Serpent & Crimson Viper","双持","一短一长两把剑，兼具近战连击和远程压制。","赤红森林路线末尾击败白赤练。","蛇的记忆：收集「蛇的响尾·赤」「蛇的毒囊·黑」「蛇胆·青」「蛇蜕·白」四件材料并合成。"],
+  ["天玄青铜剑 Tianxuan Bronze Sword","单手","破盾能力强，格挡稳定，偏防守反击。","陆村击败天璇派毕渊大师。","青铜精华：完成庞镇“剑与道”支线，在后街废弃铁匠铺的熔炉中取得。"],
+  ["妖锯 Fiend Saws","双持","双锯刃累积妖气，爆发后能打出强力攻击。","容易错过：收齐穆小葵五条缎带，解锁并完成额外战斗。","鞋跟加固零件：推进穆小葵相关剧情后，在赤红森林取得。"],
+  ["乱莺剑 Wild Oriole Sword","单手","轻快高速，连击可累积标记并打出剑气。","容易错过：完成穆小葵额外战斗后，在离开码头区域前拾取。","组织至高令牌：推进剧情后在赤红森林 Sha-Chi Tower 六层附近与穆小葵对话。铸魂后成为天邈·乱莺。"],
+  ["破军 Armybreaker","双手","宽刃长柄刀，适合冲锋破阵和破防。","庞镇集市附近击败精英影卫“破骑者”。","合金钢片：心池渡口铃铛附近拾取。"],
+  ["别离残钩 Parting Hooks","双持","双钩可架势反击，擅长破盾。","庞镇东北码头仓库击败精英影卫“索命者”。","离别悲歌：赤红森林思念崖一带的隐藏拾取物，需进入崖下区域。"],
+  ["灵蛇软剑 Soft Snake Sword","单手","柔韧如鞭，可化解或弹开攻击，适合防守反击。","天命营地击败“软剑”吴冷霜。","舞者丝带：庞镇集市上方区域拾取，与“名角”支线相关。"],
+  ["白山风雷剑 Baishan Stormswords","双持","风、雷双剑分别累积属性，合击后触发更强元素攻击。","天命营地训练场击败剑傀儡玉璧。","白山派头带：曾帮助陆解元后，在 Mount Soulrend 巨人巢穴附近由他赠予。"],
+  ["天煞双钺 Sundering Dual Axes","双持","双钺连击累积煞气，蓄满后强化攻击并可投掷飞斧。","梅谷湖白蛇宅击败精英影卫“穿心者”。","锋锐乌金：后期进入赤红森林 Sha-Chi Tower 下层的宝箱。"],
+  ["白影 Whiteshadow","双手","冰系长刃，累积寒气后可冻结敌人。","收齐四枚侍从面具，进入梅谷湖西侧隐藏区域并击败冰霜刀客。","男孩全套旧衣物：在梅谷湖收集帽子、上衣、鞋和裤子四件，组合后使用。"],
+  ["荡寇凶刃 Juggernaut","双手","格挡和弹反累积红刃，再以重击释放高伤害攻击。","囚山击败巨刀统领毕锋。","复原的宝鼎：在囚山收集三块祭鼎碎片并组合。"],
+  ["玉双环 Seamless Death","双持","双环刃可投掷追踪敌人，也能借招式闪避和拉开距离。","囚山夫人祠附近击败玉面者。","郎君的玉面：Mirage Estate 区域取得。"],
+  ["刺骨混沌 Freezing Chaos","单手","可切换不同形态，运用冰冻、强力斩击和黑焰异常效果。","后期返回赤红森林，完成“三重威胁”路线并击败扭曲傀儡玉从。","最初的混沌容器：心池渡口铃铛附近拾取。"],
+  ["偃月刀 Crescent Blade","双手","大范围横斩纵劈；蓄力进入青龙形态后强化重击与终结技。","Mirage Estate 训练场附近击败偃月刀傀儡玉鼎。","忠义英雄像：完成“断裂的心印”支线，向友善影卫交付原石后取得。"],
+  ["断肢锯 Bonesaw","双手","锯齿重刃，破盾能力很强，适合压制失去防御的敌人。","Mount Soulrend 巨人巢穴击败“粉碎者”和“锯者”。","工匠的工具组：Mount Soulrend 山神庙铃铛附近宝箱。"],
+  ["圣母邪扇 The Lady’s Fan","双持","骨扇能运用冰、火、雷与混沌属性。","Mount Soulrend 后期剧情中击败孟华。","圣母头冠：击败孟华后获得。"],
+  ["紫冥剑 Aureate","单手","纯金长剑，可召唤黄金剑气和飞剑，兼具近战、远攻与剑阵效果。","达成真结局路线，进入金色传送门并击败左上。","破碎龙体：通关末段、完成孟华及最终战后取得。"],
+];
+const edge = [
+  ["巨凶斧 Dread Axe","重型巨斧，擅长破盾、破甲，也能斩断铁链。","悲泣溪谷击败斧老大彭猛。","义结金兰之歃血刀：完成“四凶斧”支线，在庞镇见识之子处领取。" ,"破坏"],
+  ["羽弓 Feather Bow","蓄力远射，对满血敌人有效，也能射落部分悬挂物。","完成悲泣溪谷前哨站老弓手的“清剿教派”任务。","强韧弓弦：陆村黑蛇宅的宝箱，先用烈焰狮头烧开藤蔓。" ,"远程"],
+  ["追命锁镰 Hunter’s Chain Sickle","中远距离多段攻击，可钩住锚点跨越沟壑或攀高。","悲泣溪谷击败章节首领“猎人”。","超合金镰头：悲泣溪谷赤红庄园，击败傀儡拾荒者及寒随。" ,"武学"],
+  ["妙手飞刀 Flying Dagger","快速、精准的投掷飞刀，可搭配毒素效果。","完成张妙手在赤红森林的遗物收集委托。","妙手心经：与张妙手交易 Mirage Estate 宝物，或在庞镇藏身处购买。" ,"远程"],
+  ["铁拳套 Iron Gauntlets","近身连拳，擅长破盾、破石肤，还能暂时提高主武器伤害。","赤红森林击败“铁手”Iron Fever。","灭世拳心：收集「拳心碎片·核」与「拳心碎片·壳」并合成。" ,"武学"],
+  ["拙壁盾 Bastion","举盾吸收攻击并以冲击波反击；可挡箭矢机关。","陆村击败守门人卓弼。","戍边旗帜：陆村蓝少主藏身处附近，砸开地板进入下层宝箱。" ,"奇门"],
+  ["苦叶寺珠串 Kuye Temple Prayer Beads","召唤三名铜人僧侣助战。","陆村击败枯叶寺毕海大师。","苦叶寺经卷：完成“剑与道”支线，回幻鬼酒馆向毕地道人领取。" ,"召唤"],
+  ["操偶铃铛 Puppeteer’s Bell","摇铃召唤傀儡参战。","收齐陆村记忆花，进入隐藏区域并击败傀儡师黄昏。","梦差的丝线残余：Mount Soulrend 击败孟华后取得；铸魂后成为深渊铃铛。" ,"召唤"],
+  ["催心琵琶 Heartrend Pipa","弹奏音刃攻击，也能削减敌人杀气；后续可通过任务修复。","陆村击败三号乐师傀儡玉赞。","无普通铸魂道具；完成琵琶零件任务，找 Myst 修复为幻术琵琶。" ,"奇门"],
+  ["火流星 Fire Meteor","双流星锤释放磷火，适合打群敌和施加燃烧效果。","庞镇击败“烈焰”Blaze。","长明灯火：梅谷湖西侧水域的码头附近拾取。" ,"武学"],
+  ["贪狼 Wolfjaw","尖刺重锤，攻击能吸取部分敌人生命。","庞镇击败堕落将军吴玄。","戍边诗集：陆村通往庞镇的隐藏通道附近，炸开墙壁取得。" ,"破坏"],
+  ["游龙头 You Loong’s Deluge","水炮使敌人更易受冰、雷攻击，也能扑灭环境火焰。","庞镇击败游龙。","强力水泵：梅谷湖黑水海盗码头击败发狂的游龙。" ,"奇门"],
+  ["雷霆枪 Thunder Spear","雷电长枪，连续攻击可触发雷击和麻痹。","庞镇击败长虹。","雷霆电核：修复幻术琵琶后驱散庞镇剧场的雾，打开宝箱。" ,"武学"],
+  ["烈焰狮头 Flaming Mane","舞狮头喷火，也能烧开挡路藤蔓。","庞镇击败舞狮宗师并完成后续短流程。","烈焰的训练狮头：庞镇舞狮堂内探索取得。" ,"奇门"],
+  ["黄金火铳 Goldblaze","远程火铳，适合射击敌人和远处目标。","完成张妙手在庞镇的遗物收集委托。","养护机油：完成张妙手各处藏身点的宝物交易，在最后一处取得。" ,"远程"],
+  ["长柄金瓜 Bashpole","重型长柄锤，破盾能力强，也能砸开薄弱地板。","天命营地击败铜锤客万钧。","鸽饲料：后期用虎炮炸开悲泣溪谷龙柱附近的薄弱墙壁，在屋内宝箱取得。" ,"破坏"],
+  ["剑客召集令 Swordsman’s Summon","召唤剑士协助作战，制造额外攻击压力。","天命营地完成首席弟子相关首领战。","不灭侠胆：庞镇相关支线取得。" ,"召唤"],
+  ["游龙叉 Loong Trident","可投掷远攻，在水中也能攻击；对满血敌人伤害较高。","梅谷湖黑水海盗码头击败游龙。","水行帮规：梅谷村东码头驱散幻雾后的宝箱。" ,"远程"],
+  ["独眼弓 One-Eyed Bow","发射异界死光的远程弓。","梅谷湖东侧岛屿击败独眼弓手。","洞察之眼：玉儿灵魂遭遇战第三场的奖励。" ,"远程"],
+  ["泥头车 War Wagon","驾驶战车冲撞敌阵，也能快速穿越地图。","完成老庚支线，最后在梅谷湖冰岸取得。","老旧的木制梳子：完成老庚任务后，在梅谷湖冰岸与战车一并取得。" ,"破坏"],
+  ["墨血无痕 Ink Cut","以气御剑，能在中距离发动飞剑连击。","囚山完成“英雄哀歌”支线。","朴素的剑穗：天命营地墨玑衣冠冢附近拾取。" ,"武学"],
+  ["血滴子 Flying Guillotine","大型刃轮，可破盾、攻击或处决敌人，也能操作机关。","囚山夫人祠击败黄星。","强化电锯：击败黄星后，用血滴子操作墨玑旧居机关，进入地下室取得。" ,"奇门"],
+  ["虚空华扇 Inanis’ Radiant Fan","展开庇护区域，逐渐恢复生命与杀气。","击败黄星后探索夫人祠深处，完成与 Inanis 相关的互动。","紫金之花：后期在幻境中由 Inanis 赠予。" ,"召唤"],
+  ["虎炮 Tiger Cannon","威力强大的手炮，可炸开部分石墙和冰障。","Mirage Estate 的 Perfect Vessel Pond 附近击败炮手首领。","金色弹药：梅谷湖岸边，用虎炮炸开薄弱墙壁后拾取。" ,"破坏"],
+];
+    const search=document.querySelector('#search'),filters=[...document.querySelectorAll('[data-filter]')];
+    let filter='全部',edgeFilter='全部',accessoryFilter='全部',activeTab='weapons';
+    const statusByTab={weapons:'全部',accessories:'全部',medicine:'全部',amber:'全部',blackstone:'全部',achievements:'全部',tasks:'全部'};
+    const missableInfo={
+      '妖锯':['乘电梯挑战沐小葵前，先完成少主异闻并收齐五条丝带，才能进入额外战斗。','https://www.gamersky.com/handbook/202610/2238132_7.shtml'],
+      '乱莺剑':['击败沐小葵后，离开前在码头拾取；攻略称离开后电梯损坏，其他资料说法不一。','https://www.gamersky.com/handbook/202610/2238132_7.shtml'],
+      '坚岩护腕':['按攻略先与驿站受惊弟子对话，并在击败白赤练前到斧老大关押处的坟包拾取。','https://kungfupunk.com/zh-hans/accessories'],
+      '香薰药盒':['奖励关联「见习医师」；攻略建议在击败荆野前完成并交付。','https://phantombladezerobuilds.com/zh-cn/side-tales/'],
+      '静心小葫芦':['奖励关联「救死扶伤」；攻略建议在击败白赤练前完成。','https://phantombladezerobuilds.com/zh-cn/side-tales/'],
+      '杏林有继':['「见习医师」建议在击败荆野前交付，「救死扶伤」在击败白赤练前完成；另需完成「血肉花」。','https://phantombladezerobuilds.com/zh-cn/side-tales/'],
+      '白山遗烈':['攻略建议在白赤练前接取「白山秘闻」，在大校场首领战前完成花中遗体步骤。','https://phantombladezerobuilds.com/zh-cn/side-tales/secrets-of-the-baishan-sect/'],
+      '白首不相离':['「归途」被攻略标为可能错过；陆家村隧道打开后及时回去找老根头，确切截止节点尚未确认。','https://phantombladezerobuilds.com/zh-cn/side-tales/'],
+      '浪子侠心':['「兰家大少」被攻略标为可能错过；陆家村隧道打开后及时与兰公子对话，确切截止节点尚未确认。','https://phantombladezerobuilds.com/zh-cn/side-tales/'],
+      '鬼斩客':['攻略建议在离开悲泣溪谷前先完成「隔绝楔子」的第一阶段。','https://phantombladezerobuilds.com/zh-cn/side-tales/'],
+      '禁法湖底沉':['攻略建议在进入戏梦山庄前检查并完成「湖心秘密」；不同资料对是否会错过有分歧。','https://phantombladezerobuilds.com/zh-cn/side-tales/']
+    };
+    function addMissable(host,name){const info=missableInfo[name];if(!info)return;const details=document.createElement('details');details.className='risk-note';const summary=document.createElement('summary');summary.textContent='易错过';const text=document.createElement('span');text.textContent=info[0]+' ';const link=document.createElement('a');link.href=info[1];link.target='_blank';link.rel='noopener';link.textContent='查看来源';details.append(summary,text,link);host.append(details)}
+    const saved=()=>{try{const data=JSON.parse(localStorage.getItem('pbz-arsenal-owned')||'{}');if(data&&typeof data==='object')return data}catch{}try{if(location.hash.startsWith('#owned=')){const data=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));if(data&&typeof data==='object')return data}}catch{}return {}};
+    let owned=saved();
+    function persistOwned(){try{localStorage.setItem('pbz-arsenal-owned',JSON.stringify(owned));return true}catch{document.querySelector('#backup-status').textContent='当前页面无法自动保存，请导出进度备份。';return false}}
+    function limitText(element,value,host){
+      element.className='limit-text';element.textContent=value;
+      const button=document.createElement('button');button.type='button';button.className='more-button';button.textContent='更多';button.hidden=true;button.setAttribute('aria-expanded','false');
+      element._moreButton=button;button.addEventListener('click',()=>{const expanded=element.classList.toggle('expanded');button.textContent=expanded?'收起':'更多';button.setAttribute('aria-expanded',String(expanded))});host.append(button);
+    }
+    function updateClamps(){document.querySelectorAll('.limit-text').forEach(element=>{if(!element.getClientRects().length||element.classList.contains('expanded'))return;element._moreButton.hidden=element.scrollHeight<=element.clientHeight+1})}
+    function scheduleClamps(){requestAnimationFrame(updateClamps)}
+    function cell(tr,value,className){const td=document.createElement('td');td.className=className||'';tr.append(td);if(value&&['desc','acquire','temper'].includes(className)){const text=document.createElement('div');td.append(text);limitText(text,value,td)}else td.textContent=value;return td}
+    function acquisitionCell(tr,value,key,label,unavailable=false){const td=cell(tr,'',label==='武器'?'acquire':'temper');if(unavailable){const text=document.createElement('div');td.append(text);limitText(text,value,td);return}const line=document.createElement('label');line.className='check-line';const check=document.createElement('input');check.type='checkbox';check.checked=!!owned[key];check.setAttribute('aria-label','标记'+label+'已获取：'+key.split(':').slice(1).join(':'));check.addEventListener('change',()=>{owned[key]=check.checked;persistOwned();render()});const detail=document.createElement('span');line.append(check,detail);td.append(line);limitText(detail,value,td)}
+    function hasWeaponMaterial(row,isMain){const material=row[isMain?4:3];return !material.startsWith('无对应铸魂道具')&&!material.startsWith('无普通铸魂道具')}
+    function weaponComplete(row,isMain){const key=(isMain?'m:':'e:')+row[0];return !!owned[key]&&(!hasWeaponMaterial(row,isMain)||!!owned['t:'+key])}
+    function weaponMatchesStatus(row,isMain){const key=(isMain?'m:':'e:')+row[0],status=statusByTab.weapons;if(status==='未完成')return !weaponComplete(row,isMain);if(status==='缺武器')return !owned[key];if(status==='缺铸魂道具')return hasWeaponMaterial(row,isMain)&&!owned['t:'+key];if(status==='已完成')return weaponComplete(row,isMain);if(status==='易错过')return !!missableInfo[row[0].split(' ')[0]];return true}
+    function referenceMatchesStatus(tab,collected,row){const status=statusByTab[tab];if(status==='全部')return true;if(status==='易错过')return !!missableInfo[row[0]];return (status==='未收集'||status==='未完成')?!collected:collected}
+    function emptyTable(body,colspan){const tr=document.createElement('tr');tr.className='empty-row';const td=document.createElement('td');td.colSpan=colspan;td.textContent='没有符合条件的条目';tr.append(td);body.append(tr)}
+    function renderList(list,id,isMain){
+      const body=document.querySelector(id);body.replaceChildren();let visible=0;
+      list.map((row,index)=>({row,index})).sort((a,b)=>Number(weaponComplete(a.row,isMain))-Number(weaponComplete(b.row,isMain))||a.index-b.index).forEach(({row})=>{
+        if(isMain&&filter!=='全部'&&row[1]!==filter)return;
+        if(!isMain&&edgeFilter!=='全部'&&row[4]!==edgeFilter)return;
+        if(!weaponMatchesStatus(row,isMain))return;
+        if(search.value.trim()&&!row.join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))return;
+        visible++;const tr=document.createElement('tr');cell(tr,String(visible),'num');
+        const parts=row[0].match(/^(.*?) ([A-Z][A-Za-z’' -]*(?:& [A-Za-z ]+)?)$/);
+        const weapon=cell(tr,parts?parts[1]:row[0],'weapon');if(parts){const en=document.createElement('small');en.textContent=parts[2];weapon.append(en)}addMissable(weapon,parts?parts[1]:row[0].split(' ')[0]);
+        const key=(isMain?'m:':'e:')+row[0],material=row[isMain?4:3];acquisitionCell(tr,row[isMain?3:2],key,'武器');acquisitionCell(tr,material,'t:'+key,'铸魂道具',material.startsWith('无对应铸魂道具')||material.startsWith('无普通铸魂道具'));
+        cell(tr,isMain?row[1]:row[4],'type');cell(tr,row[isMain?2:1],'desc');
+        body.append(tr)
+      });
+      if(!visible)emptyTable(body,6);return visible;
+    }
+    function updateProgress(){const count=(list,prefix)=>list.filter(row=>owned[prefix+row[0]]).length;document.querySelector('#main-progress').textContent=count(main,'m:')+' / '+main.length;document.querySelector('#edge-progress').textContent=count(edge,'e:')+' / '+edge.length;document.querySelector('#material-progress').textContent=count(main,'t:m:')+count(edge,'t:e:')+' / 47'}
+    function render(){renderList(main,'#main-body',true);renderList(edge,'#edge-body',false);document.querySelector('#empty').style.display='none';document.querySelector('#main').style.display=activeTab==='weapons'?'':'none';document.querySelector('#edge').style.display=activeTab==='weapons'?'':'none';updateProgress();scheduleClamps()}
+    filters.forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===btn));render()}));
+    search.addEventListener('input',render);render();
+
+    const accessoriesData=[["万杀巧锁", "攻击", "处于破防状态的敌人可被处决的生命值+5%，且处决敌人后，对敌人的伤害+5%，可叠加2层，每层持续10秒。", "梅谷湖，梅谷村东码头附近。"], ["人偶木心", "辅助", "召唤物的在场时长+25%。", "完成任务【人偶木心】获得此饰品，【陆家村】地图【幽蓝萤火之庙】铃铛左侧，有个站在神龛前念诗的人偶女子。 和她对话几次即可触发该任务。 【陆家村】地图【机关巨怪残骸】铃铛点，进入前方房屋内，从箭头所示缺口跳到底部。 来到外面左拐，通过红圈处的绳索滑到下方院子。 从房顶跳下去，与箭头所示的院门互动，触发剧情进入院子。 与坐在稻草上的【哭天抢地的书生】对话，将书信交给他，他会落荒而逃。 传送到【梯田】，追踪这个任务并在屏幕上长按提示键，走到指引处找到书生的尸体。 获得书籍【歌女人偶的书信（江湖异闻线索）】。 回到【幽蓝萤火之庙】，接取任务的人偶处获得饰品【人偶木心】，完成此任务。"], ["凝血符", "生存", "自身流血概率-50%，自身大出血的积累速度-50%。", "推进【庞镇】剧情来到【后街牌坊】，沿着楼梯走到顶部触发与【堕落将军-武轩】的战斗。 战后右拐，沿着左侧的楼梯向上走，尽头激活【后街乘凉处】。 沿着【后街乘凉处】旁的楼梯往上走，穿过一条狭窄小巷走到头，通过左侧木板跳到高处，走到房屋内部爬梯子到上一层。 肃清敌人后，沿着对面小道走进小巷，击败小巷的所有怪物走到尽头，开启宝箱获得这个饰品。"], ["刽子手头巾", "辅助", "处决敌人后，切换主武器冷却时间-1秒。", "戏梦山庄，校场附近宝箱。"], ["力士神像", "攻击", "“破坏”类影之武装额外消耗1暗源，伤害+75%。", "收集四个碎片自动合成。头：正道大营「夕阳小径」出发，开阔区域的残破神像前拾取。臂：「栈道入口」穿过洞穴，乘电梯到上层，前往「栈道眺望台」并下行，跳至平台后过木桥，在神像前拾取。躯：击败万钧后，从「大营正门」砸开地板进入大营，前往「通往校场的路」，下到开阔区域进入大厅，在左侧桌上拾取。腿：从同一大厅上二楼，走木桥并经过「白山派的覆灭之路」抵达「幽禁之地」，击败乌冷霜后在场地左侧大树前拾取。"], ["反击护腕", "攻击", "在完美格挡之后2秒内，对敌人的伤害+20%。", "第一次龙柱挑战奖励。"], ["古甲残片", "生存", "生命值越高，获得的伤害减免越高，生命值全满时伤害减免为20%。", "从【溪谷平原入口】开始，进入营地外门下去左拐，贴着左墙穿过一道建筑门进入洞窟。 左墙看见一个发红光的笼子，与其互动得知这里可以被自爆怪炸开。 尽头右拐会有个自爆怪，引它来到红光笼子处等爆炸，拐进里面坐电梯到底。 底部房屋左侧的金光点，拾取可获得该饰品。"], ["同心双鱼佩", "攻击", "自身杀气越少，造成的伤害越高，最多+20%。", "正道大营，塔后出口附近。"], ["坚岩护腕", "生存", "自身未处于破防状态时受到伤害-15%。", "推进游戏流程来到【驿站】，这里只有一条路，走到路上直到右侧看见一个老乞丐，右拐。 进入右侧房屋内找到一个害怕的弟子，与他对话。 然后去击败BOSS【斧老大】，回到再次和这个NPC对话一次。 推进剧情流程到【斧老大关押处】，铃铛位置进入箭头所示小路。 尽头与地面坟地互动，获得这个饰品。"], ["妙手千钧", "攻击", "双手类主武器伤害+10%。", "在妙手小张处购买获得。"], ["妙手在握", "攻击", "单手类主武器伤害+10%。", "【血色森林】地图激活【挂笼小道】铃铛后，走不远就会看到被挂到半空的“妙手小张”。 悬崖边继续沿路走，跟随箭头进入右侧洞穴，岔路口右拐往上走到外面。 与机关互动，把妙手小张放下来，沿着边缘跳到底部，和笼子互动把妙手小张放出来，触发任务【狡兔三窟】。 推进剧情来到【飞贼营地】，中间左拐爬飞贼旁边的高台，走到头再次找到【妙手小张】，对话获得饰品【妙手在握】。"], ["妙手连环", "攻击", "双持类主武器伤害+10%。", "在妙手小张处购买获得。"], ["屏息绑带", "辅助", "脚步和暗杀造成的声音-50%。", "【血色森林】地图，激活【亡命徒陷阱】的路口右拐，击败骑马的敌人再次左拐。 击败远处烤火的敌人，获得书籍【飞贼“滑溜手”的血书】并接取任务【盗亦有道】。 继续推进剧情直到看见【飞贼营地】，从木桥过来进入右侧房屋。 里面与NPC【玩世不恭的飞贼】对话。 与飞贼对话时，按照顺序依次选择：【偷了员外的玉带】→【蝴蝶】→【血书并未提及，似是下落不明】，获得饰品【屏息绑带】完成该任务。"], ["开光玉佩", "辅助", "喝药后随机获得以下一种效果： 1．使自身与附近敌人陷入燃烧状态。\n2．使自身与附近敌人陷入中毒状态。\n3．凝聚混沌火球，并自动攻击附近的敌人。 4．即刻回复全部生命值和50%杀气值。", "推进【庞镇】的进度来到【青蛇屋】，面对【青蛇屋】正门往左走，尽头沿着石桥走到放鞭炮的街道。 贴着街道右侧沿路走，岔路口继续贴着右墙走，尽头穿越石桥遇到两个小孩人偶。 继续沿路往前走，不远处激活铃铛【祠堂广场】，走到下方开阔区域触发与【长鸿】的战斗。 战后，进入箭头所示的院子，激活铃铛沿着楼梯走进房屋内触发剧情。 和玉儿的父亲对话，选项可随意选择，剧情结束获得饰品【开光玉佩】。"], ["弦音护符", "辅助", "杀气值+15%。", "击败第二章地图【血色森林】的章节BOSS【白赤练】获得。"], ["影动猎杀仪", "攻击", "对攻击动作中的敌人造成的伤害和杀气削减+7%。", "溪谷起始点【开端之地】沿路走到木制高架上，直到需扒住铁索跳到另一侧平台时，击败此处的镰刀敌人获得。"], ["影魅面具", "辅助", "完美格挡或完美闪避触发“鬼步”后，会生成3个影魅面具，自动攻击周围敌人。", "戏梦山庄，灵堂附近。"], ["慈母护符", "生存", "被破防时，回复自身生命值的10%。", "【陆家村】地图【三人偶水井】往旁边小巷走。 沿路一直走到尽头院子，进入最大的房屋里，消灭特别高的人偶获得【慈母护符】。"], ["斩骑符", "攻击", "对骑兵类敌人伤害+25%。", "【血色森林】地图激活【挂笼小道】铃铛后，走不远就会看到被挂到半空的“妙手小张”。 悬崖边继续沿路走，跟随箭头进入右侧洞穴，岔路口右拐往上走到外面。 和机关互动把妙手小张放下来，跟随红色箭头跳到下方平台，开启宝箱获得此饰品。"], ["无名大师的扳指", "辅助", "精纯杀气积累速度+5%。", "推进【正道大营】的剧情直到击败【巨锤客-万钧】。 激活铃铛【大营正门】后，用金瓜锤开铃铛旁地面的通道入口，跳下去沿通道走到头。 击败【巨锤客】后翻越进大营内部，沿路走到第二波敌人处。 旁边上坡岔路口，走右侧上坡到另一侧区域。 跟随箭头直走，跳到对面平台，沿路激活铃铛【通往校场的路】。 铃铛处跳到底部，贴着右墙走到全是怪物的开阔区域，此处左拐走进大型建筑内。 沿着右侧的楼梯到二楼，开启此处的宝箱可获得这个饰品。"], ["无相神镜", "辅助", "任何攻击击中敌人都会积蓄临时暗源，“远程”类影之武装将优先消耗临时暗源。", "获得影之武装【烈焰狮头】之后，传送到【庞镇】地图【戏声缥缈的水塘】。 移动到下方红圈处的烈焰狮头处。 用烈焰狮头破坏挡路的荆棘，沿着后面的路走到岔路口。 穿过左侧石桥，前方凉亭下开启宝箱即可获得这个饰品。"], ["暗源小笼", "辅助", "触发影之武装的追击招式时，有33%概率回复1暗源。", "【陆家村】前往【庞镇】的隧道，先贴着右墙走到尽头房间，清除红色丝线并在左侧拿【坑道牢笼小钥匙】。 转身贴着右墙走，右拐进入被丝线封住的路，右侧不远处用小钥匙打开牢笼与飞贼对话，获得【陆家村村舍地窖钥匙】。 传送到【飞贼藏宝地窖】，跳到地窖里用钥匙开门，底部开宝箱获得此饰品。"], ["暗源方块", "攻击", "所有影之武装造成的伤害+12%。", "庞镇，幻鬼酒馆附近。"], ["月雷华灯", "攻击", "对敌人造成引雷效果时，会自动对周围一定范围内的敌人释放雷击。", "戏梦山庄，小张藏身处附近。"], ["机簧护心镜", "辅助", "按住保持架势时，杀气的自然流逝速度-30%。", "在【陆家村】再次见到老根头后，沿路穿过不远处的石桥可找到这个四处游荡的BOSS。 击败守门人即可获得【拙壁盾】。 传送到第二章地图的【飞贼营地】，进入【飞则营地地牢】，走到中间跳到下层，用盾牌走到尽头开宝箱获得此饰品。"], ["杀气头巾", "辅助", "杀气回复速度+15%。", "需完成【正道大营】地图的任务【崇拜大侠的小雪】。 该任务首先要收集小雪的三份信物。 推进【正道大营】的剧情直到击败【巨锤客-万钧】。 激活铃铛【大营正门】后，用金瓜锤开铃铛旁地面的通道入口，跳下去沿通道走到头。 击败【巨锤客】后翻越进大营内部，沿路走到第二波敌人处。 旁边上坡岔路口，走右侧上坡到另一侧区域。 跟随箭头直走，跳到对面平台，沿路激活铃铛【通往校场的路】。 【正道大营】地图来到铃铛【乱葬岗】，跳到下方区域跟随红色路线往上坡走。 沿路穿过一个阳光明媚的区域，尽头断桥前击败投掷火瓶的怪物拾取。 【正道大营】地图推进剧情到击败【七星剑阵--大师兄】，战后来到场地后方的溪流右拐。 沿路走到溪流尽头，拾取该道具。 成功收集三个道具后，传送到【庞镇】的【八卦阁前路口】，进入八卦阁到顶楼与八卦童子对话。 完成该任务，获得饰品【杀气头巾】。 （未完待续……）"], ["正气凌然", "辅助", "杀气连招的杀气消耗-15%。", "击败【大瀑布】处的BOSS【追命】，完成【难言之隐】任务时，队长会告诉玩家关于顾凌然的信息。 回到【悲泣溪谷】地图的起始点，转身朝反向走到头，用锁链跳到下方的平台，开宝箱即可获得该饰品。"], ["残破容器", "攻击", "杀气连招触发杀气消耗时，伤害+15%。", "正道大营，通往校场的路附近。"], ["沉香念珠", "辅助", "自身破防状态恢复时间-15%。", "第三章地图【陆家村】，岔路口走楼梯到底部进入村子入口。 看见挂在红树上的第一波敌人后，沿着右侧的到来走不远，会再次遇到游戏序章的车夫。 和车夫对话接取任务【一个不留】，传送到第二章【血色森林】的【飞贼营地】。 传送到第一章地图【驿站】，往商人的位置走，会遇到已经成为敌人的僧人，获得道具【一串念珠】。 【陆家村】地图【机关巨怪残骸】铃铛点，进入前方房屋内，从箭头所示缺口跳到底部。 来到外面左拐，通过红圈处的绳索滑到下方院子。 从房顶跳下去，与箭头所示的院门互动，触发剧情进入院子。 院子里激活铃铛【幸存者小院】，将之前驿站找到的珠串交给他，获得饰品【沉香念珠】。"], ["活木符", "生存", "流血，吸血对人偶、金身、幻体能产生50%的效果。", "从【飞贼藏宝地窖】开始，沿路往下走到最底部，来到一个院子时。 进入箭头所示房屋，里面开宝箱获得此饰品。"], ["浑源经脉仪", "辅助", "完美格挡和完美闪避的时间窗口+15%。", "如何来到【杀气塔塔底】：从【溪谷平原入口】穿过营地外门，走下去左拐，穿过大建筑门进洞窟，尽头左拐沿着楼梯走到杀气塔塔底。 【杀气塔塔底】铃铛与旁边的开关互动，将钥匙【杀气炉探火孔开关】放进去，在后面拾取饰品【浑源经脉仪】。"], ["深宅药罐", "生存", "喝药有8%几率不消耗次数。", "【庞镇】来到【幻鬼酒馆】沿路走到NPC聚集的大厅，在大厅中间与坐在角落的【牛掌柜】对话，得到【黄家大宅钥匙】。 传送到【庞镇】的【黄家宅邸前路口】使用掌柜给的钥匙进入黄家大宅。 进入院子进左屋，沿路走到房屋中间，在一个吊着人偶的位置拾取【药罐残片-链】。 楼梯口右侧房间，桌子上拾取【药罐残片-柄】。 上楼梯到二层，第一个房间右侧拾取【药罐残片-腹】。 走到另一侧楼梯口前房间，在床上拾取【再会兄长-记忆之花的其一】，触发任务【再会兄长】。 顺便走到另一侧楼梯下方，尸体前拾取【药罐残片-盖】，获得饰品【深宅药罐】。"], ["混沌狂戒", "辅助", "混沌火焰对敌人造成杀气灼烧后，会使自身回复敌人杀气损失量的50%。", "血色森林，丝线缠绕的巨树附近宝箱。"], ["灭法冰棱", "辅助", "对敌人造成的冰缓效果和持续时间均+30%。", "梅谷湖；具体路线待核实。"], ["灭法拂尘丝", "辅助", "对敌人造成火/冰/雷/毒效果时，小幅积攒元素能量，攒满时会回复1暗源。", "梅谷湖；具体路线待核实。"], ["独孤绝印", "攻击", "杀气连招的杀气削减+8%。", "【血色森林】在玩家击败BOSS【亡命徒-荆野】后，沿路走不远会来到一个木桥，木桥中间会遇到两个白山派的弟子。 继续推进剧情到第三章地图【陆家村】，岔路口走楼梯到底部进入村子入口。 看见挂在红树上的第一波敌人后，沿着右侧的到来走不远，会再次遇到游戏序章的车夫。 和车夫对话接取任务【一个不留】，传送到第二章【血色森林】的【飞贼营地】。 再次来到白山派弟子所在的木桥上，击败活着的弟子即可获得【独孤绝印】。"], ["猛毒袋", "攻击", "所有主武器的攻击都有15%几率使得敌人中毒。", "梅谷湖，湖边榕树码头附近。"], ["珍玩妖织", "生存", "生命值+15%。", "【陆家村】地图，从【梦醒之地】出发穿过木桥，不远处棚屋下找到【珍妖】。 开启她左后方的宝箱获得这个饰品。"], ["瑞狮火球", "攻击", "对敌人造成的火焰伤害+20%，攻击造成的点燃会扩散给一定范围内的其他敌人。", "庞镇，封印的狮子附近。"], ["白山密令", "攻击", "对敌人的杀气削减+5%。", "枷笼山，夫人之路附近。"], ["百战魔躯", "生存", "若持续10秒未受到伤害，即可免疫下一次受到的伤害。", "梅谷湖，资料标注为庞镇杀气塔上层一层附近宝箱；区域名称待核实。"], ["百相傩面", "辅助", "“召唤”类影之武装的暗源消耗-1，召唤物拥有狂暴效果，狂暴期间召唤物伤害小幅增强。", "戏梦山庄，傩面祭坛附近。"], ["破盾符", "攻击", "对盾牌耐久条削减量+50%，所受尖刺盾牌伤害-30%。", "【血色森林】地图铃铛【荒废官道】，沿路往前走，穿过中间的坑洞走到头。 肃清此处的敌人，爬梯子到走前方平台，开宝箱获得该饰品。"], ["碧血云天", "攻击", "1秒内连续超过两次命中敌人后，在随后2秒内对敌人的伤害+15%。有5秒的冷却时间。", "完成任务【兰家公子】获得，在【陆家村】再次见到老根头后，沿路走不远会看见个石桥往左下跳。 跟随红色路线尽头往左上跳，沿路找到穿蓝色衣服的公子。 和公子对话接取任务【兰家公子】，对话选项可随意选择，无需担心。"], ["神奇刀鞘", "生存", "切换主武器时，获得霸体及25%伤害减免，持续2秒。", "第二次龙柱挑战奖励。"], ["神射之眼", "攻击", "对一定距离外的敌人造成的伤害+15%，当生效时，锁定敌人的圆点会闪烁红光。", "梅谷湖，独眼岛码头附近。"], ["神机指环", "辅助", "按住格挡攻击时，杀气消耗-20%。", "第三章地图【陆家村】，岔路口走楼梯到底部进入村子入口。 看见挂在红树上的第一波敌人后，沿着右侧的到来走不远，会再次遇到游戏序章的车夫。 和车夫对话接取任务【一个不留】，传送到第二章【悲泣溪谷】的【驿站】。 往铃铛旁有守卫看守无法通过的石桥走，直到尽头进入一个院子。 院子入口沿着左侧的房屋跳到高处，用斧头劈开被锁住的通道，进入【圣母像山洞】。 ‘’‘’ 走到洞窟尽头，宝箱处获得这个饰品。"], ["筋力绑带", "攻击", "对敌人的伤害+5%。", "溪谷地图，【初见玉儿处】铃铛往前走，穿过木桥会遇到一堆敌人。 消灭所有敌人自动获得该饰品。"], ["粗糙煌心", "辅助", "任何攻击击中敌人都会积蓄临时暗源，“武学”类影之武装将优先消耗临时暗源。", "枷笼山，夫人祠附近。"], ["细线球", "攻击", "召唤物所造成的伤害及杀气削减+50%。", "【陆家村】地图推进剧情来到【南门廊桥】之后，穿过右侧小门沿路走到最底部。 开启通往【三人偶水井】的近路后，跳到旁边的河流即可找到通往妙手小张的单行路，找到陆家村的三个宝藏兑换获得此饰品。 【陆家村】地图【三人偶水井】往旁边小巷走。 沿路一直走到尽头院子，进入最大的房屋里，消灭特别高的人偶获得【慈母护符】。 走到左侧房间爬梯子到二层，来到坐着大量怪物的房间，对面神像左侧有个宝箱，开启宝箱获得此宝藏。 0 从【三人偶水井】沿着小径走到【大廊桥】，穿过右侧建筑门走到底，清楚大廊桥的红色丝线。 穿越大廊桥走到另一片村子，走到岔路口右拐激活铃铛【雕像场前】，走进雕像场触发BOSS战。 战后，进入右侧房屋绕到箭头所示高台，红圈处开启宝箱获得这个宝藏。 【陆家村】地图【机关巨怪残骸】铃铛点，进入前方房屋内，从箭头所示缺口跳到底部。 来到外面左拐，通过红圈处的绳索滑到下方院子。 面对院门，跟随箭头沿着右侧楼梯往下走一圈。 下面有个地窖，跳到底部肃清敌人，开启宝箱获得这个宝藏。"], ["绝地求生令", "攻击", "自身生命值越少，造成的伤害越高，最多+25%。", "枷笼山，夫人祠附近宝箱。"], ["绝技护符", "攻击", "绝技对破防敌人的伤害+20%。", "庞镇，集市附近。"], ["绝望护符", "攻击", "下次攻击造成的伤害随时间逐渐提升，至多在4秒后提升至25％，攻击敌人后重置该效果。", "枷笼山，铁屠营地附近。"], ["羽扇残羽", "攻击", "对敌人造成的寒冰、火焰、雷电伤害+20%。", "戏梦山庄，傩面祭坛附近。"], ["聚宝盆", "辅助", "意识尘埃掉落量+10%。", "梅谷湖，白蛇宅码头附近宝箱。"], ["胭脂盒", "辅助", "杀气消耗后，到杀气开始恢复的等待时间-50%。", "梅谷湖，陆家村浅滩码头附近。"], ["舞扇", "攻击", "根据攻击动作的移动距离，提升本次攻击对敌人的伤害，最多+40%。", "该饰品需完成任务【头牌花旦】获得。 【庞镇】来到【幻鬼酒馆】沿路走到NPC聚集的大厅，在大厅另一侧穿着红衣的【头牌花旦】对话，接取这个任务。 回到刚进入幻鬼酒馆的入口，入口左侧与指引处的台子互动，吸引一群童子怪物。 走到酒馆对面戏台前，左侧进入天香阁。 一楼沿楼梯走到二楼，转身走到二楼另一侧，进入黄色壁纸的房间。 开启房间内的宝箱可获得宝藏【虎型镇纸】。 进入黄色房屋左侧的梯子到三层，沿路可找到不断跳舞的花旦。 和她互动获得【残破的舞扇】。 回到酒馆地下，与花旦对话获得饰品【舞扇】，完成任务【头牌花旦】。"], ["辟火符", "生存", "自身受到的火焰伤害-50%，自身燃烧积累速度-50%。", "【庞镇】地图来到【南门廊桥】后，走到开阔区域绕到右后方房屋。 也就是向上的楼梯右侧房屋，开启里面的宝箱获得这个饰品。"], ["追杀令", "攻击", "对处于破防状态的敌人的伤害+7%。", "【溪谷平原入口】沿着上坡走到头左拐，会来到【恶弓手营地】。 移动到营地左上角箭头所示处，开启宝箱可获得该饰品。"], ["避箭护符", "生存", "受到的远程伤害及杀气削减-20%。", "第三章地图【陆家村】，岔路口走楼梯到底部进入村子入口。 看见挂在红树上的第一波敌人后，沿着右侧的到来走不远，会再次遇到游戏序章的车夫。 和车夫对话接取任务【一个不留】，传送到第二章【血色森林】的【飞贼营地】。 左侧【妙手小张】的高台前，击败敌人可获得【飞贼的秘籍】。 从【飞贼藏宝地窖】开始，沿路往下走到最底部，来到一个院子时，穿过石头拱门进入密道。 激活铃铛【飞贼密道入口】，进入铃铛旁的开阔区域触发与飞贼的剧情。 将之前在飞贼营地拿到的【飞贼的秘籍】给他，获得饰品【避箭护符】。"], ["避雷符", "生存", "自身受到的雷电伤害-50%，自身麻痹积累速度-50%。", "推进【庞镇】的进度来到【青蛇屋】，面对【青蛇屋】正门往左后方房屋走。 房屋一层肃清所有敌人，神像右侧开启宝箱获得这个饰品。"], ["防冰符", "生存", "自身受到的冰缓效果-50%，自身冰冻的持续时间-50%。", "血色森林，杀气塔大门附近宝箱。"], ["雪与血", "攻击", "周围有流血敌人时，对敌人的伤害+10%，且敌人在攻击动作中受到的流血伤害+20%。", "庞镇，老根头家附近。"], ["静心小葫芦", "生存", "喝药可以恢复破防状态，且3秒内不会消耗杀气。", "完成任务【血色森林】玉儿发布的任务【救死扶伤】获得，任务具体步骤请继续向下滑动。 【血色森林】地图推进剧情到【飞贼营地】，在这里再次见到玉儿。 与她对话选择【林中伤患】，接取任务【救死扶伤】。 【血色森林】地图，【亡命徒陷阱】铃铛所在的路口右拐，击败骑马的敌人再次右拐。 隧道里左侧会找到这个受伤的飞贼。 【血色森林】地图，激活【亡命徒陷阱】的路口右拐，击败骑马的敌人再次右拐。 穿过隧道，尽头会找到个屠夫敌人，在屠夫左侧红色发光点可获得【血色森林坑道开关】。 回到【亡命徒陷阱】铃铛所在的岔路口，路口正中间画圈处用刚才捡到的【血色森林坑道开关】打开通道，往下走。 底部穿过木桥右拐，击败屠夫贴着左墙往前走，不远处左侧找到第二个飞贼。 从【赤蛇屋】沿着上坡走到看见一栋房屋，房屋左后方可激活铃铛【悬崖山舍】。 房屋左侧沿路跳到二层，红圈处拾取【血色森林山舍地窖开关】，回到一层右下方用钥匙进入地窖。 走楼梯到底左拐，尽头跳到右下方跟随箭头爬到右侧平台右拐。 走到楼梯跳到对面平台，红点处拾取【飞贼营地地牢钥匙】。 沿路走到头开门出去，不远处找到第三个受伤的飞贼。 传送到【飞贼营地】，进入铃铛正前方深处锁着的小门，用刚才拿的钥匙开门进入洞窟。 洞窟入口可以找到一个【受伤的飞贼】。 找到所有飞贼后，回到【飞贼营地】找玉儿对话，获得饰品【静心小葫芦】。"], ["食物防腐罐", "生存", "所受的中毒伤害-50%。", "该饰品需要收集两个【食物防腐护符残片】自动获得。 【血色森林】地图，激活【亡命徒陷阱】的路口右拐，击败骑马的敌人再次右拐。 穿过隧道，尽头会找到个屠夫敌人，在它面前的桌子上可获得【食物防腐护符残片-其一】。 在屠夫左侧红色发光点可获得【血色森林坑道开关】。 回到【亡命徒陷阱】铃铛所在的岔路口，路口正中间画圈处用刚才捡到的【血色森林坑道开关】打开通道，往下走。 底部穿过木桥右拐，又能看见一个屠夫，它左侧地面直接拾取获得【食物防腐护符残片-其二】。 游戏会自动将两个残片组合为饰品【食物防腐罐】。"], ["香薰药盒", "生存", "药瓶的治疗量+20%。", "该饰品需要完成任务【见习医师】获得。 任务接取点在悲泣溪谷在驿站击败【斧老大-彭猛】后，玉儿会刷在驿站，与玉儿对话选择【采药】接取。 从【斧老大关押处】出口出来，往左看，跟随箭头走到河流底部，地面拾取。 继续推进游戏剧情到【远眺龙柱处】，穿过铃铛左侧的木桥到对面。 贴着左墙再次跳到对面平台，左拐在地面拾取。 第二个药草的位置，进入右侧的山洞，穿越洞穴到另一侧找到悲泣溪谷的龙柱。 龙头雕像对着的道路，地面拾取光点可获得最后的草药。 找到三种药材后，回到驿站找玉儿对话，将药材给她可获得饰品【香薰药盒】。"]],medicineData=[["药葫芦","回复50%生命值，当处于低生命值时(<20%)，额外回复15%。","4","该药瓶为主角初始自带药瓶，无需单独收集。","意识尘埃 27,000；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["不尽水","回复30%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。成功回复使用次数后，在5秒内提升25%杀气连招伤害。","3","【庞镇】地图击败BOSS【女妖骨婉约】，跟着BOSS跳入水井，沿梯子爬到尽头房间，通过左侧木板跳到高处沿路激活铃铛【三船殉难井底】。 继续走后面的楼梯到外面，触发与【神医-谢秋冬】的战斗，将其击败即可获得这个药瓶。","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["凝锋丹","持续20秒所有杀气损耗-40%，持续时间内缓缓回复50%生命值。","4","【悲泣溪谷】地图来到【斧老大关押处】，从关押处出口出来，用斧头劈开左侧尽头的通道。 尽头开左侧宝箱获得该药瓶。","意识尘埃 48,600；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["禁忌合剂","在15秒内+20%影之武装伤害，同时回复40%生命值。","3","【陆家村】地图来到【大廊桥】铃铛点，穿过右侧建筑门，沿路往下走到底部开阔区域。 该区域走到左前方众人跪拜的神龛前，劈开红圈处的障碍物走到另一侧。 消灭河滩的所有怪物，棺材上拾取黑石碎片后，左侧挂着红灯笼的区域，跟随红色路线跳到高处，沿路走到一个房屋前。 打开屋门爬楼梯到二层，光点可拾取这一药瓶。","意识尘埃 48,600；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["青蛇药剂","移除所有异常状态，在25秒内+80%的异常状态抵抗，持续时间内缓缓回复40%生命值。","5","【庞镇】地图推进剧情到【青蛇屋】，与屋内的【谢小戎】对话获得这个药瓶。","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["苦叶露","持续25秒伤害减免40%，同时10秒内回复60%生命值。","5","【血色森林】地图，激活【亡命徒陷阱】的路口右拐，击败骑马的敌人再次右拐。 穿过隧道，尽头会找到个屠夫敌人，在屠夫左侧红色发光点可获得【血色森林坑道开关】。 回到【亡命徒陷阱】铃铛所在的岔路口，路口正中间画圈处用刚才捡到的【血色森林坑道开关】打开通道，往下走。 爬梯子下来直接左拐，打开小门来到一个会刷敌人的房间，从房间左侧的缺口走到外部平台。 走楼梯下去会找到三个尸体，尸体前拾取光点获得，","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["悲鸣药","持续40秒对敌人的伤害+20%，同时回复40%生命值。","4","击败【七星剑阵-大师兄】后，传送到铃铛【通往校场的路】，沿着楼梯打开红门。 下方区域击败章节BOSS，走到人偶指向的房屋内，沿楼梯上二楼开启宝箱获得。 （未完待续……）","意识尘埃 48,600；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["长生饮","回复全部生命值，饮用后20秒内，生命值保持全满状态时，+20%对敌人造成的伤害。","3","梅谷湖，梅谷村东岛船坞附近拾取","意识尘埃 48,600；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["慈花甘露","10秒内回复80%生命值，同时在10秒内杀气自然恢复速度提升150%。","6","获得影之武装【烈焰狮头】之后，传送到【庞镇】地图【戏声缥缈的水塘】。 移动到下方红圈处的烈焰狮头处。 用烈焰狮头破坏挡路的荆棘，沿着后面的路走到岔路口。 岔路口往石桥右侧走，穿过一段屋顶，尽头向下的楼梯前开启宝箱获得【地窖钥匙】。 走到最底部拾取【慈母心-其一-离家游子】。 不远处激活铃铛【贫民窟】，爬右侧的梯子到屋顶，沿着木板跳到最高处。 拐角可看到地窖入口，用刚才拿的钥匙打开地窖，沿路一直走到另一头。 外面地面直接拾取【慈母心-其二-大好前程】，顺便获得药瓶【慈花甘露】。","意识尘埃 27,000；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["济生神药","回复50%生命值，生命值低于35%时额外回复50%生命值。","5","血色森林杀气塔六层附近宝箱","意识尘埃 48,600；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["幻体灵药","回复70%生命值并且获得3秒“无形”状态，“无形”状态下无法被任何攻击击中。","4","梅谷湖地区可获取；具体拾取位置待核实。","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["幽冥鬼药","6秒内回复约80%生命值和约80%杀气，但是受到任何攻击会中断回复效果。","6","【正道大营】地图推进剧情到铃铛【乱葬岗】，走到底部右拐。 直到右侧出现一个上坡后，沿上坡走到岔路口激活铃铛【墨玑子衣冠冢】。 岔路口左拐，沿路走到悬崖边跳到底部，穿过木制建筑直走，不远处激活铃铛【箭塔之下】。 用【巨凶斧】劈开铃铛旁边被堵住的通道入口，里面击败BOSS获得【长柄金瓜】。 传送到【铃铛】战场遗迹，砸开铃铛旁的地板，地下拾取金色光点获得。","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["法事药酒","持续25秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+70%，并回复40%生命值。","4","戏梦山庄校场附近拾取","意识尘埃 48,600；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["杀气溶血催化剂","持续25秒 `f` 杀气连招伤害+40%，并回复30%生命值，但是自身同时被点燃。","4","梅谷湖小张藏身处附近拾取","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["沸酒酿","持续25秒杀气源源不断产生，杀气回复速度+100%，持续时间内缓缓回复50%生命值。","4","铃铛路径：【血色森林】→【荒废官道】→【远眺庞镇之桥】。 从【远眺庞镇之桥】出发，击败大桥的花千笑后，从大桥中间掉下去，在有金色光点的尸体旁获得。","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["归神汤","持续40秒破防力+15%，同时回复40%生命值。","4","【陆家村】地图【三人偶水井】往旁边小巷走。 岔路口左拐，绕到左后方房屋内。 最里面的房屋有个向下的地窖，下去肃清敌人，拾取神像前的光点，获得此药瓶、","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"],["容器维护液体","回复100%生命值，同时在10秒内杀气自然恢复速度+200%。","1","从【溪谷平原入口】开始，进入营地外门下去左拐，贴着左墙穿过一道建筑门进入洞窟。 尽头拐角往左走，沿着楼梯进入杀气塔的塔底，沿路走到杀气塔一层，之前从正门打不开的门前。 锁着【容器维护液体】的宝箱就在这里。","意识尘埃 37,800；学徒药师记忆×2、熟练药师记忆×2、大师药师记忆×2。"]];
+    const medicineInitial={"药葫芦":"回复40%生命值。 使用次数：2。","不尽水":"回复20%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。 使用次数：1。","凝锋丹":"持续15秒所有杀气损耗-30%，持续时间内缓缓回复30%生命值。 使用次数：2。","禁忌合剂":"在15秒内+10%影之武装伤害，同时回复20%生命值。 使用次数：1。","青蛇药剂":"移除所有异常状态，在15秒内+75%的异常状态抵抗，持续时间内缓缓回复20%生命值。 使用次数：3。","苦叶露":"持续15秒伤害减免20%，同时10秒内回复40%生命值。 使用次数：3。","悲鸣药":"持续30秒对敌人的伤害+10%，同时回复20%生命值。 使用次数：2。","长生饮":"回复全部生命值。 使用次数：1。","慈花甘露":"10秒内回复60%生命值。 使用次数：4。","济生神药":"回复30%生命值，生命值低于35%时额外回复30%生命值。 使用次数：3。","幻体灵药":"回复50%生命值并且获得1秒“无形”状态，“无形”状态下无法被任何攻击击中。 使用次数：2。","幽冥鬼药":"6秒内回复约60%生命值和约60%杀气，但是受到任何攻击会中断回复效果。 使用次数：4。","法事药酒":"持续15秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+50%，并回复20%生命值。 使用次数：2。","杀气溶血催化剂":"持续15秒 `f` 杀气连招伤害+20%，并回复20%生命值，但是自身会被点燃。 使用次数：2。","沸酒酿":"持续15秒杀气源源不断产生，持续时间内缓缓回复30%生命值。 使用次数：2。","归神汤":"持续30秒破防力+10%，同时回复20%生命值。 使用次数：2。","容器维护液体":"回复70%生命值，同时5秒内杀气自然恢复速度+50%。 使用次数：1。"},medicineLevels={"药葫芦":[{"level":"初始","effect":"回复40%生命值。","uses":"2","material":"—","cost":"—"},{"level":"1","effect":"回复45%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"2,000"},{"level":"2","effect":"回复45%生命值，当处于低生命值时(<20%)，额外回复10%。","uses":"2","material":"学徒药师记忆 × 1","cost":"3,000"},{"level":"3","effect":"回复45%生命值，当处于低生命值时(<20%)，额外回复10%。","uses":"3","material":"熟练药师记忆 × 1","cost":"4,000"},{"level":"4","effect":"回复50%生命值，当处于低生命值时(<20%)，额外回复10%。","uses":"3","material":"熟练药师记忆 × 1","cost":"5,000"},{"level":"5","effect":"回复50%生命值，当处于低生命值时(<20%)，额外回复15%。","uses":"3","material":"大师药师记忆 × 1","cost":"6,000"},{"level":"6","effect":"回复50%生命值，当处于低生命值时(<20%)，额外回复15%。","uses":"4","material":"大师药师记忆 × 1","cost":"7,000"}],"容器维护液体":[{"level":"初始","effect":"回复70%生命值，同时5秒内杀气自然恢复速度+50%。","uses":"1","material":"—","cost":"—"},{"level":"1","effect":"回复80%生命值，同时在5秒内杀气自然恢复速度+50%。","uses":"1","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"回复80%生命值，同时在5秒内杀气自然恢复速度+100%。","uses":"1","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"回复90%生命值，同时在5秒内杀气自然恢复速度+100%。","uses":"1","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"回复90%生命值，同时在5秒内杀气自然恢复速度+200%。","uses":"1","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"回复100%生命值，同时在5秒内杀气自然恢复速度+200%。","uses":"1","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"回复100%生命值，同时在10秒内杀气自然恢复速度+200%。","uses":"1","material":"大师药师记忆 × 1","cost":"9,800"}],"慈花甘露":[{"level":"初始","effect":"10秒内回复60%生命值。","uses":"4","material":"—","cost":"—"},{"level":"1","effect":"10秒内回复70%生命值。","uses":"4","material":"学徒药师记忆 × 1","cost":"2,000"},{"level":"2","effect":"10秒内回复70%生命值，同时在5秒内杀气自然恢复速度提升100%。","uses":"4","material":"学徒药师记忆 × 1","cost":"3,000"},{"level":"3","effect":"10秒内回复70%生命值，同时在5秒内杀气自然恢复速度提升100%。","uses":"5","material":"熟练药师记忆 × 1","cost":"4,000"},{"level":"4","effect":"10秒内回复80%生命值，同时在5秒内杀气自然恢复速度提升100%。","uses":"5","material":"熟练药师记忆 × 1","cost":"5,000"},{"level":"5","effect":"10秒内回复80%生命值，同时在10秒内杀气自然恢复速度提升150%。","uses":"5","material":"大师药师记忆 × 1","cost":"6,000"},{"level":"6","effect":"10秒内回复80%生命值，同时在10秒内杀气自然恢复速度提升150%。","uses":"6","material":"大师药师记忆 × 1","cost":"7,000"}],"不尽水":[{"level":"初始","effect":"回复20%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。","uses":"1","material":"—","cost":"—"},{"level":"1","effect":"回复25%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。","uses":"1","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"回复25%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。成功回复使用次数后，在5秒内提升15%杀气连招伤害。","uses":"1","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"回复25%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。成功回复使用次数后，在5秒内提升15%杀气连招伤害。","uses":"2","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"回复30%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。成功回复使用次数后，在5秒内提升15%杀气连招伤害。","uses":"2","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"回复30%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。成功回复使用次数后，在5秒内提升25%杀气连招伤害。","uses":"2","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"回复30%生命值，当次数为0时，击杀任何敌人都必定回复1次使用次数。成功回复使用次数后，在5秒内提升25%杀气连招伤害。","uses":"3","material":"大师药师记忆 × 1","cost":"9,800"}],"幽冥鬼药":[{"level":"初始","effect":"6秒内回复约60%生命值和约60%杀气，但是受到任何攻击会中断回复效果。","uses":"4","material":"—","cost":"—"},{"level":"1","effect":"6秒内回复约70%生命值和约60%杀气，但是受到任何攻击会中断回复效果。","uses":"4","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"6秒内回复约70%生命值和约70%杀气，但是受到任何攻击会中断回复效果。","uses":"4","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"6秒内回复约70%生命值和约70%杀气，但是受到任何攻击会中断回复效果。","uses":"5","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"6秒内回复约80%生命值和约70%杀气，但是受到任何攻击会中断回复效果。","uses":"5","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"6秒内回复约80%生命值和约80%杀气，但是受到任何攻击会中断回复效果。","uses":"5","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"6秒内回复约80%生命值和约80%杀气，但是受到任何攻击会中断回复效果。","uses":"6","material":"大师药师记忆 × 1","cost":"9,800"}],"济生神药":[{"level":"初始","effect":"回复30%生命值，生命值低于35%时额外回复30%生命值。","uses":"3","material":"—","cost":"—"},{"level":"1","effect":"回复40%生命值，生命值低于35%时额外回复30%生命值。","uses":"3","material":"学徒药师记忆 × 1","cost":"3,600"},{"level":"2","effect":"回复40%生命值，生命值低于35%时额外回复40%生命值。","uses":"3","material":"学徒药师记忆 × 1","cost":"5,400"},{"level":"3","effect":"回复40%生命值，生命值低于35%时额外回复40%生命值。","uses":"4","material":"熟练药师记忆 × 1","cost":"7,200"},{"level":"4","effect":"回复50%生命值，生命值低于35%时额外回复40%生命值。","uses":"4","material":"熟练药师记忆 × 1","cost":"9,000"},{"level":"5","effect":"回复50%生命值，生命值低于35%时额外回复50%生命值。","uses":"4","material":"大师药师记忆 × 1","cost":"10,800"},{"level":"6","effect":"回复50%生命值，生命值低于35%时额外回复50%生命值。","uses":"5","material":"大师药师记忆 × 1","cost":"12,600"}],"幻体灵药":[{"level":"初始","effect":"回复50%生命值并且获得1秒“无形”状态，“无形”状态下无法被任何攻击击中。","uses":"2","material":"—","cost":"—"},{"level":"1","effect":"回复60%生命值并且获得1秒“无形”状态，“无形”状态下无法被任何攻击击中。","uses":"2","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"回复60%生命值并且获得2秒“无形”状态，“无形”状态下无法被任何攻击击中。","uses":"2","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"回复60%生命值并且获得2秒“无形”状态，“无形”状态下无法被任何攻击击中。","uses":"3","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"回复70%生命值并且获得2秒“无形”状态，“无形”状态下无法被任何攻击击中。","uses":"3","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"回复70%生命值并且获得3秒“无形”状态，“无形”状态下无法被任何攻击击中。","uses":"3","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"回复70%生命值并且获得3秒“无形”状态，“无形”状态下无法被任何攻击击中。","uses":"4","material":"大师药师记忆 × 1","cost":"9,800"}],"长生饮":[{"level":"初始","effect":"回复全部生命值。","uses":"1","material":"—","cost":"—"},{"level":"1","effect":"回复全部生命值。饮用后10秒内，生命值保持全满状态时，+10%对敌人造成的伤害。","uses":"1","material":"学徒药师记忆 × 1","cost":"3,600"},{"level":"2","effect":"回复全部生命值。饮用后15秒内，生命值保持全满状态时，+10%对敌人造成的伤害。","uses":"1","material":"学徒药师记忆 × 1","cost":"5,400"},{"level":"3","effect":"回复全部生命值。饮用后15秒内，生命值保持全满状态时，+10%对敌人造成的伤害。","uses":"2","material":"熟练药师记忆 × 1","cost":"7,200"},{"level":"4","effect":"回复全部生命值。饮用后15秒内，生命值保持全满状态时，+20%对敌人造成的伤害。","uses":"2","material":"熟练药师记忆 × 1","cost":"9,000"},{"level":"5","effect":"回复全部生命值，饮用后20秒内，生命值保持全满状态时，+20%对敌人造成的伤害。","uses":"2","material":"大师药师记忆 × 1","cost":"10,800"},{"level":"6","effect":"回复全部生命值，饮用后20秒内，生命值保持全满状态时，+20%对敌人造成的伤害。","uses":"3","material":"大师药师记忆 × 1","cost":"12,600"}],"归神汤":[{"level":"初始","effect":"持续30秒破防力+10%，同时回复20%生命值。","uses":"2","material":"—","cost":"—"},{"level":"1","effect":"持续30秒破防力+10%，同时回复30%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"持续35秒破防力+10%，同时回复30%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"持续35秒破防力+10%，同时回复30%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"持续35秒破防力+15%，同时回复30%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"持续40秒破防力+15%，同时回复40%生命值。","uses":"3","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"持续40秒破防力+15%，同时回复40%生命值。","uses":"4","material":"大师药师记忆 × 1","cost":"9,800"}],"凝锋丹":[{"level":"初始","effect":"持续15秒所有杀气损耗-30%，持续时间内缓缓回复30%生命值。","uses":"2","material":"—","cost":"—"},{"level":"1","effect":"持续15秒所有杀气损耗-40%，持续时间内缓缓回复30%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"3,600"},{"level":"2","effect":"持续15秒所有杀气损耗-40%，持续时间内缓缓回复40%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"5,400"},{"level":"3","effect":"持续15秒所有杀气损耗-40%，持续时间内缓缓回复40%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"7,200"},{"level":"4","effect":"持续20秒所有杀气损耗-40%，持续时间内缓缓回复40%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"9,000"},{"level":"5","effect":"持续20秒所有杀气损耗-40%，持续时间内缓缓回复50%生命值。","uses":"3","material":"大师药师记忆 × 1","cost":"10,800"},{"level":"6","effect":"持续20秒所有杀气损耗-40%，持续时间内缓缓回复50%生命值。","uses":"4","material":"大师药师记忆 × 1","cost":"12,600"}],"青蛇药剂":[{"level":"初始","effect":"移除所有异常状态，在15秒内+75%的异常状态抵抗，持续时间内缓缓回复20%生命值。","uses":"3","material":"—","cost":"—"},{"level":"1","effect":"移除所有异常状态，在15秒内+75%的异常状态抵抗，持续时间内缓缓回复20%生命值。","uses":"4","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"移除所有异常状态，在15秒内+80%的异常状态抵抗，持续时间内缓缓回复20%生命值。","uses":"4","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"移除所有异常状态，在15秒内+80%的异常状态抵抗，持续时间内缓缓回复30%生命值。","uses":"4","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"移除所有异常状态，在15秒内+80%的异常状态抵抗，持续时间内缓缓回复30%生命值。","uses":"5","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"移除所有异常状态，在25秒内+80%的异常状态抵抗，持续时间内缓缓回复30%生命值。","uses":"5","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"移除所有异常状态，在25秒内+80%的异常状态抵抗，持续时间内缓缓回复40%生命值。","uses":"5","material":"大师药师记忆 × 1","cost":"9,800"}],"杀气溶血催化剂":[{"level":"初始","effect":"持续15秒 `f` 杀气连招伤害+20%，并回复20%生命值，但是自身会被点燃。","uses":"2","material":"—","cost":"—"},{"level":"1","effect":"持续15秒 `f` 杀气连招伤害+30%，并回复20%生命值，但是自身同时被点燃。","uses":"2","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"持续25秒 `f` 杀气连招伤害+30%，并回复20%生命值，但是自身同时被点燃。","uses":"2","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"持续25秒 `f` 杀气连招伤害+30%，并回复20%生命值，但是自身同时被点燃。","uses":"3","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"持续25秒 `f` 杀气连招伤害+40%，并回复20%生命值，但是自身同时被点燃。","uses":"3","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"持续25秒 `f` 杀气连招伤害+40%，并回复30%生命值，但是自身同时被点燃。","uses":"3","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"持续25秒 `f` 杀气连招伤害+40%，并回复30%生命值，但是自身同时被点燃。","uses":"4","material":"大师药师记忆 × 1","cost":"9,800"}],"苦叶露":[{"level":"初始","effect":"持续15秒伤害减免20%，同时10秒内回复40%生命值。","uses":"3","material":"—","cost":"—"},{"level":"1","effect":"持续15秒伤害减免30%，同时10秒内回复40%生命值。","uses":"3","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"持续20秒伤害减免30%，同时10秒内回复50%生命值。","uses":"3","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"持续20秒伤害减免30%，同时10秒内回复50%生命值。","uses":"4","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"持续20秒伤害减免40%，同时10秒内回复50%生命值。","uses":"4","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"持续25秒伤害减免40%，同时10秒内回复60%生命值。","uses":"4","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"持续25秒伤害减免40%，同时10秒内回复60%生命值。","uses":"5","material":"大师药师记忆 × 1","cost":"9,800"}],"沸酒酿":[{"level":"初始","effect":"持续15秒杀气源源不断产生，持续时间内缓缓回复30%生命值。","uses":"2","material":"—","cost":"—"},{"level":"1","effect":"持续20秒杀气源源不断产生，持续时间内缓缓回复30%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"2,800"},{"level":"2","effect":"持续20秒杀气源源不断产生，持续时间内缓缓回复40%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"4,200"},{"level":"3","effect":"持续20秒杀气源源不断产生，持续时间内缓缓回复40%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"5,600"},{"level":"4","effect":"持续25秒杀气源源不断产生，杀气回复速度+100%，持续时间内缓缓回复40%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"7,000"},{"level":"5","effect":"持续25秒杀气源源不断产生，杀气回复速度+100%，持续时间内缓缓回复50%生命值。","uses":"3","material":"大师药师记忆 × 1","cost":"8,400"},{"level":"6","effect":"持续25秒杀气源源不断产生，杀气回复速度+100%，持续时间内缓缓回复50%生命值。","uses":"4","material":"大师药师记忆 × 1","cost":"9,800"}],"法事药酒":[{"level":"初始","effect":"持续15秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+50%，并回复20%生命值。","uses":"2","material":"—","cost":"—"},{"level":"1","effect":"持续15秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+60%，并回复20%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"3,600"},{"level":"2","effect":"持续20秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+60%，并回复20%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"5,400"},{"level":"3","effect":"持续20秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+60%，并回复20%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"7,200"},{"level":"4","effect":"持续20秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+70%，并回复30%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"9,000"},{"level":"5","effect":"持续25秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+70%，并回复40%生命值。","uses":"3","material":"大师药师记忆 × 1","cost":"10,800"},{"level":"6","effect":"持续25秒自身对敌人造成的点燃、麻痹、冰冻、大出血状态积累速度+70%，并回复40%生命值。","uses":"4","material":"大师药师记忆 × 1","cost":"12,600"}],"禁忌合剂":[{"level":"初始","effect":"在15秒内+10%影之武装伤害，同时回复20%生命值。","uses":"1","material":"—","cost":"—"},{"level":"1","effect":"在15秒内+15%影之武装伤害，同时回复20%生命值。","uses":"1","material":"学徒药师记忆 × 1","cost":"3,600"},{"level":"2","effect":"在15秒内+15%影之武装伤害，同时回复30%生命值。","uses":"1","material":"学徒药师记忆 × 1","cost":"5,400"},{"level":"3","effect":"在15秒内+15%影之武装伤害，同时回复30%生命值。","uses":"2","material":"熟练药师记忆 × 1","cost":"7,200"},{"level":"4","effect":"在15秒内+20%影之武装伤害，同时回复30%生命值。","uses":"2","material":"熟练药师记忆 × 1","cost":"9,000"},{"level":"5","effect":"在15秒内+20%影之武装伤害，同时回复40%生命值。","uses":"2","material":"大师药师记忆 × 1","cost":"10,800"},{"level":"6","effect":"在15秒内+20%影之武装伤害，同时回复40%生命值。","uses":"3","material":"大师药师记忆 × 1","cost":"12,600"}],"悲鸣药":[{"level":"初始","effect":"持续30秒对敌人的伤害+10%，同时回复20%生命值。","uses":"2","material":"—","cost":"—"},{"level":"1","effect":"持续30秒对敌人的伤害+10%，同时回复30%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"3,600"},{"level":"2","effect":"持续30秒对敌人的伤害+20%，同时回复30%生命值。","uses":"2","material":"学徒药师记忆 × 1","cost":"5,400"},{"level":"3","effect":"持续30秒对敌人的伤害+20%，同时回复30%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"7,200"},{"level":"4","effect":"持续30秒对敌人的伤害+20%，同时回复40%生命值。","uses":"3","material":"熟练药师记忆 × 1","cost":"9,000"},{"level":"5","effect":"持续40秒对敌人的伤害+20%，同时回复40%生命值。","uses":"3","material":"大师药师记忆 × 1","cost":"10,800"},{"level":"6","effect":"持续40秒对敌人的伤害+20%，同时回复40%生命值。","uses":"4","material":"大师药师记忆 × 1","cost":"12,600"}]};
+    const regionOrder=['初始获得','悲泣溪谷','血色森林','陆家村','庞镇','正道大营','梅谷湖','枷笼山','戏梦山庄','断魂山','获取区域待核实'];
+    const regionOverrides={'药葫芦':0,'反击护腕':1,'妙手千钧':2,'妙手连环':2,'活木符':3,'独孤绝印':3,'悲鸣药':5,'神机指环':3,'百战魔躯':10,'神奇刀鞘':10};
+    const regionPatterns=[null,/悲泣溪谷|溪谷|开端之地|斧老大关押处/,/血色森林|赤红森林/,/陆家村|陆村/,/庞镇/,/正道大营|天命营地|七星剑阵/,/梅谷湖|梅谷村/,/枷笼山|囚山/,/戏梦山庄|Mirage Estate/,/断魂山|Mount Soulrend/];
+    function regionFor(row,isMedicine){if(Object.prototype.hasOwnProperty.call(regionOverrides,row[0]))return regionOverrides[row[0]];const location=row[3];let selected=10,position=Infinity;regionPatterns.forEach((pattern,i)=>{if(!pattern)return;const match=pattern.exec(location);if(match&&match.index<position){position=match.index;selected=i}});return selected}
+    function sortedByRegion(data,isMedicine){const prefix=isMedicine?'medicine:':'accessory:';return data.map((row,index)=>({row,index,region:regionFor(row,isMedicine),collected:!!owned[prefix+row[0]]})).sort((a,b)=>Number(a.collected)-Number(b.collected)||a.region-b.region||a.index-b.index)}
+    function regionHeading(body,region,colspan,collected){const tr=document.createElement('tr');tr.className='chapter-row';const td=document.createElement('td');td.colSpan=colspan;td.textContent=(collected?'已收集 · ':'')+regionOrder[region];tr.append(td);body.append(tr)}
+    function referenceName(tr,name,prefix){
+      const td=cell(tr,'','weapon'),line=document.createElement('label');line.className='check-line';
+      const check=document.createElement('input'),key=prefix+name;check.type='checkbox';check.checked=!!owned[key];check.setAttribute('aria-label','标记已收集：'+name);
+      check.addEventListener('change',()=>{owned[key]=check.checked;persistOwned();updateReferenceProgress();if(prefix==='accessory:')fillAccessories();else if(prefix==='medicine:')fillMedicine();else fillAchievements()});
+      const text=document.createElement('span');text.textContent=name;line.append(check,text);td.append(line);addMissable(td,name);
+    }
+    function fillAccessories(){
+      const body=document.querySelector('#accessories-body');body.replaceChildren();let previous='';
+      const items=sortedByRegion(accessoriesData,false).filter(({row,collected})=>(accessoryFilter==='全部'||row[1]===accessoryFilter)&&referenceMatchesStatus('accessories',collected,row));
+      items.forEach(({row,region,collected},i)=>{const group=collected+':'+region;if(group!==previous){regionHeading(body,region,5,collected);previous=group}const tr=document.createElement('tr');cell(tr,String(i+1),'num');referenceName(tr,row[0],'accessory:');cell(tr,row[2],'desc');cell(tr,row[3],'acquire');cell(tr,row[1],'type');body.append(tr)});
+      if(!items.length)emptyTable(body,5);scheduleClamps();
+    }
+    function fillMedicine(){const body=document.querySelector('#medicine-body');body.replaceChildren();let previous='';const items=sortedByRegion(medicineData,true).filter(({row,collected})=>referenceMatchesStatus('medicine',collected,row));items.forEach(({row,region,collected},i)=>{
+      const group=collected+':'+region;if(group!==previous){regionHeading(body,region,6,collected);previous=group}const tr=document.createElement('tr');cell(tr,String(i+1),'num');referenceName(tr,row[0],'medicine:');
+      cell(tr,medicineInitial[row[0]]||'初始属性待核实。','desc');
+      const final=cell(tr,row[1]+' 使用次数：'+row[2]+'。','desc');
+      const list=medicineLevels[row[0]],details=document.createElement('details');details.className='level-info';
+      const summary=document.createElement('summary');summary.textContent='查看逐级属性';
+      const pre=document.createElement('pre');
+      pre.textContent=list?list.map(x=>x.level+'：'+x.effect+' 使用次数：'+x.uses+'；升级材料：'+x.material+'；意识尘埃：'+x.cost).join('\n\n'):'逐级属性尚未核实；目前显示初始与最终属性。';
+      summary.title=pre.textContent;details.append(summary,pre);final.append(details);cell(tr,row[3],'acquire');cell(tr,row[4],'desc');body.append(tr)
+    });if(!items.length)emptyTable(body,6);scheduleClamps()}
+    const achievementData=[["电光石火","用雷霆枪麻痹敌人。","指定招式","铜"],["无中生友","用任意召唤类影之武装召出助战单位。","指定招式","铜"],["兵不血刃","用灵蛇软剑「后发先至」反弹敌人攻击。","指定招式","铜"],["灭烛见真火","用黑魔伤打出「魔浪滔天」。","指定招式","银"],["御雪凝霜","用白影冰冻敌人。","指定招式","铜"],["一刀两断","用偃月刀「青龙斩」直接斩杀敌人。","指定招式","铜"],["环环相扣","用玉双环连续抛出飞环，命中锁定目标。","指定招式","铜"],["白山风雷动","用白山风雷剑释放「闪电风暴」。","指定招式","铜"],["天降金瓜","从空中用长柄金瓜砸中敌人。","指定招式","铜"],["禁法湖底沉","完成异闻「湖心秘密」。","支线任务","银"],["“影”承血，“刃”同源","完成「血脉觉醒」，包括找到并完成五处龙柱试炼。","支线任务","银"],["白山遗烈","完成「白山秘闻」。","支线任务","铜"],["白首不相离","完成「归途」。","支线任务","铜"],["鬼斩客","完成「隔绝楔子」。","支线任务","铜"],["妙手拾遗","完成所有「妙手空空」委托；需要收集各区域宝物并交给相关 NPC。","支线任务","铜"],["草木也知愁","完成「榕树之心」。","支线任务","银"],["世浊人心空","破解青蛇屋中的蛇首机关。","主线进度","铜"],["是非谁人定","探查大校场。","主线进度","银"],["故人今何处","抵达镜花水月。","主线进度","银"],["水天纵浊流","斩破湖心。","主线进度","银"],["碧血照重明","穿过戏梦山庄。","主线进度","银"],["霜雪正堪行","步入风雪，向崖顶行进。","主线进度","银"],["昭昭心与血","达成“历历事皆明”这一结局路线。","主线进度","金"],["大梦终须醒","达成“诡谋尽成空”这一结局路线。","主线进度","金"],["焰尽狮魂传","击败舞狮尊主“烈焰”。","首领战","银"],["剑横北斗","击败七星剑阵大师兄。","首领战","银"],["血滴歧路","击败昆仑叛教者“荒行子”。","首领战","银"],["物善其用","击败活人偶清道夫。","首领战","银"],["皆归尘土","击败“虎炮”雷当。","首领战","银"],["白影巍巍","击败风雪刀客。","首领战","银"],["“锯理力争”","击败“力者”和“锯者”。","首领战","银"],["独步烟波","击败梅谷湖一带的游龙、琴女烟千岁、独眼弓客三名敌人。","首领战","铜"],["四释“玉”囚","击败四大人偶玉瓒、玉璧、玉鼎、玉琮。","首领战","金"],["刀冠双绝","击败火刀祝原与横刀毕峰。","首领战","铜"],["力挫三差","击败斩骑、勾魂、断肠三大鬼差高手。","首领战","铜"],["翻江倒海","击败水行帮主游龙两次。","首领战","银"],["珀力非凡","累计获得 10 块杀气琥珀。","养成与收集","铜"],["取石有道","累计获得 10 块黑石。","养成与收集","铜"],["神“器”十足","为 10 把不同武器铸魂。","养成与收集","铜"],["“影”多不压身","为 10 件不同的影之武装铸魂。","养成与收集","铜"],["一力降十会","把任意一把武器升到 30 级。","养成与收集","铜"],["一巧破百拙","把任意一件影之武装升到 30 级。","养成与收集","铜"],["破伤风之刃","使用残钢刃使敌人大出血","指定招式","铜"],["醉生梦死","使用痴者残剑进入【大醉】状态","指定招式","铜"],["渴饮刀头血","使用亡命斩马刀的绝技【嗜血狂刃】痛饮敌人之血","指定招式","铜"],["延时爆破","使用妖锯引爆【妖气侵蚀】","指定招式","铜"],["拳力以赴","用铁拳套打出【化境之拳】","指定招式","银"],["“影”之道","实现一次连续暗杀","战斗技巧","铜"],["“刃”之道","实现一次连续处决","战斗技巧","铜"],["浪子侠心","完成【兰家大少】","支线任务","铜"],["杏林有继","完成【血肉花】，【见习医师】，【救死扶伤】","支线任务","铜"],["寻心路","摆脱官道追兵","主线进度","铜"],["逆行不逆心","借道驿站","主线进度","铜"],["黑塔蔽天光","步出瀑布后方的山洞","主线进度","铜"],["茫茫无立处","勘破镜林幻境","主线进度","铜"],["蒙花不解厄","离开陆家村进入庞镇","主线进度","铜"],["纵身赴危局","行经“组织”酒馆","主线进度","铜"],["巨斧余恨","击败斧老大：彭猛","首领战","铜"],["红妆鬼斩","击败新娘阿花","首领战","铜"],["猎杀","击败猎杀者：追命","首领战","银"],["千杯散尽","击败剑痴：花千笑","首领战","铜"],["镜碎蛇影无","击败双蛇夫人：白赤练","首领战","银"],["来日可如约？","击败组织少主：沐小葵","首领战","银"],["且听花声","集齐了10朵记忆之花","养成与收集","铜"],["博物杂记","收集饰品达到30件","养成与收集","银"],["逆天改命","完成其余全部成就","其他","白金"]];
+    const achievementCategories=['指定招式','战斗技巧','支线任务','主线进度','首领战','养成与收集','其他'];
+    let achievementFilter='全部';
+    const achievementParts={
+      '四释“玉”囚':['玉瓒','玉璧','玉鼎','玉琮'],
+      '独步烟波':['水行帮主游龙','琴女烟千岁','独眼弓客'],
+      '刀冠双绝':['火刀祝原','横刀毕峰'],
+      '力挫三差':['斩骑','勾魂','断肠'],
+      '翻江倒海':['第一次击败游龙','第二次击败游龙'],
+      '“影”承血，“刃”同源':['悲泣溪谷龙柱','血色森林·镜林龙柱','梅谷湖·湖中龙柱','梅谷湖·护法四像镜龙柱','戏梦山庄龙柱（部分攻略归入庞镇）'],
+      '杏林有继':['血肉花','见习医师','救死扶伤']
+    };
+    function partKey(name,index){return 'achievement-part:'+name+':'+index}
+    function addAchievementParts(host,name){
+      const parts=achievementParts[name];if(!parts)return;
+      const details=document.createElement('details');details.className='parts';const summary=document.createElement('summary');const list=document.createElement('div');list.className='parts-list';
+      const update=()=>{summary.textContent='分项目标 '+parts.filter((_,i)=>owned[partKey(name,i)]).length+' / '+parts.length+'（成就请单独勾选）'};
+      parts.forEach((part,index)=>{const line=document.createElement('label'),check=document.createElement('input'),text=document.createElement('span'),key=partKey(name,index);check.type='checkbox';check.checked=!!owned[key];check.setAttribute('aria-label',name+'：'+part);check.addEventListener('change',()=>{owned[key]=check.checked;persistOwned();update()});text.textContent=part;line.append(check,text);list.append(line)});
+      update();details.append(summary,list);if(name==='“影”承血，“刃”同源'){const source=document.createElement('a');source.href='https://allthings.how/phantom-blade-zero-long-pillar-locations/';source.target='_blank';source.rel='noopener';source.textContent='龙柱位置来源';details.append(source)}host.append(details);
+    }
+    function fillAchievements(){
+      const body=document.querySelector('#achievements-body');body.replaceChildren();let previous='';
+      const items=achievementData.map((row,index)=>({row,index,collected:!!owned['achievement:'+row[0]]}))
+        .filter(({row,collected})=>(achievementFilter==='全部'||row[2]===achievementFilter)&&referenceMatchesStatus('achievements',collected,row))
+        .sort((a,b)=>Number(a.collected)-Number(b.collected)||achievementCategories.indexOf(a.row[2])-achievementCategories.indexOf(b.row[2])||a.index-b.index)
+      items.forEach(({row,collected},i)=>{
+          const group=collected+':'+row[2];
+          if(group!==previous){const heading=document.createElement('tr');heading.className='chapter-row';const td=document.createElement('td');td.colSpan=4;td.textContent=(collected?'已完成 · ':'')+row[2];heading.append(td);body.append(heading);previous=group}
+          const tr=document.createElement('tr');cell(tr,String(i+1),'num');referenceName(tr,row[0],'achievement:');const description=cell(tr,row[1],'desc');addAchievementParts(description,row[0]);cell(tr,row[2],'type');body.append(tr);
+        });
+      if(!items.length)emptyTable(body,4);scheduleClamps();
+    }
+    function updateReferenceProgress(){
+      const count=(list,prefix)=>list.filter(row=>owned[prefix+row[0]]).length;
+      document.querySelector('#accessory-progress').textContent=count(accessoriesData,'accessory:')+' / '+accessoriesData.length;
+      document.querySelector('#medicine-progress').textContent=count(medicineData,'medicine:')+' / '+medicineData.length;
+      document.querySelector('#achievement-progress').textContent=count(achievementData,'achievement:')+' / '+achievementData.length;
+    }
+    fillAccessories();fillMedicine();fillAchievements();updateReferenceProgress();
+    const edgeButtons=[...document.querySelectorAll('[data-edge-filter]')],accessoryButtons=[...document.querySelectorAll('[data-accessory-filter]')];
+    edgeButtons.forEach(button=>button.addEventListener('click',()=>{edgeFilter=button.dataset.edgeFilter;edgeButtons.forEach(x=>x.classList.toggle('active',x===button));render()}));
+    accessoryButtons.forEach(button=>button.addEventListener('click',()=>{accessoryFilter=button.dataset.accessoryFilter;accessoryButtons.forEach(x=>x.classList.toggle('active',x===button));fillAccessories()}));
+    const achievementButtons=[...document.querySelectorAll('[data-achievement-filter]')];
+    achievementButtons.forEach(button=>button.addEventListener('click',()=>{achievementFilter=button.dataset.achievementFilter;achievementButtons.forEach(x=>x.classList.toggle('active',x===button));fillAchievements()}));
+
+    // 任务名称与地区保留资料库用词；未核实的步骤显式标记。
+    const taskData=[
+      ['逆流而上','主线','悲泣溪谷','第一章',['沿溪流逆行，寻找大瀑布。','到达前哨，向破墙旁的守卫报到。','进入前哨，取得巨凶斧后破坏锁链障碍。']],
+      ['钢铁巨塔','主线','悲泣溪谷','第二章',['参考：推进杀气塔区域，寻找通路并击败追命。']],
+      ['林中血，镜中蛇','主线','血色森林','第三章',['沿道路前往庞镇，寻找受阻后的其他路线。','穿过血色森林，前往陆家村。']],
+      ['失心村','主线','陆家村','章节待确认',['找到走私密道并进入井中。','使用升降设施，利用眼球打开人偶机关。','经过密道进入庞镇。']],
+      ['死镇','主线','庞镇','章节待确认',['前往玉儿在庞镇的家。','进入地下酒馆，通过通道前往后街。']],
+      ['心之踪迹','主线','庞镇','章节待确认',['在后街继续寻找“心”。','开启舞狮堂，寻找能够烧开藤蔓的武器。','寻找通往戏梦山庄的道路。']],
+      ['四大蛇屋','主线','庞镇','章节待确认',['参考：调查白、黑、赤蛇屋，取得打开青蛇屋所需之物。','前往青蛇屋，破解机关并继续推进。']],
+      ['破局','主线','戏梦山庄','章节待确认',['进入戏梦山庄，寻找完美容器。','前往断魂山，寻找戏票并进入戏楼。','使用虎炮炸开挡路墙壁。']],
+      ['断魂','主线','断魂山','章节待确认',['前往断魂崖，推进最终阶段。']],
+      ['溪谷深处','重要异闻','悲泣溪谷','章节待确认',['参考：调查溪谷深处，具体触发与目标待确认。']],
+      ['红房子','重要异闻','悲泣溪谷','章节待确认',['与三眼人偶对话，了解红房子与梦差。','找到人偶舌头，使用它进入红房子。']],
+      ['血脉觉醒','重要异闻','悲泣溪谷','跨区域',['完成悲泣溪谷龙柱试炼。','完成血色森林·镜林龙柱试炼。','完成梅谷湖·湖中龙柱试炼。','完成梅谷湖·护法四像镜龙柱试炼。','完成戏梦山庄龙柱试炼。'],'参考：最后试炼地点部分攻略归入庞镇；建议在最终战前完成。'],
+      ['虚空幻象','重要异闻','血色森林','章节待确认',['参考：调查血色森林的迷雾及虚空相关线索；详细步骤待确认。']],
+      ['昆仑三杰','重要异闻','悲泣溪谷','跨区域',['参考：在悲泣溪谷杀气塔附近与受伤的正道弟子交谈。','调查昆仑三杰的去向。','前往正道大营及后续区域继续调查；具体阶段待确认。']],
+      ['梦差幻境','重要异闻','陆家村','跨区域',['参考：在陆家村、正道大营和枷笼山追查梦差幻境；各阶段触发条件待确认。']],
+      ['机关船','重要异闻','庞镇','章节待确认',['参考：调查庞镇与机关船有关的线索；具体操作与步骤待确认。']],
+      ['幻术琵琶','重要异闻','陆家村','跨区域',['调查损坏的琵琶并寻找修复线索。','参考：在正道大营、梅谷湖和庞镇寻找所需部件。','找到相关人物修复琵琶；各部件位置待确认。']],
+      ['湖心秘密','重要异闻','梅谷湖','跨区域',['参考：调查陆家村、庞镇、梅谷湖与悲泣溪谷的相关线索。','解开湖心秘密，后续与虚空交流；具体步骤待确认。'],'参考：有攻略建议进入戏梦山庄前完成，具体截止说法存在差异。'],
+      ['泣声何来','重要异闻','血色森林','跨区域',['参考：沿哭声线索调查血色森林、梅谷湖与枷笼山。','到达枷笼山神庙并调查哭声来源；具体前置待确认。'],'参考：有攻略称进入戏梦山庄前应先完成神庙相关阶段。'],
+      ['浮华引','重要异闻','梅谷湖','章节待确认',['参考：调查梅谷湖相关幻境；触发与流程待确认。']],
+      ['一朵血肉花','异闻','悲泣溪谷','第一章',['在初见玉儿处与玉儿对话。','前往血肉花田，击败新娘阿花，取得双生血肉花。','回驿站把花交给玉儿。','到庞镇后查看玉儿父亲的状况，使用剩余血肉花。'],'参考：建议在击败白赤练之前交付，其他攻略的截止节点略有差异。'],
+      ['凶斧','异闻','悲泣溪谷','第一章',['在残偶谷底铃铛附近拾取四凶斧案卷。','收集溪谷房屋、驿站和斧老大关押处的案卷。','击败斧老大，继续调查副官线索。','取得杀气塔底层营地钥匙并收集塔中证据。','后续返回溪谷，通过相关路径补齐证据。','到庞镇向见识之子交付证据；奖励关联巨凶斧铸魂材料。']],
+      ['难言之隐','异闻','悲泣溪谷','第一章',['在驿站被铁链封住的院落附近调查。','击败彭猛，使用巨凶斧破开铁链。','调查院落并与队长交谈，取得手令。','持手令找到远眺龙柱附近的蓝衣副官，取得线索。','返回驿站告知队长调查结果。'],'参考：建议在击败白赤练前完成。'],
+      ['医者学徒（见习医师）','异闻','悲泣溪谷','第一章',['在驿站与玉儿对话接取药方。','收集药材：凝脂叶。','收集药材：金创草。','收集药方上的第三味药材（名称与位置待确认）。','将三味药材交还玉儿，获得香薰药盒。'],'易错过：攻略建议玉儿离开驿站前交付；另一攻略建议击败荆野前完成。'],
+      ['清理门户','异闻','悲泣溪谷','第一章',['与驿站屋顶的老弓手对话。','前往无情弓手营地，清理堕落弟子并取得断弦的弓羽。','返回驿站交给老弓手，获得羽弓。'],'参考：建议击败白赤练前完成。'],
+      ['三面混沌','异闻','悲泣溪谷','跨区域',['调查三面魔偶的线索。','在戏梦山庄寻找魔偶的记忆之花。','返回溪谷，击败圣母像裂缝中的三面魔偶。','参考：携炽刃前往镜林，追击并击败魔偶；具体前置待确认。']],
+      ['隔绝楔子','异闻','悲泣溪谷','跨区域',['在悲泣溪谷为友善影卫寻找原石并交付。','在庞镇寻找原石并交付。','在血色森林寻找原石并交付。','参考：在断魂山道找到原石并交付鬼斩客。','再次与相关人物会面，完成后续；顺序以日志为准。']],
+      ['一个不留','异闻','陆家村','跨区域',['返回悲泣溪谷驿站和血色森林营地调查。','在驿站寻找苦叶寺慧觉及遗物。','在血色森林营地调查并取得飞贼遗物。','将慧觉遗物交给陆家村苦叶寺僧人。','将飞贼遗物交给其同伴。'],'参考：建议在进入陆家村井中前完成相关阶段。'],
+      ['盗亦有道','异闻','血色森林','第三章',['在血色森林取得“滑溜手”的血书。','前往贼人营地，将血书交给梁上君。','回答关于信件的问题，获得屏息绑带。'],'参考：建议击败白赤练前完成。'],
+      ['救死扶伤','异闻','血色森林','第三章',['与贼人营地的玉儿对话，取得失散飞贼记录。','治疗陷阱附近小洞穴中的伤者。','治疗陷阱附近地下洞穴中的伤者。','打开崖边驿馆地窖，治疗地下通道中的伤者并取得地牢钥匙。','打开贼人营地地牢并治疗第四名伤者。','向玉儿复命，获得静心小葫芦。'],'参考：建议击败白赤练前完成。'],
+      ['白山秘闻','异闻','血色森林','第三章',['在贼人营地前的桥上与白山派弟子对话。','在崖边驿馆找到地窖摇柄，进入密室并与受伤的孟师妹交谈。','到正道大营寻找白山派掌门。','击败乌冷霜后检查花丛中的毕滔滔遗体。','前往校场，击败毕滔滔的人偶形态。'],'参考：建议白赤练之前接取，并在击败玉璧前检查遗体。'],
+      ['归途','异闻','陆家村','跨区域',['在陆家村与老根头对话。','打开村下走私密道后，返回告知老根头并接受请求。','到庞镇后清除藤蔓，前往老根头家调查并取得旧木梳。','返回向老根头交付旧木梳。'],'易错过：建议打开密道后立即回去交谈；不同攻略对截止点描述不一致。'],
+      ['兰家大少','异闻','陆家村','跨区域',['在陆家村找到兰家大少并对话。','打开走私密道后返回与他交谈。','前往庞镇继续相遇，取得兰府钥匙。','清理兰府外敌人，与兰家大少交谈并进入府邸。'],'参考：建议进入庞镇之前完成陆家村阶段。'],
+      ['人偶木心','异闻','陆家村','章节待确认',['在幽蓝萤火之庙与人偶女子对话。','前往幸存者庭院，把人偶的信交给书生。','找到书生的遗体。','返回幽蓝萤火之庙，告知人偶，获得人偶木心配件。']],
+      ['再会兄长','异闻','陆家村','跨区域',['调查兄弟分离的线索。','前往梅谷湖陆家村附近浅滩寻找兄长；具体战斗和奖励待确认。']],
+      ['道剑佛心','异闻','庞镇','章节待确认',['在酒馆与毕地道人交谈。','到青蛇屋附近寻找铁匠炉，取得青铜精华。','使用青铜精华为天玄青铜剑铸魂。','返回与毕地道人对话，获得苦叶寺经卷。']],
+      ['头牌花旦','异闻','庞镇','章节待确认',['在酒馆与花旦交谈。','使用花旦的胭脂调查香炉，击败敌人并取得天香阁钥匙。','进入天香阁上层，与舞者互动取得残破舞扇。','将舞扇交还花旦。']],
+      ['方块','异闻','庞镇','跨区域',['在酒馆与渔夫对话，了解两名失踪同伴。','前往梅谷湖调查并寻找相关方块碎片。','返回酒馆告知渔夫，再向酒馆相关人物询问方块。']],
+      ['勿相忘','异闻','庞镇','跨区域',['在庞镇客栈屋顶找到提及周师兄的女子。','前往枷笼山调查周平的下落。','参考：取得幻术琵琶后返回庞镇，找到玉玲并交付信件。']],
+      ['慈母心','异闻','庞镇','章节待确认',['参考：在庞镇后街调查母子相关的记忆之花。','寻找后街地窖摇柄并探索地窖，寻找后续记忆之花。']],
+      ['不灭侠胆','异闻','庞镇','跨区域',['在酒馆与相关人物交谈。','前往正道大营调查七星剑阵及相关掌门。','参考：收集相关记忆之花，完成各阶段；具体位置待确认。']],
+      ['白雪儿','异闻','枷笼山','跨区域',['推进赎罪名单并调查陈柱与人偶相关线索。','使用后街庭院钥匙，回庞镇调查白雪儿。','调查后街井边大树附近的线索。']],
+      ['赎罪名单','异闻','枷笼山','章节待确认',['在枷笼山与痛苦的影卫交谈。','寻找名单并交还，取得后街庭院钥匙等物品。']],
+      ['横刀','异闻','枷笼山','章节待确认',['在悬笼洞穴与受困江湖客对话。','击败巨刀统领毕锋。','返回告知江湖客，取得祭鼎碎片。']],
+      ['英雄悲歌','异闻','枷笼山','章节待确认',['在悬笼附近放下牢笼，与刘义交谈。','在统领台及夫人祠附近寻找机关部件和墨玑遗物。','取得墨玑染血的剑并交给刘义，获得墨血无痕。'],'参考：注意保护刘义；任务结果可能受到其生存状态影响。'],
+      ['以彼之道','异闻','血色森林','后期回访',['后期返回血色森林杀气塔六层，与相关人物交谈。','装备妖锯和铁拳套，仅使用指定武器完成切磋。']],
+      ['拳心','异闻','血色森林','后期回访',['后期在杀气塔六层与铁拳相关人物交谈。','前往积雪镜林的铁拳大师墓碑，调查取得拳心碎片。']],
+      ['大黄','异闻','地区待确认','章节待确认',['参考：寻找失踪的猎犬大黄；接取位置及后续待确认。']],
+      ['魔教之女','异闻','正道大营','章节待确认',['参考：调查红衣人物的身份及后续；具体流程待确认。'],'参考：有攻略提示战斗中应避免杀死红衣人物。'],
+      ['入梦祈子','异闻','陆家村','章节待确认',['参考：寻找寄宿织女灵魂的人偶，并返回调查织女；具体地点待确认。']],
+      ['相煎何急','异闻','庞镇','章节待确认',['参考：调查失踪的农夫弟弟；最终位置待确认。']],
+      ['小翠','异闻','地区待确认','跨区域',['参考：寻找小翠的家人、打开山门并救出陆三千；各阶段及分支顺序待确认。']],
+      ['崇拜大侠的小雪','异闻','庞镇','章节待确认',['待确认：接取地点、具体步骤与奖励。']],
+      ['龙柱','收集','悲泣溪谷','跨区域',['悲泣溪谷龙柱。','血色森林·镜林龙柱。','梅谷湖·湖中龙柱。','梅谷湖·护法四像镜龙柱。','戏梦山庄龙柱（参考：部分攻略归入庞镇）。']],
+      ['狡兔三窟','收集','血色森林','跨区域',['找到血色森林的妙手小张藏身处。','参考：寻找其余四处藏身处；地点和各区域前置待确认。']],
+      ['妙手空空','收集','血色森林','跨区域',['收集血色森林奇珍。','向妙手小张交付血色森林奇珍。','收集陆家村奇珍。','向妙手小张交付陆家村奇珍。','收集庞镇奇珍。','向妙手小张交付庞镇奇珍。','收集梅谷湖奇珍。','向妙手小张交付梅谷湖奇珍。','收集戏梦山庄奇珍。','向妙手小张交付戏梦山庄奇珍。']],
+      ['弦音','收集','血色森林','章节待确认',['参考：寻找相关记忆之花；各花位置待确认。']],
+      ['少主','收集','陆家村','章节待确认',['参考：寻找沐小葵留下的五条丝带；各丝带位置待确认。'],'参考：相关额外战斗及奖励可能错过，建议挑战前先收齐。'],
+      ['舞狮尊主','收集','庞镇','章节待确认',['参考：寻找舞狮尊主相关记忆之花；具体位置待确认。']],
+      ['榕树之心','收集','血色森林','跨区域',['血色森林：寻找并完成相关榕树挑战，位置待确认。','正道大营：寻找并完成相关榕树挑战，位置待确认。','庞镇：寻找并完成相关榕树挑战，位置待确认。','梅谷湖：寻找并完成相关榕树挑战，位置待确认。','枷笼山：寻找并完成相关榕树挑战，位置待确认。']],
+      ['七星剑阵','收集','正道大营','章节待确认',['参考：寻找七星剑阵相关记忆之花；具体位置待确认。']],
+      ['白影','收集','梅谷湖','章节待确认',['参考：寻找白影相关记忆之花；具体数量和位置待确认。']],
+      ['正义蒙尘','收集','枷笼山','章节待确认',['参考：寻找黄星相关记忆之花；具体位置待确认。']]
+    ];
+    const taskRisks={
+      '医者学徒（见习医师）':'建议玉儿仍在悲泣溪谷驿站时交齐三味药。资料对截止点有分歧：有的称玉儿离开驿站后，有的称击败荆野后会错过；以较早时机处理更稳妥。',
+      '一朵血肉花':'尽早取得双生血肉花并交给玉儿。攻略分别以击败白赤练和抵达陆家村为截止节点，建议在挑战白赤练前处理。',
+      '难言之隐':'攻略称击败白赤练后，溪谷驿站的调查可能关闭；建议在挑战她之前向队长交付线索。',
+      '清理门户':'攻略称击败白赤练后任务会关闭，并可能错过羽弓；建议战前交还断弦的弓羽。',
+      '盗亦有道':'攻略称击败白赤练后贼人营地变化，任务可能失败；建议战前交信并回答问题。',
+      '救死扶伤':'攻略称击败白赤练后无法继续救治贼人；建议战前治好四人并向玉儿复命，避免影响相关成就。',
+      '白山秘闻':'攻略建议击败白赤练前在血色森林接取；到正道大营后，在击败玉璧前先检查花丛中的毕滔滔遗体。',
+      '隔绝楔子':'建议离开悲泣溪谷前先交付第一颗原石；攻略未确认具体失效节点。',
+      '一个不留':'有攻略称进入陆家村入口的井后，贼人遗物相关步骤会失败；建议入井前回访溪谷和血色森林并完成交付。',
+      '归途':'打开走私密道后先返回老根头处接受请求。攻略对截止点有分歧：有的称进入庞镇，有的称抵达后街；建议进入庞镇前处理。',
+      '兰家大少':'有攻略称进入庞镇前需完成陆家村的再次对话；打开密道后建议先返回找兰家大少。确切失效点待核实。',
+      '泣声何来':'有攻略称穿过通往戏梦山庄的桥后，枷笼山神庙的两个调查目标无法继续；建议过桥前核对日志并完成。',
+      '湖心秘密':'结局条件及截止点的攻略说法不一；建议进入戏梦山庄前完成能进行的湖心阶段，并在最终战前核对后续目标。',
+      '血脉觉醒':'若追求相关结局，建议在最终战前完成五处龙柱试炼；有攻略认为通关后仍可补任务，但无法追溯改变已选结局。',
+      '魔教之女':'有攻略称战斗中杀死红衣人物会导致相关后续失败；建议保留其性命。',
+      '英雄悲歌':'有攻略称刘义死亡会使任务失败并错过墨血无痕；推进时注意保护他。',
+      '不灭侠胆':'攻略称部分正道高手跪地时需及时结束战斗，错过时机可能无法获得对应记忆之花；适用范围及失败次数仍待核实。',
+      '少主':'参考：相关额外战斗和奖励可能错过；建议挑战沐小葵前先收集五条丝带，具体截止点待核实。'
+    };
+    const taskRiskSources={'隔绝楔子':'https://www.powerpyx.com/phantom-blade-zero-trophy-guide-roadmap/','兰家大少':'https://www.keengamer.com/articles/guides/phantom-blade-zero-all-33-tales-and-side-quests-walkthrough/','少主':'https://www.gamersky.com/handbook/202610/2238132_7.shtml','血脉觉醒':'https://www.powerpyx.com/phantom-blade-zero-true-ending-guide/'};
+    // Only explicit prerequisites are constrained; independent collection remains free-order.
+    const taskDependencies={
+      '逆流而上':{1:[0],2:[1]},'林中血，镜中蛇':{1:[0]},'失心村':{1:[0],2:[1]},'死镇':{1:[0]},'心之踪迹':{1:[0],2:[1]},'四大蛇屋':{1:[0]},'破局':{1:[0],2:[1]},'红房子':{1:[0]},
+      '一朵血肉花':{2:[1],3:[2]},'难言之隐':{2:[1],3:[2],4:[3]},'医者学徒（见习医师）':{4:[0,1,2,3]},'清理门户':{2:[1]},'盗亦有道':{1:[0],2:[1]},'救死扶伤':{4:[3],5:[1,2,3,4]},'白山秘闻':{4:[3]},'归途':{1:[0],2:[1],3:[2]},'兰家大少':{1:[0],2:[1],3:[2]},'人偶木心':{2:[1],3:[2]},'道剑佛心':{2:[1],3:[2]},'头牌花旦':{2:[1],3:[2]},'方块':{2:[1]},'白雪儿':{2:[1]},'赎罪名单':{1:[0]},'横刀':{2:[1]},'英雄悲歌':{2:[1]},'以彼之道':{1:[0]},'拳心':{1:[0]},
+      '妙手空空':{1:[0],3:[2],5:[4],7:[6],9:[8]}
+    };
+    // Stage locations reflect the documented next objective; unknown locations remain unassigned.
+    const taskStepRegions={
+      '破局':['戏梦山庄','断魂山','断魂山'],
+      '血脉觉醒':['悲泣溪谷','血色森林','梅谷湖','梅谷湖','戏梦山庄'],
+      '一朵血肉花':['悲泣溪谷','悲泣溪谷','悲泣溪谷','庞镇'],
+      '凶斧':['悲泣溪谷','悲泣溪谷','悲泣溪谷','悲泣溪谷','悲泣溪谷','庞镇'],
+      '三面混沌':['悲泣溪谷','戏梦山庄','悲泣溪谷','血色森林'],
+      '隔绝楔子':['悲泣溪谷','庞镇','血色森林','断魂山',null],
+      '一个不留':[null,'悲泣溪谷','血色森林','陆家村',null],
+      '白山秘闻':['血色森林','血色森林','正道大营','正道大营','正道大营'],
+      '归途':['陆家村','陆家村','庞镇','陆家村'],
+      '兰家大少':['陆家村','陆家村','庞镇','庞镇'],
+      '再会兄长':['陆家村','梅谷湖'],
+      '方块':['庞镇','梅谷湖','庞镇'],
+      '勿相忘':['庞镇','枷笼山','庞镇'],
+      '不灭侠胆':['庞镇','正道大营',null],
+      '白雪儿':['枷笼山','庞镇','庞镇'],
+      '龙柱':['悲泣溪谷','血色森林','梅谷湖','梅谷湖','戏梦山庄'],
+      '妙手空空':['血色森林','血色森林','陆家村','陆家村','庞镇','庞镇','梅谷湖','梅谷湖','戏梦山庄','戏梦山庄'],
+      '榕树之心':['血色森林','正道大营','庞镇','梅谷湖','枷笼山']
+    };
+    let taskType='全部';
+    const taskKey=name=>'task:'+name, taskStepKey=(name,index)=>'task-step:'+name+':'+index;
+    const openTaskNames=new Set();
+    function taskRegion(row){const regions=taskStepRegions[row[0]];if(!regions)return row[2];const next=row[4].findIndex((_,i)=>!owned[taskStepKey(row[0],i)]);if(next<0)return regions[regions.length-1]||row[2];return regions[next]||'地区待确认'}
+    function taskStepBlock(name,index,checked){const deps=taskDependencies[name]||{};if(checked){const later=Object.keys(deps).map(Number).find(i=>deps[i].includes(index)&&owned[taskStepKey(name,i)]);return later===undefined?'':'请先取消后续步骤 '+(later+1)}const missing=(deps[index]||[]).filter(i=>!owned[taskStepKey(name,i)]);return missing.length?'请先完成步骤 '+missing.map(i=>i+1).join('、'):''}
+    function fillTasks(){
+      const host=document.querySelector('#task-list');host.replaceChildren();const query=document.querySelector('#task-search').value.trim().toLowerCase();
+      const order=['悲泣溪谷','血色森林','陆家村','庞镇','正道大营','梅谷湖','枷笼山','戏梦山庄','断魂山','地区待确认'];
+      let previous='';const rows=taskData.map((row,index)=>({row,index,region:taskRegion(row),done:!!owned[taskKey(row[0])]})).filter(({row,region,done})=>(taskType==='全部'||row[1]===taskType)&&(!query||(row.flat().join(' ')+' '+region+' '+(taskRisks[row[0]]||'')).toLowerCase().includes(query))&&(statusByTab.tasks==='全部'||(statusByTab.tasks==='易错过'?!!taskRisks[row[0]]:statusByTab.tasks==='已完成'?done:!done))).sort((a,b)=>Number(a.done)-Number(b.done)||order.indexOf(a.region)-order.indexOf(b.region)||a.index-b.index);
+      for(const {row,region,done} of rows){const [name,type,,chapter,steps,warning]=row,group=(done?'已完成 · ':'')+region;if(group!==previous){const heading=document.createElement('h3');heading.className='task-group';heading.textContent=group;host.append(heading);previous=group}
+        const card=document.createElement('article');card.className='task-card';card.dataset.taskName=name;const title=document.createElement('div');title.className='task-title';const label=document.createElement('label');label.className='check-line';const check=document.createElement('input');check.type='checkbox';check.checked=done;check.setAttribute('aria-label','标记任务完成：'+name);check.addEventListener('change',()=>{owned[taskKey(name)]=check.checked;persistOwned();fillTasks()});label.append(check);
+        const details=document.createElement('details');details.open=openTaskNames.has(name);details.addEventListener('toggle',()=>{if(details.open)openTaskNames.add(name);else openTaskNames.delete(name)});const summary=document.createElement('summary');summary.textContent=name;details.append(summary);const meta=document.createElement('div');meta.className='task-meta';meta.textContent=type+' · 下一步：'+region+' · '+chapter;details.append(meta);
+        if(warning&&!taskRisks[name]){const note=document.createElement('p');note.className='task-warning';note.textContent=warning;details.append(note)}
+        const count=document.createElement('div');count.className='step-count';const bar=document.createElement('progress');bar.max=steps.length;const list=document.createElement('div');list.className='task-steps';const refresh=()=>{const completed=!!owned[taskKey(name)],n=completed?steps.length:steps.filter((_,i)=>owned[taskStepKey(name,i)]).length;count.textContent='步骤进度 '+n+' / '+steps.length+(completed?' · 任务已完成，步骤计入统计':' · 可独立勾选');bar.value=n;updateTaskProgress()};
+        steps.forEach((step,i)=>{const line=document.createElement('label');line.className='task-step';const input=document.createElement('input');input.type='checkbox';input.checked=!!owned[taskStepKey(name,i)];const block=taskStepBlock(name,i,input.checked);input.disabled=!!block;input.setAttribute('aria-label',name+'：'+step+(block?'（'+block+'）':''));const text=document.createElement('span');text.textContent=(i+1)+'. '+step+(block?'（'+block+'）':'');input.addEventListener('change',()=>{const previousRegion=taskRegion(row);owned[taskStepKey(name,i)]=input.checked;const moved=taskRegion(row)!==previousRegion;openTaskNames.add(name);persistOwned();fillTasks();if(moved){const target=[...host.querySelectorAll('.task-card')].find(item=>item.dataset.taskName===name);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}});line.append(input,text);list.append(line)});
+        details.append(count,bar,list);title.append(label,details);card.append(title);if(taskRisks[name]){const note=document.createElement('p');note.className='task-warning';const badge=document.createElement('strong');badge.textContent='⚠ 易错过 / 易失败：';note.append(badge,document.createTextNode(taskRisks[name]+' '));const riskSource=document.createElement('a');riskSource.href=taskRiskSources[name]||'https://allthings.how/phantom-blade-zero-missables/';riskSource.target='_blank';riskSource.rel='noopener';riskSource.textContent='查看提醒来源 ↗';note.append(riskSource);card.append(note)}host.append(card);refresh()}
+      if(!rows.length){const empty=document.createElement('p');empty.className='task-note';empty.textContent='没有符合条件的任务。';host.append(empty)}updateTaskProgress();
+    }
+    function updateTaskProgress(){document.querySelector('#task-progress').textContent=taskData.filter(row=>owned[taskKey(row[0])]).length+' / '+taskData.length;let checked=0,total=0;taskData.forEach(row=>row[4].forEach((_,i)=>{total++;if(owned[taskKey(row[0])]||owned[taskStepKey(row[0],i)])checked++}));document.querySelector('#task-step-progress').textContent=checked+' / '+total}
+    const taskTypes=document.querySelector('#task-types');['全部','主线','重要异闻','异闻','收集'].forEach(type=>{const b=document.createElement('button');b.type='button';b.className='filter'+(type==='全部'?' active':'');b.textContent=type;b.addEventListener('click',()=>{taskType=type;taskTypes.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));fillTasks()});taskTypes.append(b)});document.querySelector('#task-search').addEventListener('input',fillTasks);fillTasks();
+
+
+    // The identifier pairs a guide's region and collectible number, avoiding ordinal changes when sorting.
+    const fragmentData=[
+      ['w12','琥珀','悲泣溪谷','残偶谷底·红线障壁','击败连接红丝线的持盾敌人，打开旁边宝箱。'],
+      ['w15','琥珀','悲泣溪谷','锈刃凉亭·山路','从铃铛上楼并攀墙，击败从路边箱子里出现的敌人。'],
+      ['w21','黑石','悲泣溪谷','驿站·牢门','在驿站上方小院取得牢门钥匙，返回驿站入口附近的牢门，打开门内宝箱。'],
+      ['w24','琥珀','悲泣溪谷','驿站·锁链院落','先击败彭猛取得巨凶斧，再破开驿站锁链，清除院内敌人。'],
+      ['w30','黑石','悲泣溪谷','溪谷平原·恶弓手营地','从溪谷平原入口上坡进入弓手营地，清理营地弓手。'],
+      ['w44','琥珀','悲泣溪谷','悲泣溪谷龙柱·洞穴','在远眺龙柱处取得锈蚀龙形钥匙，打开龙柱方向的洞门，击败洞内敌人。'],
+      ['w49','黑石','悲泣溪谷','远眺龙柱处·瀑布','过木桥下到村落，沿河向大瀑布方向走，开启木平台上的宝箱。'],
+      ['w50','黑石','悲泣溪谷','溪谷杀气塔底','从远眺龙柱处附近进入塔下洞穴，沿路上楼，击败塔底僧人。'],
+      ['c05','黑石','血色森林','荒废官道·洞穴','沿官道至洞穴和可走墙的长廊，落到下层，在敌人附近拾取。'],
+      ['c12','黑石','血色森林','挂笼小道·毒水洞穴','沿悬崖找到妙手小张附近洞穴，下到底部毒水区域开宝箱；毒水会持续造成伤害。'],
+      ['c19','琥珀','血色森林','亡命徒陷阱·坑道','先在附近洞窟取得坑道开关，打开岔路口坑道，下梯子后进左侧小门开宝箱。'],
+      ['c31','黑石','血色森林','飞贼营地·上层院落','从营地穿过守卫洞窟，沿楼梯上到院落，在对面房屋内开宝箱。'],
+      ['c35','琥珀','血色森林','悬崖山舍·地窖毒雾房','取得山舍二层的地窖开关，打开地窖，在楼梯下右侧毒雾房开启宝箱。'],
+      ['c36','黑石','血色森林','悬崖山舍·地窖平台','进入山舍地窖，落到两座平台之间的木板上，在平台下寻找碎片和机关密室开关。'],
+      ['c39','琥珀','血色森林','飞贼营地·地牢底层','在山舍地窖取得飞贼营地地牢钥匙，打开营地深处牢门，下到洞窟底层，在木平台下寻找。'],
+      ['c40','琥珀','血色森林','飞贼营地·地牢上层','进入地牢底层击败敌人并取得洞窟监牢牢房钥匙，上梯子打开上层牢房宝箱。'],
+      ['l11','黑石','陆家村','周弼战斗场地','击败守门人后，打开战斗场地内宝箱。'],
+      ['l16','琥珀','陆家村','三人偶水井·河边','与河边抱着妻子的村民交谈；击败附近敌人并取得记忆之花后，再回去对话。'],
+      ['l27','黑石','陆家村','大廊桥·树下棺材','从大廊桥下方开阔区清除敌人，击败树附近敌人，调查树下棺材。'],
+      ['l31','琥珀','陆家村','大廊桥·岔路尽头','解除廊桥红线后过桥，岔路向右，进入建筑下梯子，到崖边打开宝箱。'],
+      ['l44','黑石','陆家村','飞贼密道·河边','在苦叶寺碧海大师残躯战斗区域附近，沿河上行，打开宝箱。'],
+      ['l54','琥珀','陆家村','幸存者庭院·房屋外','离开幸存者庭院铃铛前往右侧建筑，在进入建筑前检查左侧平台上的宝箱。'],
+      ['l70','琥珀','陆家村','沐小葵战后·码头','在码头靠树处打开宝箱。攻略提示离开后电梯可能损坏，建议离开前拾取；其他资料对此有分歧。'],
+      ['l71','黑石','陆家村','人偶试验场·走私密道','从人偶试验场进入走私密道，在解除红线障碍的敌人后方寻找。'],
+      ['p03','黑石','庞镇','废弃酒窖·锁门另一侧','从废弃酒窖沿主路走到锁门另一侧，在道路前方寻找。'],
+      ['p04','琥珀','庞镇','废弃酒窖·屋顶','沿废弃酒窖外道路到屋顶，在一侧较低的小平台开启宝箱。'],
+      ['p11','黑石','庞镇','市集·建筑阳台','进入市集附近建筑上到顶层，从楼梯旁破洞落到下层阳台，检查宝箱。'],
+      ['p17','琥珀','庞镇','八卦阁前路口·阳台','沿八卦阁前路口的楼梯与小巷前进，检查右侧建筑阳台尽头的宝箱。'],
+      ['p20','黑石','庞镇','斩骑战斗场地·小巷','从斩骑场地进入左侧小院，沿巷子寻找尽头宝箱。'],
+      ['p32','琥珀','庞镇','幻鬼酒馆·屋顶','离开酒馆到屋顶，沿左侧屋顶前进，从屋顶破洞落入屋内，回头寻找宝箱。'],
+      ['p40','黑石','庞镇','后街乘凉处·敌人','从后街乘凉处铃铛出发，击败前方敌人。'],
+      ['p41','琥珀','庞镇','后街乘凉处·祭坛','从铃铛上石阶穿过小巷，攀左墙进入破损建筑，沿路到祭坛拾取。'],
+      ['p42','黑石','庞镇','后街乘凉处·小巷','从祭坛所在建筑进入小巷，击败巷内敌人。'],
+      ['p45','琥珀','庞镇','窄巷民居二楼·滑索','从二楼铃铛跳下后乘滑索，检查落点前方宝箱。'],
+      ['p57','黑石','庞镇','青蛇屋附近·洞外庭院','穿过青蛇屋附近的洞穴，击败洞外庭院中的敌人。具体起点需结合图文路线确认。'],
+      ['p61','琥珀','庞镇','青蛇屋附近·楼上','参考：在青蛇屋周边建筑上楼，沿阳台检查拾取点；具体起点待对照图文。'],
+      ['p71','黑石','庞镇','舞狮馆大门','从舞狮馆大门铃铛开门进入，击败正前方敌人。'],
+      ['p-stone-estate-entrance','黑石','庞镇','戏梦山庄正门附近·紫色宝箱','戏梦山庄正门附近，下方的紫色宝箱中获取。具体路线待补充。'],
+      ['p74','琥珀','庞镇','舞狮馆附近·下层阳台','进入附近建筑上楼，从左侧阳台落下，检查楼梯上方宝箱；具体路线可对照原攻略。'],
+      ['p93','琥珀','庞镇','庞镇船坞·建筑楼上','从庞镇船坞铃铛进入附近建筑，上楼寻找。'],
+      ['m07','黑石','正道大营','栈道眺望台·悬崖脚手架','过桥穿过入口，放下右侧梯子，从悬崖右侧落到下方脚手架。'],
+      ['m18','黑石','正道大营','箭塔之下·第二座箭塔','从箭塔之下铃铛前往第二座箭塔，击败塔上敌人。'],
+      ['m23','琥珀','正道大营','夕阳小径·河尽头建筑','从夕阳小径前往榕树附近，跳入河流，沿河至尽头建筑，使用长柄金瓜。'],
+      ['m28','琥珀','正道大营','鸽舍·建筑外平台','从鸽舍铃铛进入建筑爬梯，出门后爬上平台，蹲下穿过左侧洞口。'],
+      ['m40','黑石','正道大营','校场道路附近·屋顶','从大营内部建筑过桥上山，沿左侧崖壁攀上建筑屋顶并击败敌人；具体起点可对照原攻略。'],
+      ['m42','琥珀','正道大营','白山派的覆灭之路','从铃铛前行，击败从树附近出现的敌人。'],
+      ['m46','黑石','正道大营','幽禁之地·乌冷霜','击败软剑乌冷霜获得。'],
+      ['m51','琥珀','正道大营','大营瀑布后方·码头','参考：推进乌冷霜后的区域，在相关码头尽头开启宝箱；码头起点待核实。'],
+      ['g03','琥珀','梅谷湖','庞镇杀气塔上部一层','进入杀气塔上楼，击败僧人。该点按来源归入梅谷湖路线。'],
+      ['g09','黑石','梅谷湖','庞镇杀气塔下部通道','从下部通道铃铛进入前方房间，击败敌人。'],
+      ['g19','黑石','梅谷湖','梅谷湖歌楼码头','解除铃铛附近左侧幻雾，打开宝箱；需要相应驱雾能力。'],
+      ['g28','琥珀','梅谷湖','妙手小张藏身处','从梅谷湖藏身处铃铛落到左侧区域，开启宝箱。'],
+      ['g33','琥珀','梅谷湖','梅谷村东码头·木桥下','返回东码头所在岛屿入口，进入木桥下方，击败敌人。'],
+      ['g34','黑石','梅谷湖','梅谷村东码头·阳台','取得相关门钥匙后爬梯开门，在阳台开启宝箱；具体钥匙位置可对照攻略。'],
+      ['g43','黑石','梅谷湖','黑水帮码头·房屋','击败游龙后进入附近建筑另一侧，打破木箱并检查后方小房间。'],
+      ['g53','琥珀','梅谷湖','白蛇屋码头·房屋背后','从白蛇屋码头进入附近建筑后出来，绕到左侧房屋后方寻找。'],
+      ['g75','琥珀','梅谷湖','幻境遗迹·船附近','从幻境遗迹第三个铃铛反方向前进，到船附近清除全部敌人，包括藏在雪中的敌人。'],
+      ['g77','黑石','梅谷湖','幻境遗迹·屏障左侧','在附近船区清敌后解除屏障，左转在地面寻找；位置参考原路线。'],
+      ['g83','黑石','梅谷湖','幻境遗迹第五铃铛·洞穴','从第五个幻境遗迹铃铛下梯子，击败洞穴中的敌人。'],
+      ['g89','琥珀','梅谷湖','幻境遗迹·船骸','参考：下到船骸另一部分并清理敌人，具体入口需对照图文路线。'],
+      ['j05','黑石','枷笼山','铁屠营地','从铁屠营地铃铛沿正前方道路寻找。'],
+      ['j10','黑石','枷笼山','悬笼洞穴','从悬笼洞穴继续前进，清理开阔区域中的敌人。'],
+      ['j17','琥珀','枷笼山','悬笼附近·营地塔楼','沿悬笼区域道路到小营地，爬上塔楼寻找；原攻略以上一任务目标作参照，起点待核实。'],
+      ['j21','琥珀','枷笼山','夫人祠附近·魁艳艳','击败魁艳艳，取得碎片和升降机摇柄。'],
+      ['j23','黑石','枷笼山','魁艳艳战斗区域附近','从魁艳艳战斗区域回头，检查道路边缘。'],
+      ['j25','琥珀','枷笼山','统领台·影卫','从统领台铃铛沿路返回，与影卫交谈；攻略称选择特定答复后触发战斗，中文选项待核实。'],
+      ['j27','琥珀','枷笼山','洞窟通道·升降机','从洞窟通道沿悬崖向北，用缺失的摇柄启动升降机，升上后在左侧寻找。'],
+      ['j29','黑石','枷笼山','洞窟通道·升降机上方','从升降机上方继续前行，击败道路上的敌人。']
+      ,['e01','黑石','戏梦山庄','傩面祭坛·山崖上层','沿主路前进，先不要落进建筑；绕路攀上山崖，再借抓钩进入上层打开宝箱。']
+      ,['e02','琥珀','戏梦山庄','后山·面具碎片旁','从后山铃铛向东，穿过建筑后前往北侧桥梁；傩面碎片旁的宝箱内。']
+      ,['e03','琥珀','戏梦山庄','戏楼·东侧建筑','从戏楼铃铛向东进入侧区，在建筑内沿楼梯上行，打开宝箱。']
+      ,['e04','黑石','戏梦山庄','戏楼·浅水区','从戏楼附近继续向东，在浅水区域中央开启宝箱。']
+      ,['e05','琥珀','戏梦山庄','校场·北侧','从校场铃铛向北，在剧情对话处向西再向南，寻找侧区宝箱。']
+      ,['e06','黑石','戏梦山庄','回廊·环形走道','从回廊铃铛向西，前往环形走道所在的大区域，在中央寻找。铃铛中文名称以游戏实际显示为准。']
+      ,['e07','琥珀','戏梦山庄','柳亭·庭院东北侧','在柳亭附近推进主路并击败柱旁敌人，检查庭院入口对面的东北侧。']
+      ,['e08','黑石','戏梦山庄','完美容器宅邸·铃铛旁','沿主路进入有大柱子的房间，在铃铛旁寻找。铃铛中文名称以游戏实际显示为准。']
+      ,['cr-amber-mirror','琥珀','血色森林·后期回访','镜林深处·传送门区域','需后期回访：推进戏梦山庄剧情后返回冰雪覆盖的血色森林。从「镜林深处」铃铛向北，进入传送门谜题区域，在第一段旧的东侧传送门前寻找。']
+      ,['cr-amber-tower','琥珀','血色森林·后期回访','血色森林杀气塔·塔后悬崖','需后期回访：从血色森林杀气塔大门铃铛出发，穿过塔体向西北走到塔后悬崖，打开宝箱。铃铛中文名称以游戏实际显示为准。']
+      ,['cr-stone-tower-mid','黑石','血色森林·后期回访','血色森林杀气塔·投弹敌人层','需后期回访：从杀气塔大门向上推进，从斜坡落入投弹敌人所在楼层；绕过楼梯，在通往上一层的另一处楼梯附近开宝箱。']
+      ,['cr-stone-tower-base','黑石','血色森林·后期回访','血色森林杀气塔·塔底','需后期回访：到血色森林杀气塔底层，在塔底铃铛所在楼层寻找宝箱。']
+    ];
+    const fragmentKey=row=>'fragment:'+row[0];
+    function updateFragmentProgress(){for(const [kind,id] of [['琥珀','amber-progress'],['黑石','stone-progress']]){const rows=fragmentData.filter(r=>r[1]===kind&&!r[0].includes('-unknown-'));document.getElementById(id).textContent=rows.filter(r=>owned[fragmentKey(r)]).length+' / '+rows.length}}
+    function fillFragments(){const body=document.querySelector('#fragment-body');body.replaceChildren();const kind=activeTab==='blackstone'?'黑石':'琥珀',pangzhen=fragmentData.filter(r=>r[1]===kind&&(r[2]==='庞镇'||r[2]==='戏梦山庄')),known=pangzhen.filter(r=>!r[0].includes('-unknown-'));document.querySelector('#pangzhen-fragment-summary').textContent='庞镇地图（含戏梦山庄） · '+kind+'已收集 '+known.filter(r=>owned[fragmentKey(r)]).length+' / 12 · 已记录路线 '+known.length+' / 12'+(known.length<12?' · '+(12-known.length)+' 处位置待确认':'');const query=document.querySelector('#fragment-search').value.trim().toLowerCase(),order=['悲泣溪谷','血色森林','陆家村','庞镇','正道大营','梅谷湖','枷笼山','戏梦山庄','血色森林·后期回访','断魂山'];let last='';const rows=fragmentData.map((row,index)=>({row,index,done:!!owned[fragmentKey(row)]})).filter(({row,done})=>(activeTab!=='amber'&&activeTab!=='blackstone'||row[1]===(activeTab==='amber'?'琥珀':'黑石'))&&(!query||row.join(' ').toLowerCase().includes(query))&&(!['amber','blackstone'].includes(activeTab)||statusByTab[activeTab]==='全部'||(statusByTab[activeTab]==='已收集'?done:!done))).sort((a,b)=>Number(a.done)-Number(b.done)||order.indexOf(a.row[2])-order.indexOf(b.row[2])||a.index-b.index);
+      rows.forEach(({row,done},i)=>{const regionLabel=row[2]==='庞镇'?'庞镇（地图统计含戏梦山庄）':row[2]==='戏梦山庄'?'戏梦山庄（计入庞镇地图）':row[2];const group=(done?'已收集 · ':'')+regionLabel;if(group!==last){const tr=document.createElement('tr');tr.className='chapter-row';const td=document.createElement('td');td.colSpan=4;td.textContent=group;tr.append(td);body.append(tr);last=group}const tr=document.createElement('tr');cell(tr,String(i+1),'num');const name=cell(tr,'','weapon'),label=document.createElement('label'),check=document.createElement('input'),text=document.createElement('span');label.className='check-line';check.type='checkbox';check.checked=done;check.disabled=row[0].includes('-unknown-');check.setAttribute('aria-label',check.disabled?'位置待确认，暂不可勾选':'标记已收集：'+row[1]+' '+row[3]);check.addEventListener('change',()=>{owned[fragmentKey(row)]=check.checked;persistOwned();fillFragments()});text.textContent=row[3];label.append(check,text);name.append(label);cell(tr,row[4],'acquire');cell(tr,row[1]==='琥珀'?'杀气琥珀碎片':'黑石碎片','type');body.append(tr)});if(!rows.length)emptyTable(body,4);updateFragmentProgress();scheduleClamps()}
+    document.querySelector('#fragment-search').addEventListener('input',fillFragments);fillFragments();
+
+    function refreshActiveTab(){if(activeTab==='weapons')render();else if(activeTab==='accessories')fillAccessories();else if(activeTab==='medicine')fillMedicine();else if(activeTab==='amber'||activeTab==='blackstone')fillFragments();else if(activeTab==='tasks')fillTasks();else fillAchievements()}
+    function renderStatusFilters(){
+      const host=document.querySelector('#status-filters');host.replaceChildren();
+      const choices=(activeTab==='amber'||activeTab==='blackstone')?['全部','未收集','已收集']:activeTab==='tasks'?['全部','未完成','已完成','易错过']:activeTab==='weapons'?['全部','未完成','缺武器','缺铸魂道具','已完成','易错过']:activeTab==='achievements'?['全部','未完成','已完成','易错过']:activeTab==='accessories'?['全部','未收集','已收集','易错过']:['全部','未收集','已收集'];
+      choices.forEach(value=>{const button=document.createElement('button');button.type='button';button.className='filter'+(statusByTab[activeTab]===value?' active':'');button.textContent=value;button.setAttribute('aria-pressed',String(statusByTab[activeTab]===value));button.addEventListener('click',()=>{statusByTab[activeTab]=value;renderStatusFilters();refreshActiveTab()});host.append(button)});
+    }
+    function knownProgressKeys(){
+      const keys=new Set();main.forEach(row=>{keys.add('m:'+row[0]);keys.add('t:m:'+row[0])});edge.forEach(row=>{keys.add('e:'+row[0]);keys.add('t:e:'+row[0])});accessoriesData.forEach(row=>keys.add('accessory:'+row[0]));medicineData.forEach(row=>keys.add('medicine:'+row[0]));achievementData.forEach(row=>keys.add('achievement:'+row[0]));Object.entries(achievementParts).forEach(([name,parts])=>parts.forEach((_,index)=>keys.add(partKey(name,index))));fragmentData.forEach(row=>keys.add(fragmentKey(row)));taskData.forEach(row=>{keys.add(taskKey(row[0]));row[4].forEach((_,index)=>keys.add(taskStepKey(row[0],index)))});return keys;
+    }
+    document.querySelector('#export-progress').addEventListener('click',()=>{
+      const allowed=knownProgressKeys(),progress=Object.fromEntries(Object.entries(owned).filter(([key,value])=>allowed.has(key)&&typeof value==='boolean'));
+      const blob=new Blob([JSON.stringify({format:'pbz-collection-progress',version:1,progress},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='影之刃零收集进度.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.querySelector('#backup-status').textContent='已导出进度，请妥善保存备份文件。';
+    });
+    const importFile=document.querySelector('#import-file');
+    document.querySelector('#import-progress').addEventListener('click',()=>importFile.click());
+    importFile.addEventListener('change',async()=>{
+      const file=importFile.files&&importFile.files[0];if(!file)return;
+      try{
+        const data=JSON.parse(await file.text());if(!data||data.format!=='pbz-collection-progress'||data.version!==1||!data.progress||typeof data.progress!=='object'||Array.isArray(data.progress))throw new Error('文件格式不正确');
+        const allowed=knownProgressKeys(),entries=Object.entries(data.progress);if(entries.some(([,value])=>typeof value!=='boolean'))throw new Error('进度数据格式不正确');
+        const accepted=entries.filter(([key])=>allowed.has(key));owned={...owned,...Object.fromEntries(accepted)};const saved=persistOwned();
+        render();fillAccessories();fillMedicine();fillAchievements();fillTasks();fillFragments();updateReferenceProgress();
+        document.querySelector('#backup-status').textContent=saved?'已合并 '+accepted.length+' 条记录'+(entries.length>accepted.length?'，已跳过 '+(entries.length-accepted.length)+' 条未知记录。':'。'):'已合并到当前页面，但浏览器无法自动保存，请保留备份。';
+      }catch(error){document.querySelector('#backup-status').textContent='导入失败：'+(error instanceof SyntaxError?'JSON 文件无法解析':error.message)+'。当前记录未更改。'}finally{importFile.value=''}
+    });
+    renderStatusFilters();
+    document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{const tab=button.dataset.tab;activeTab=tab;renderStatusFilters();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));document.querySelector('#accessories').hidden=tab!=='accessories';document.querySelector('#medicine').hidden=tab!=='medicine';document.querySelector('#fragments').hidden=tab!=='amber'&&tab!=='blackstone';document.querySelector('#achievements').hidden=tab!=='achievements';document.querySelector('#tasks').hidden=tab!=='tasks';document.querySelector('.toolbar').hidden=tab!=='weapons';document.querySelector('.toolbar').style.display=tab==='weapons'?'':'none';document.querySelector('.counts').style.display=tab==='weapons'?'':'none';document.querySelector('#accessory-counts').style.display=tab==='accessories'?'flex':'none';document.querySelector('#medicine-counts').style.display=tab==='medicine'?'flex':'none';document.querySelector('#amber-counts').style.display=tab==='amber'?'flex':'none';document.querySelector('#stone-counts').style.display=tab==='blackstone'?'flex':'none';if(tab==='amber'||tab==='blackstone'){document.querySelector('#fragment-title').textContent=tab==='amber'?'杀气琥珀碎片':'黑石碎片';fillFragments()}document.querySelector('#achievement-counts').style.display=tab==='achievements'?'flex':'none';document.querySelector('#task-counts').style.display=tab==='tasks'?'flex':'none';if(tab==='tasks')fillTasks();document.querySelector('#weapon-meta').style.display=tab==='weapons'?'':'none';document.querySelector('#main').style.display=tab==='weapons'?'':'none';document.querySelector('#edge').style.display=tab==='weapons'?'':'none';document.querySelector('#empty').style.display='none';if(tab==='weapons')render();scheduleClamps()}));
+    // Track the current group for each tab as the page scrolls or its lists change.
+    const sectionBar=document.querySelector('#current-section'),sectionName=document.querySelector('#current-section-name');
+    let sectionUpdatePending=false;
+    function updateCurrentSection(){
+      sectionUpdatePending=false;
+      const sectionTab=activeTab==='amber'||activeTab==='blackstone'?'fragments':activeTab;
+      const selectors=activeTab==='weapons'?['#main .section-head h2','#edge .section-head h2']:activeTab==='tasks'?['#tasks .section-head h2','#tasks .task-group']:[`#${sectionTab} .section-head h2`,`#${sectionTab} .chapter-row td`];
+      const headings=[...document.querySelectorAll(selectors.join(','))].filter(el=>el.getClientRects().length);
+      let current=null;for(const heading of headings){if(heading.getBoundingClientRect().top<=48)current=heading;else break}
+      const label=current?current.textContent.trim():'';if(sectionName.textContent!==label)sectionName.textContent=label;
+      const visible=!!label;sectionBar.classList.toggle('visible',visible);document.body.classList.toggle('section-bar-visible',visible);
+    }
+    function scheduleCurrentSection(){if(sectionUpdatePending)return;sectionUpdatePending=true;requestAnimationFrame(updateCurrentSection)}
+    window.addEventListener('scroll',scheduleCurrentSection,{passive:true});window.addEventListener('resize',scheduleCurrentSection);
+    const sectionObserver=new MutationObserver(scheduleCurrentSection);['main','edge','accessories','medicine','fragments','achievements','tasks'].forEach(id=>sectionObserver.observe(document.getElementById(id),{childList:true,subtree:true}));
+    document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',scheduleCurrentSection));
+    document.querySelector('[data-tab="tasks"]').click();
+    window.addEventListener('resize',scheduleClamps);
+
+
+
+
+
+</script>
+</body>
+</html>
