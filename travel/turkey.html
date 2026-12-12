@@ -968,6 +968,96 @@
       gap: 10px
     }
 
+    .custom-days-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 20px
+    }
+
+    .custom-day-btn {
+      background: #fffdf8;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 78px;
+      transition: all .18s ease
+    }
+
+    .custom-day-btn b {
+      display: block;
+      font-size: 14px;
+      line-height: 1.3
+    }
+
+    .custom-day-btn small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    .custom-day-btn:hover {
+      border-color: var(--green);
+      color: var(--green)
+    }
+
+    .custom-day-btn.pending {
+      opacity: .62;
+      background: #f3f1e7
+    }
+
+    .custom-day-btn.active {
+      opacity: 1;
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green)
+    }
+
+    .custom-day-btn.active small {
+      color: rgba(255, 255, 255, .82)
+    }
+
+    .custom-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px
+    }
+
+    .custom-meta span {
+      background: #efede3;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 600
+    }
+
+    .custom-block-label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--orange);
+      font-weight: 700;
+      margin: 0 0 10px
+    }
+
+    .custom-empty {
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    .custom-empty strong {
+      display: block;
+      color: var(--ink);
+      font-size: 17px;
+      margin-bottom: 6px
+    }
+
     :focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 3px
@@ -996,11 +1086,28 @@
         flex: 1 1 140px;
         padding: 7px 10px
       }
+
+      .custom-days-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none
+      }
+
+      .custom-days-bar::-webkit-scrollbar {
+        display: none
+      }
+
+      .custom-day-btn {
+        flex: 0 0 auto;
+        min-width: 72px;
+        padding: 7px 12px
+      }
     }
 
     @media print {
       .tabbar,
-      .plan-switch {
+      .plan-switch,
+      .custom-days-bar {
         display: none !important
       }
 
@@ -1016,7 +1123,7 @@
   <header>
     <div class="nav">
       <a class="brand" href="index.html" style="text-decoration:none">远行手记 <span style="color:#bc6242">/</span> TÜRKİYE</a>
-      <div class="navlinks"><a href="index.html">旅行清单</a><a href="#summary">简略总览</a><a href="#itinerary" data-tab-link="itinerary">每日行程</a><a href="#guides" data-tab-link="guides">交通与避坑</a><a href="#attractions" data-tab-link="attractions">核心地点</a><a href="#budget" data-tab-link="budget">费用预算</a><a href="#stay" data-tab-link="stay">住宿与行前</a><button
+      <div class="navlinks"><a href="index.html">旅行清单</a><a href="#summary">简略总览</a><a href="#itinerary" data-tab-link="itinerary">每日行程</a><a href="#custom" data-tab-link="custom">当日计划</a><a href="#guides" data-tab-link="guides">交通与避坑</a><a href="#attractions" data-tab-link="attractions">核心地点</a><a href="#budget" data-tab-link="budget">费用预算</a><a href="#stay" data-tab-link="stay">住宿与行前</a><button
           class="button" onclick="window.print()">打印 / 存为 PDF</button></div>
     </div>
   </header>
@@ -1094,6 +1201,7 @@
 
     <div class="tabbar noprint" id="mainTabs" role="tablist" aria-label="详细攻略分段切换">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="itinerary">每日详细行程</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="custom">当日计划（2–9号）</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guides">交通与避坑</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="attractions">核心地点速查</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="budget">费用预算账本</button>
@@ -1119,6 +1227,19 @@
         <nav class="daysnav" id="daysnav" aria-label="日期导航"></nav>
         <div id="days"></div>
       </div>
+    </section>
+    </div>
+    <div class="tab-panel" role="tabpanel" data-panel="custom" hidden>
+    <section id="custom">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">DAILY EXECUTION · 2号 — 9号</div>
+          <h2>当日实操计划</h2>
+          <p class="sub">按实际航班时间与已订酒店逐日敲定；上方简略版 5 秒看动线，下方详细版照着走即可（目前先上线 2 号，其余日期陆续补充）。</p>
+        </div>
+      </div>
+      <div class="custom-days-bar noprint" id="customDayBar" role="tablist" aria-label="2号至9号每日计划切换"></div>
+      <div id="customDayContent"></div>
     </section>
     </div>
     <div class="tab-panel" role="tabpanel" data-panel="guides" hidden>
@@ -1623,17 +1744,96 @@
       document.querySelector('#summaryRows').innerHTML = plan.days.map((d, i) => `<tr class="summary-row" data-jump-day="${i}"><td style="white-space:nowrap"><b>${d.date}</b></td><td>${d.city}</td><td>${d.summary} <span class="summary-hint">详情 →</span></td><td>${d.legSummary}</td><td>${d.stay}</td></tr>`).join('');
       document.querySelector('#daysnav').innerHTML = plan.days.map((d, i) => `<a href="#day${i}" class="${i === 0 ? 'active' : ''}"><b>${d.date}</b><small>${d.tag}</small></a>`).join('');
       document.querySelector('#days').innerHTML = plan.days.map((d, i) => `<article class="day" id="day${i}"><div class="daytop"><div><div class="daynum">${d.date} · ${d.city}</div><h3>${d.title}</h3></div><div class="cost"><strong data-daycost="${i}"></strong><small>两人当日预算</small></div></div><div class="timeline">${d.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div><div class="note">${d.note}</div><div class="dayfoot" data-breakdown="${i}"></div></article>`).join('');
-      if (transportOnly) document.querySelectorAll('.detail').forEach(el => el.hidden = true);
+      if (transportOnly) document.querySelectorAll('#days .detail').forEach(el => el.hidden = true);
       if (dayObserver) {
         dayObserver.disconnect();
-        document.querySelectorAll('.day').forEach(el => dayObserver.observe(el));
+        document.querySelectorAll('#days .day').forEach(el => dayObserver.observe(el));
       }
       update();
     }
 
     document.querySelectorAll('.plan-btn').forEach(btn => btn.addEventListener('click', () => applyPlan(btn.dataset.plan)));
     document.querySelectorAll('#balloon,#arrival').forEach(el => el.addEventListener('change', update));
-    document.querySelector('#detailToggle').addEventListener('click', function () { transportOnly = !transportOnly; document.querySelectorAll('.detail').forEach(el => el.hidden = transportOnly); this.textContent = transportOnly ? '显示全部细节' : '仅看交通'; this.setAttribute('aria-pressed', String(transportOnly)) });
+    document.querySelector('#detailToggle').addEventListener('click', function () { transportOnly = !transportOnly; document.querySelectorAll('#days .detail').forEach(el => el.hidden = transportOnly); this.textContent = transportOnly ? '显示全部细节' : '仅看交通'; this.setAttribute('aria-pressed', String(transportOnly)) });
+    const customDaysList = ['2', '3', '4', '5', '6', '7', '8', '9'];
+    const customPlans = {
+      '2': {
+        date: '2号',
+        area: '欧洲老城区',
+        shortTag: '老城已定',
+        title: '07:00 落地 → Erboy Hotel 老城顺时针闭环',
+        meta: ['07:00 IST 落地', '酒店：Erboy Hotel (Sirkeci)', '策略 A：重老皇宫 + 地下水宫', '无午休 · 顺下坡不回头'],
+        brief: [
+          ['07:00–08:30', 'IST 机场落地办理', '过关取行李、Ziraat/Halkbank ATM 取现（选 TRY 拒 DCC）、买 Istanbulkart'],
+          ['08:30–10:15', '进城 → Erboy Hotel', '推荐专车直达酒店寄行李洗脸，楼下街角喝石榴汁/红茶配 Simit 垫肚子'],
+          ['10:25–11:10', '① 地下水宫', '酒店步行 7m，上午排队短、室内凉爽，看 336 根石柱与美杜莎柱底（~€32–40）'],
+          ['11:15–11:45', '② 蓝色清真寺', '步行 4m，免费；赶在 12:30 午礼闭馆前看完（遇周五改 16:00 后补看）'],
+          ['11:45–12:00', '③ 圣索菲亚外围打卡', '步行 3m，避开维修脚手架省 €25，广场拍外观与双清真寺同框'],
+          ['12:05–13:15', '老城午餐歇脚', '先吃饱再进大皇宫！百年烤肉丸 Köftecisi 或 Seven Hills 露台喂海鸥'],
+          ['13:25–16:00', '④ 托普卡帕宫（主角）', '步行 5m，走第二→第三→第四庭院观景台→后宫（约 2.5h；周二闭馆；ISIC 学生票 400 TL）'],
+          ['16:05–16:45', '⑤ 苏莱曼尼耶清真寺', '皇宫门口打车 6–8m 省爬坡！免费看震撼高穹顶 + 露台俯瞰金角湾'],
+          ['16:50–17:30', '⑥ 埃及巴扎 / 香料市场', '从清真寺一路顺下坡走 10m 即达；跳过大巴扎，只逛香料市场试吃甜点'],
+          ['17:35–18:30', '⑦ 加拉塔大桥日落', '步行 5m 到海边与大桥，吹风看垂钓客、海鸥与老城夕阳剪影'],
+          ['18:45–20:15', 'Hocapaşa 晚餐 → 入住', '步行 8m 回酒店旁美食巷吃烤肉串/船型披萨，20:15 走 2m 回 Erboy Hotel 办入住早睡']
+        ],
+        stops: [
+          ['07:00–08:30', 'IST 落地 → 过关、取现、买交通卡', '走外国人通道出关（2026 免签备返程机票和 Erboy Hotel 英文预订单）。到达厅用 Ziraat / Halkbank ATM 取 3,000–4,000 TL（拒汇率转换，永远选 TRY）；在 Biletmatik 买 Istanbulkart（空卡 165 TL，充 300–400 TL，两人可共用）。别在机场买高价游客 SIM 卡。', '机场到达厅 · 提前备好 eSIM'],
+          ['08:30–10:15', '进城 → Erboy Hotel 寄行李 & 垫肚子', '酒店地址：Hoca Paşa, Ebussuud Cd. No:18, 34110 Fatih/İstanbul（步行 2m 到 T1 Gülhane 站与 Hocapaşa 美食巷）。刚下红眼强烈建议约接机专车直达门口（55–70m，约 ¥250–300/车）；省钱可选 Havaist HVL-13 (470 TL) 到 Eminönü 再步行 8m。到前台免费寄大箱、洗脸换平底鞋，楼下街角买 Simit + 鲜榨石榴汁/红茶垫肚子。', '接机专车 55–70m / Havaist HVL-13'],
+          ['10:25–11:10', '① 地下水宫（Yerebatan Sarnıcı）', '放第一站排队最短、室内凉爽省力；慢走 40–45 分钟看 336 根古罗马石柱灯光倒影，走到最深处拍倒置与侧卧的美杜莎头像石柱底座。', '酒店步行 7 分钟 · 日场 ~1,950 TL (€32–40，通票不可用)'],
+          ['11:15–11:45', '② 蓝色清真寺（Sultanahmet Camii）', '入口免费领鞋袋。女生备头巾包头发、穿长裤/过膝裙、不露肩。这个时段刚好在 12:30 午间礼拜闭馆前轻松看完（25–30 分钟）。如 2 号遇周五上午不开放，挪到 16:00 后补看。', '步行 4 分钟 · 免费'],
+          ['11:45–12:00', '③ 圣索菲亚大教堂（Ayasofya）外围打卡', '就在蓝色清真寺正对面；近期教堂内外有维修脚手架和塔吊，跳过 €25 内部门票，在喷泉广场和草坪拍外观穹顶与双清真寺经典同框即可。', '步行 3 分钟 · 外围免费（省 €25）'],
+          ['12:05–13:15', '老城午餐（务必先吃饱再进大皇宫！）', '托普卡帕宫面积大且里面餐饮贵又一般，先吃踏实再逛。二选一：百年老字号 Tarihi Sultanahmet Köftecisi Selim Usta（门牌 1920，烤牛肉丸 + 白豆沙拉 + 咸酸奶，备现金，人均 350–500 TL）；或 Seven Hills 顶楼露台看双清真寺喂海鸥。', '步行 4 分钟 · 坐着歇脚'],
+          ['13:25–16:00', '④ 托普卡帕宫（Topkapı Palace · 本日主角）', '按小红书实测省腿精华动线逛约 2.5 小时：第二庭院（议会厅 + 御膳房中国明代青花瓷）→ 第三庭院（珍宝馆 86 克拉钻石 + 御袍圣物）→ 第四庭院观景台（必坐着吹风歇 15 分钟，360° 俯瞰博斯普鲁斯海峡与金角湾）→ 后宫 Harem（苏丹蓝瓷砖寝宫）。25 岁以下带 ISIC 国际学生证学生票仅 400 TL 含后宫！', '步行 5 分钟 · 成人联票约 €49–54（周二闭馆！）'],
+          ['16:05–16:45', '⑤ 苏莱曼尼耶清真寺（Süleymaniye Camii）', '刚逛完 2.5 小时皇宫别硬爬 25 分钟上坡，直接在皇宫外用 Uber / BiTaksi 打车 6–8 分钟直达门口！殿内穹顶比蓝色清真寺更开阔震撼且人少，出来在外围露台俯瞰金角湾与加拉塔石塔全景。', 'Uber / BiTaksi 打车 6–8 分钟 · 免费'],
+          ['16:50–17:30', '⑥ 埃及巴扎 / 香料市场（Spice Bazaar）', '从苏莱曼尼耶清真寺一路顺下坡步行约 10 分钟即达！彻底跳过同质化严重的大巴扎，只逛小而精的香料市场，拍彩灯穹顶、免费试吃开心果软糖与干果（今天只看不买重物，伴手礼留到 9 号回国前集中买）。', '顺下坡步行 10 分钟 · 免费'],
+          ['17:35–18:30', '⑦ 加拉塔大桥（Galata Bridge）日落收尾', '在桥上和 Eminönü 海边看成排垂钓客、海鸥、跨海渡轮和夕阳染红老城清真寺天际线，吹海风放松放空。', '步行 5 分钟 · 免费（日落时刻按月份微调）'],
+          ['18:45–20:15', '酒店隔壁 Hocapaşa 美食巷晚餐 → 入住早睡', '从桥南步行 8 分钟回到 Erboy Hotel 旁 2 分钟的美食巷，两家高分老店二选一：Şehzade Cağ Kebap（卧式炭烤羊肉串）或 Hocapaşa Pidecisi（现烤船型披萨）。吃完步行 2 分钟回 Erboy Hotel 办入住拿行李、冲澡早睡倒时差！', '步行 8 分钟晚餐 · 步行 2 分钟回酒店']
+        ],
+        note: '随身速查 & 防坑：① 门票预算（单人）：地下水宫 ~€32–40 + 托普卡帕宫联票 ~€49–54（25 岁以下带 ISIC 国际学生证约 400 TL），其余全免费；② 必核星期几：托普卡帕宫周二闭馆，蓝色清真寺周五 14:30 后开放；③ 日落时间：冬季约 17:30–18:00，夏秋约 19:30–20:30，加拉塔桥日落可按季节顺延；④ 防骗：无视掉鞋刷擦鞋匠、打车只用 Uber/BiTaksi、ATM/POS 永远选 TRY。'
+      }
+    };
+    let activeCustomDay = '2';
+    function renderCustomDay(dayNum) {
+      activeCustomDay = customDaysList.includes(String(dayNum)) ? String(dayNum) : '2';
+      document.querySelector('#customDayBar').innerHTML = customDaysList.map(d => {
+        const plan = customPlans[d];
+        const cls = ['custom-day-btn', d === activeCustomDay ? 'active' : '', !plan ? 'pending' : ''].filter(Boolean).join(' ');
+        return `<button type="button" class="${cls}" role="tab" aria-selected="${d === activeCustomDay}" data-custom-day="${d}"><b>${d}号</b><small>${plan ? plan.shortTag : '待定制'}</small></button>`;
+      }).join('');
+      const p = customPlans[activeCustomDay];
+      const box = document.querySelector('#customDayContent');
+      if (!p) {
+        box.innerHTML = `<div class="panel custom-empty"><strong>${activeCustomDay}号实操计划暂未定制</strong>后续敲定当天航班、酒店与具体节奏后，会按「上方简略版 + 下方详细版」补充到这里。</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="panel" style="padding:20px 22px;margin-bottom:20px">
+          <div class="custom-block-label">AT A GLANCE · ${p.date}简略版</div>
+          <h3 style="margin-bottom:10px">${p.date} · ${p.area}｜${p.title}</h3>
+          <div class="custom-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
+          <div class="spot-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th style="white-space:nowrap">时间</th><th style="white-space:nowrap">地点 / 环节</th><th>一句话要点</th></tr></thead>
+              <tbody>${p.brief.map(r => `<tr><td style="white-space:nowrap"><b>${r[0]}</b></td><td style="white-space:nowrap"><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+        <article class="day" id="custom-day-${activeCustomDay}">
+          <div class="daytop">
+            <div>
+              <div class="daynum">${p.date} 详细版 · ${p.area}</div>
+              <h3>${p.title}</h3>
+            </div>
+          </div>
+          <div class="timeline">${p.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div>
+          <div class="note">${p.note}</div>
+        </article>`;
+    }
+    document.querySelector('#customDayBar').addEventListener('click', e => {
+      const btn = e.target.closest('[data-custom-day]');
+      if (!btn) return;
+      renderCustomDay(btn.dataset.customDay);
+    });
     const checklist = ['确认免签资料：≥6个月护照 + 9号23:00英文返程机票单 + 7晚酒店单 + 意外险', '购买 3段内陆机票（含20kg行李）：按选定方案顺序购买 3号晚、5/6号中段、8号晚返IST/SAW', '预订 7晚酒店：2号老城(1晚)、格雷梅露台洞穴(3晚)、伊兹密尔市区(2晚)、8号新城(1晚)', '预订首追日清晨老爷车追热气球（含后两晨天气停飞顺延/退订条款）+ 卡帕接机拼车', '提前买好 8天土耳其 eSIM、配双圆头欧标转换插头、手机装好 Uber/BiTaksi/Moovit/Google Maps', '准备防滑平底运动鞋（石板路救星）、清真寺头巾长裙与卡帕凌晨防风厚外套'];
     document.querySelector('#checks').innerHTML = checklist.map((v, i) => `<label class="check"><input type="checkbox" data-check="${i}"><span>${v}</span></label>`).join('');
     document.querySelectorAll('[data-check]').forEach(el => { try { el.checked = localStorage.getItem('turkey-trip-v2-check-' + el.dataset.check) === '1' } catch (e) { } el.addEventListener('change', () => { try { localStorage.setItem('turkey-trip-v2-check-' + el.dataset.check, el.checked ? '1' : '0') } catch (e) { } }) });
@@ -1646,7 +1846,8 @@
     document.querySelectorAll('[data-tab-link]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = a.dataset.tabLink; activateTab(t, document.querySelector('#mainTabs')); try { history.replaceState(null, '', '#' + t) } catch (err) { } }));
     document.querySelector('#summaryRows').addEventListener('click', e => { const row = e.target.closest('[data-jump-day]'); if (!row) return; const el = document.querySelector('#day' + row.dataset.jumpDay); activateTab('itinerary', el); try { history.replaceState(null, '', '#day' + row.dataset.jumpDay) } catch (err) { } });
     applyPlan(activePlanKey);
-    (() => { const h = location.hash.replace('#', ''); if (['itinerary', 'guides', 'attractions', 'budget', 'stay'].includes(h)) activateTab(h); else if (/^day[0-7]$/.test(h)) activateTab('itinerary', document.querySelector('#' + h)); else activateTab('itinerary') })();
+    renderCustomDay('2');
+    (() => { const h = location.hash.replace('#', ''); if (['itinerary', 'custom', 'guides', 'attractions', 'budget', 'stay'].includes(h)) activateTab(h); else if (/^custom-([2-9])$/.test(h)) { renderCustomDay(h.split('-')[1]); activateTab('custom', document.querySelector('#mainTabs')) } else if (/^day[0-7]$/.test(h)) activateTab('itinerary', document.querySelector('#' + h)); else activateTab('itinerary') })();
   </script>
 </body>
 
