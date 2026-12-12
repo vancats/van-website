@@ -520,8 +520,12 @@
       padding: 9px 8px;
       font-size: 12.5px;
       text-align: left !important;
-      white-space: normal !important;
+      white-space: normal;
       vertical-align: top
+    }
+
+    .nowrap {
+      white-space: nowrap !important
     }
 
     .guide-table th {
@@ -860,7 +864,8 @@
     .summary-hint {
       font-size: 12px;
       color: var(--green);
-      font-weight: 600
+      font-weight: 600;
+      white-space: nowrap
     }
 
     .tabbar {
@@ -1067,7 +1072,7 @@
   <header>
     <div class="nav">
       <a class="brand" href="index.html" style="text-decoration:none">远行手记 <span style="color:#bc6242">/</span> TÜRKİYE</a>
-      <div class="navlinks"><a href="index.html">旅行清单</a><a href="#summary">简略总览</a><a href="#itinerary" data-tab-link="itinerary">每日行程</a><a href="#custom" data-tab-link="custom">当日计划</a><a href="#guides" data-tab-link="guides">交通与避坑</a><a href="#attractions" data-tab-link="attractions">核心地点</a><a href="#budget" data-tab-link="budget">费用预算</a><a href="#stay" data-tab-link="stay">住宿与行前</a><button
+      <div class="navlinks"><a href="index.html">旅行清单</a><a href="#summary">简略总览</a><a href="#custom" data-tab-link="custom">当日计划</a><a href="#guides" data-tab-link="guides">交通与避坑</a><a href="#attractions" data-tab-link="attractions">核心地点</a><a href="#budget" data-tab-link="budget">费用预算</a><a href="#stay" data-tab-link="stay">住宿与行前</a><button
           class="button" onclick="window.print()">打印 / 存为 PDF</button></div>
     </div>
   </header>
@@ -1118,7 +1123,7 @@
         <div>
           <div class="eyebrow">AT A GLANCE · 8天7晚速览</div>
           <h2>简略版行程一览</h2>
-          <p class="sub">已定版：伊斯坦布尔(1晚) → 伊兹密尔(2晚) → 卡帕多奇亚(3晚) → 伊斯坦布尔(1晚)，点击任意一天跳转下方详细时间轴。</p>
+          <p class="sub">已定版：伊斯坦布尔(1晚) → 伊兹密尔(2晚) → 卡帕多奇亚(3晚) → 伊斯坦布尔(1晚)，点击任意一天直接跳转下方「当日计划」对应详情。</p>
         </div>
       </div>
       <div class="panel" style="padding:18px 22px">
@@ -1126,8 +1131,8 @@
           <table class="guide-table">
             <thead>
               <tr>
-                <th style="white-space:nowrap">日期</th>
-                <th>所在城市</th>
+                <th class="nowrap">日期</th>
+                <th class="nowrap">所在城市</th>
                 <th>当日核心安排（简版）</th>
                 <th>关键航班 / 交通</th>
                 <th>当晚住宿</th>
@@ -1140,41 +1145,26 @@
     </section>
 
     <div class="tabbar noprint" id="mainTabs" role="tablist" aria-label="详细攻略分段切换">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="itinerary">每日详细行程</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="custom">当日计划（2–9号）</button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="custom">当日计划</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guides">交通与避坑</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="attractions">核心地点速查</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="budget">费用预算账本</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stay">住宿与行前清单</button>
     </div>
 
-    <div class="tab-panel" role="tabpanel" data-panel="itinerary">
-    <section id="itinerary">
+    <div class="tab-panel" role="tabpanel" data-panel="custom">
+    <section id="custom">
       <div class="sectionhead" style="flex-wrap:wrap">
         <div>
-          <div class="eyebrow">THE JOURNEY</div>
-          <h2>每天怎么走，一眼看清。</h2>
+          <div class="eyebrow">DAILY EXECUTION</div>
+          <h2>当日计划</h2>
+          <p class="sub">与上方简略总览严格一一对应；上方简略表 5 秒看动线，下方详细时间轴照着走即可。</p>
         </div>
         <div class="head-actions noprint">
           <button class="button" id="detailToggle">仅看交通</button>
         </div>
       </div>
-      <div class="layout">
-        <nav class="daysnav" id="daysnav" aria-label="日期导航"></nav>
-        <div id="days"></div>
-      </div>
-    </section>
-    </div>
-    <div class="tab-panel" role="tabpanel" data-panel="custom" hidden>
-    <section id="custom">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">DAILY EXECUTION · 2号 — 9号</div>
-          <h2>当日实操计划</h2>
-          <p class="sub">按实际航班时间与已订酒店逐日敲定；上方简略版 5 秒看动线，下方详细版照着走即可（已上线 2 号、8 号、9 号，其余日期陆续补充）。</p>
-        </div>
-      </div>
-      <div class="custom-days-bar noprint" id="customDayBar" role="tablist" aria-label="2号至9号每日计划切换"></div>
+      <div class="custom-days-bar noprint" id="customDayBar" role="tablist" aria-label="每日计划切换"></div>
       <div id="customDayContent"></div>
     </section>
     </div>
@@ -1199,10 +1189,10 @@
           <table class="guide-table">
             <thead><tr><th>路线</th><th>正确丝滑走法</th><th>耗时 / 费用</th></tr></thead>
             <tbody>
-              <tr><td><strong>4号去程</strong><br>Canopy → 阿拉恰特</td><td>酒店步行 5–7m 至 <code>Halkapınar</code> 乘 M1 到终点 <code>Fahrettin Altay</code> → 步行 2 分钟换 <code>Çeşme Seyahat</code> 直达大巴（买票顺嘴问清当晚切什梅末班时间）</td><td><strong>45–60 分钟</strong><br>240–360 TL</td></tr>
+              <tr><td><strong>4号去程</strong><br>酒店 → 阿拉恰特</td><td>伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）步行 5–7m 至 <code>Halkapınar</code> 乘 M1 到终点 <code>Fahrettin Altay</code> → 步行 2 分钟换 <code>Çeşme Seyahat</code> 直达大巴（买票顺嘴问清当晚切什梅末班时间）</td><td><strong>45–60 分钟</strong><br>240–360 TL</td></tr>
               <tr><td><strong>4号岛内</strong><br>阿拉恰特 → 伊利卡 → 切什梅</td><td>路边挥手拦 <code>Çeşme - Ilıca - Alaçatı</code> 绿松石色 <code>Dolmuş</code> 小巴，上车报 <code>Ilıca Plaj</code> / <code>Çeşme Merkez</code></td><td><strong>5–15 分钟</strong><br>约 30–60 TL <strong>(备现金)</strong></td></tr>
-              <tr><td><strong>4号返程</strong><br>切什梅 → Canopy 酒店</td><td>去始发站 <code>Çeşme Otogar</code> 乘 <code>Çeşme Seyahat</code> 回 <code>Fahrettin Altay</code> 换 M1 至 <code>Halkapınar</code> 步行回酒店</td><td><strong>70–75 分钟</strong><br>240–360 TL</td></tr>
-              <tr><td><strong>机场往返</strong><br>ADB ⇄ Canopy 酒店</td><td>机场连廊直通 <code>İZBAN</code> 直达 <code>Halkapınar</code> 站（步行 5–7m 到酒店，免换乘！İzmirim Kart 空卡 200 TL + 单程 35 TL）。<strong>出站必刷橙色退费机 <code>Para İade</code>！</strong></td><td><strong>25–30 分钟</strong></td></tr>
+              <tr><td><strong>4号返程</strong><br>切什梅 → 酒店</td><td>去始发站 <code>Çeşme Otogar</code> 乘 <code>Çeşme Seyahat</code> 回 <code>Fahrettin Altay</code> 换 M1 至 <code>Halkapınar</code> 步行回酒店</td><td><strong>70–75 分钟</strong><br>240–360 TL</td></tr>
+              <tr><td><strong>机场往返</strong><br>ADB ⇄ 酒店</td><td>机场连廊直通 <code>İZBAN</code> 直达 <code>Halkapınar</code> 站（步行 5–7m 即到伊兹密尔博蒙蒂希尔顿嘉悦里酒店，免换乘！İzmirim Kart 空卡 200 TL + 单程 35 TL）。<strong>出站必刷橙色退费机 <code>Para İade</code>！</strong></td><td><strong>25–30 分钟</strong></td></tr>
             </tbody>
           </table>
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px">
@@ -1286,7 +1276,7 @@
           <div class="legend"><span><i style="background:#214c43"></i>住宿</span><span><i
                 style="background:#799284"></i>交通与航班</span><span><i style="background:#bc6242"></i>门票与热气球</span><span><i
                 style="background:#d9b588"></i>餐饮与其他</span></div>
-          <p class="sub" id="budgetNote" style="margin-top:20px">定版 7 晚按「伊斯坦布尔老城 1晚 + 伊兹密尔 Canopy 2晚 + 格雷梅 Gedik Cave 3晚 + 伊斯坦布尔 Orientbank 1晚」参考估算，实际房费以已预订订单为准。</p>
+          <p class="sub" id="budgetNote" style="margin-top:20px">定版 7 晚按「伊斯坦布尔老城 1晚 + 伊兹密尔博蒙蒂希尔顿嘉悦里酒店 2晚 + 格迪克洞穴酒店 3晚 + 伊斯坦布尔东方银行傲途格精选酒店 1晚」参考估算，实际房费以已预订订单为准。</p>
         </div>
       </div>
     </section>
@@ -1317,10 +1307,10 @@
         <div class="panel">
           <h3>行前与交通备忘</h3>
           <p class="sub">① 2026 免签：中国普通护照免签入境（180 天内 ≤90 天），无需花钱办 e-Visa，打印英文往返机票和 7 晚酒店单备查。</p>
-          <p class="sub">② 老爷车追热气球：5–7 号入住 <code>Gedik Cave Hotel</code> 锁定 6/7/8 号三次清晨窗口（须等民航局放飞绿灯），预订可顺延/退订的车行；凌晨敞篷穿厚防风外套。</p>
+          <p class="sub">② 老爷车追热气球：5–7 号入住格迪克洞穴酒店（Gedik Cave Hotel）锁定 6/7/8 号三次清晨窗口（须等民航局放飞绿灯），预订可顺延/退订的车行；凌晨敞篷穿厚防风外套。</p>
           <p class="sub">③ 第 2 段互飞：5 号 <code>ADB → ASR</code> 直飞多在早/晚，若当天无合适直飞可买中午 <code>TK</code> 经 IST 行李直挂联程飞 <code>NAV</code>。</p>
-          <p class="sub">④ 伊兹密尔交通：入住 <code>Canopy by Hilton Izmir Bomonti</code> 步行 5–7 分钟即到 <code>Halkapınar</code>（İZBAN+M1 枢纽）；4 号坐 M1 到 <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code> 去阿拉恰特。</p>
-          <p class="sub">⑤ 9 号返程：从 <code>Orientbank Hotel</code> 出发，23:00 飞机最迟 17:45 走 <code>T1+M2+M11</code> 地铁零堵车（或 17:15 专车/HVL-13），19:30 到 IST 分流办退税。</p>
+          <p class="sub">④ 伊兹密尔交通：入住伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）步行 5–7 分钟即到 <code>Halkapınar</code>（İZBAN+M1 枢纽）；4 号坐 M1 到 <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code> 去阿拉恰特。</p>
+          <p class="sub">⑤ 9 号返程：从伊斯坦布尔东方银行傲途格精选酒店（Orientbank Hotel Istanbul, Autograph Collection）出发，23:00 飞机最迟 17:45 走 <code>T1+M2+M11</code> 地铁零堵车（或 17:15 专车/HVL-13），19:30 到 IST 分流办退税。</p>
         </div>
       </div>
     </section>
@@ -1346,7 +1336,7 @@
                 <tr><td><strong>地下水宫</strong></td><td>日场 ~1,950 TL（€32–35）</td><td>看 336 根石柱倒影与深处美杜莎底座；通票不可用；室内凉爽轻松</td><td>2号</td></tr>
                 <tr><td><strong>托普卡帕宫（可选）</strong></td><td>约 €49–54（含后宫联票）</td><td><strong>周二闭馆</strong>；2号轻松版不强求，体力充沛可逛免费第一庭院或入内</td><td>2号可选</td></tr>
                 <tr><td><strong>加拉塔石塔 &amp; 独立大街</strong></td><td>塔下免费 / 登塔 €30</td><td>穿防滑鞋走石板坡；顺路吃 <code>Karaköy Güllüoğlu</code> 蜜饼 + <code>Kızılkayalar</code> 湿汉堡</td><td>3号</td></tr>
-                <tr><td><strong>公共渡轮跨欧亚（Kadıköy）</strong></td><td>65.21 TL（刷公交卡）</td><td>从 <code>Orientbank Hotel</code> 步行 5m 至 <code>Eminönü</code> 码头，二楼船尾喂海鸥看日落；亚洲区吃 <code>Çiya Sofrası</code></td><td>8号晚</td></tr>
+                <tr><td><strong>公共渡轮跨欧亚（Kadıköy）</strong></td><td>65.21 TL（刷公交卡）</td><td>从伊斯坦布尔东方银行傲途格精选酒店（Orientbank Hotel Istanbul, Autograph Collection）步行 5m 至 <code>Eminönü</code> 码头，二楼船尾喂海鸥看日落；亚洲区吃 <code>Çiya Sofrası</code></td><td>8号晚</td></tr>
                 <tr><td><strong>多尔玛巴赫切宫 / 巴拉特</strong></td><td>€38–56 / 免费</td><td>新皇宫<strong>周一闭馆</strong>，遇周一自动切换巴拉特彩色老街 + 苏莱曼尼耶清真寺</td><td>9号</td></tr>
               </tbody>
             </table>
@@ -1358,7 +1348,7 @@
             <table class="guide-table">
               <thead><tr><th>核心地点</th><th>门票 / 费用</th><th>最关键实操与避坑</th><th>日期</th></tr></thead>
               <tbody>
-                <tr><td><strong>阿拉恰特（风车 + Kemalpaşa + Hacımemiş）</strong></td><td>免费</td><td>4 号从 <code>Canopy</code> 步行至 <code>Halkapınar</code> 乘 M1 → <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code>；穿平底鞋；周六有大集市；吃 <code>Kumrucu Şevki</code> &amp; <code>İmren</code></td><td>4号</td></tr>
+                <tr><td><strong>阿拉恰特（风车 + Kemalpaşa + Hacımemiş）</strong></td><td>免费</td><td>4 号从伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）步行至 <code>Halkapınar</code> 乘 M1 → <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code>；穿平底鞋；周六有大集市；吃 <code>Kumrucu Şevki</code> &amp; <code>İmren</code></td><td>4号</td></tr>
                 <tr><td><strong>伊利卡海滩（Ilıca Plajı）</strong></td><td>免费公共沙滩</td><td>拦绿松石 <code>Dolmuş</code>（报 <code>Ilıca Plaj</code>，备零钱现金，5–10m），细白玻璃海踩水</td><td>4号</td></tr>
                 <tr><td><strong>切什梅城堡 &amp; 游艇码头</strong></td><td>城堡 €6 / 码头免费</td><td>拦 <code>Dolmuş</code>（报 <code>Çeşme Merkez</code>，10–15m）；登堡看海 + 码头海鲜日落；暖季(5–10月)可另排整天跳岛船 <code>Tekne Turu</code> (€20–35)</td><td>4号</td></tr>
                 <tr><td><strong>科纳克钟楼 &amp; Kemeraltı / 韩屋</strong></td><td>免费</td><td>在 <code>Kızlarağası Hanı</code> 喝热沙煮咖啡（<strong>周日多关门</strong>）</td><td>5号</td></tr>
@@ -1374,7 +1364,7 @@
             <table class="guide-table">
               <thead><tr><th>核心地点</th><th>门票 / 费用</th><th>最关键实操与避坑</th><th>日期</th></tr></thead>
               <tbody>
-                <tr><td><strong>老爷车追热气球</strong></td><td>约 €80–120 / 车（2h）</td><td>入住 <code>Gedik Cave Hotel</code> 锁定 6/7/8 号三晨窗口；等放飞绿灯后穿防风外套去爱情谷/玫瑰谷追拍同框（跟拍另计）</td><td>6–8号</td></tr>
+                <tr><td><strong>老爷车追热气球</strong></td><td>约 €80–120 / 车（2h）</td><td>入住格迪克洞穴酒店（Gedik Cave Hotel）锁定 6/7/8 号三晨窗口；等放飞绿灯后穿防风外套去爱情谷/玫瑰谷追拍同框（跟拍另计）</td><td>6–8号</td></tr>
                 <tr><td><strong>格雷梅露天博物馆</strong></td><td>€20（黑暗教堂另 €6–7）</td><td>岩窟壁画教堂群核心；建议包车连逛北线，省力不赶集</td><td>6号</td></tr>
                 <tr><td><strong>帕夏贝僧侣谷 &amp; Zelve</strong></td><td>联票 €12</td><td>蘑菇状精灵烟囱石林最密集，拍照出片率极高</td><td>6号</td></tr>
                 <tr><td><strong>乌奇希萨尔城堡 &amp; 情人山</strong></td><td>几欧 / 几十里拉</td><td>乌奇希萨尔看全景 + 情人山观景台坐在地毯上追玫瑰谷日落</td><td>6号</td></tr>
@@ -1399,134 +1389,222 @@
     </footer>
   </main>
   <script>
+    const H_OLD = '伊斯坦布尔老城酒店（Sirkeci / Sultanahmet）';
+    const H_IZMIR = '伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）';
+    const H_CAPPA = '格迪克洞穴酒店（Gedik Cave Hotel）';
+    const H_IST8 = '伊斯坦布尔东方银行傲途格精选酒店（Orientbank Hotel Istanbul, Autograph Collection）';
+
     const plan = {
       balloonDayIdx: 4,
-      staySub: '老城1晚 + 伊兹密尔 Canopy 2晚 + 格雷梅 Gedik Cave 3晚 + Orientbank 1晚',
+      staySub: `老城1晚 + ${H_IZMIR} 2晚 + ${H_CAPPA} 3晚 + ${H_IST8} 1晚`,
       flightSub: '3号晚飞ADB + 5号飞ASR/NAV + 8号午间返IST（14:00落地，含行李）',
-      flightsHtml: `<li><strong>① 3号晚｜IST/SAW → ADB（班次极密）</strong>：土航/飞马几乎每小时都有直飞，选 <strong>19:00–20:30 起飞</strong>（约 1h15m），落地走连廊乘 <code>İZBAN</code> 25–30m 直达 <code>Halkapınar</code> 站（出站必拍橙色退费机！），步行 5–7m 入住 <strong>Canopy by Hilton Izmir Bomonti</strong>。</li>
-        <li><strong>② 5号｜伊兹密尔 → 卡帕（ADB → ASR / NAV）</strong>：从 Canopy 步行至 <code>Halkapınar</code> 乘 <code>İZBAN</code> 25m 到 ADB。<code>ADB → NAV</code> 无常规直飞，<code>ADB → ASR</code> 直飞多在早/晚：<br>· <strong>选法 A（有傍晚直飞时，最爽）</strong>：白天慢逛伊兹密尔市区，乘傍晚 <code>Pegasus / SunExpress</code> 直飞 <code>ADB → ASR</code>（1.5h）→ 接驳 70–75m 入住 <strong>Gedik Cave Hotel</strong>。<br>· <strong>选法 B（无傍晚直飞时）</strong>：买中午 <strong>土航 <code>ADB → IST → NAV</code></strong> 行李直挂联程（NAV 距格雷梅仅 35m），或早上赶 <code>06:15/07:30 ADB→ASR</code> 早班直飞。</li>
-        <li><strong>③ 8号午间｜NAV / ASR → IST（约 14:00 落地）</strong>：清晨保留第 3 次追气球窗口，退房后赴 <code>NAV</code>（35m）或 <code>ASR</code>（70m）乘午间直飞航班，<strong>约 14:00 落地 IST</strong>，轻松进城入住 <strong>Orientbank Hotel Istanbul, Autograph Collection</strong>。</li>`,
+      flightsHtml: `<li><strong>① 3号晚｜IST/SAW → ADB（班次极密）</strong>：土航/飞马几乎每小时都有直飞，选 <strong>19:00–20:30 起飞</strong>（约 1h15m），落地走连廊乘 <code>İZBAN</code> 25–30m 直达 <code>Halkapınar</code> 站（出站必拍橙色退费机！），步行 5–7m 入住 <strong>${H_IZMIR}</strong>。</li>
+        <li><strong>② 5号｜伊兹密尔 → 卡帕（ADB → ASR / NAV）</strong>：从酒店步行至 <code>Halkapınar</code> 乘 <code>İZBAN</code> 25m 到 ADB。<code>ADB → NAV</code> 无常规直飞，<code>ADB → ASR</code> 直飞多在早/晚：<br>· <strong>选法 A（有傍晚直飞时，最爽）</strong>：白天慢逛伊兹密尔市区，乘傍晚 <code>Pegasus / SunExpress</code> 直飞 <code>ADB → ASR</code>（1.5h）→ 接驳 70–75m 入住 <strong>${H_CAPPA}</strong>。<br>· <strong>选法 B（无傍晚直飞时）</strong>：买中午 <strong>土航 <code>ADB → IST → NAV</code></strong> 行李直挂联程（NAV 距格雷梅仅 35m），或早上赶 <code>06:15/07:30 ADB→ASR</code> 早班直飞。</li>
+        <li><strong>③ 8号午间｜NAV / ASR → IST（约 14:00 落地）</strong>：清晨保留第 3 次追气球窗口，退房后赴 <code>NAV</code>（35m）或 <code>ASR</code>（70m）乘午间直飞航班，<strong>约 14:00 落地 IST</strong>，轻松进城入住 <strong>${H_IST8}</strong>。</li>`,
       stays: [
-        ['2号 · 1 晚', 'Sirkeci / Sultanahmet · 老城', '下楼步行 5 分钟圈内覆盖蓝色清真寺、圣索菲亚与地下水宫，3号白天逛新城区前行李免费寄存前台。', '¥850 / 间夜 × 1'],
-        ['3号 / 4号 · 2 晚连住', 'Canopy by Hilton Izmir Bomonti', '距 Halkapınar 枢纽（İZBAN 火车 + M1 地铁双线交汇）仅步行 5–7 分钟，机场直达、4号去阿拉恰特都极顺。', '¥650 / 间夜 × 2'],
-        ['5号 / 6号 / 7号 · 3 晚连住', 'Gedik Cave Hotel · 格雷梅', '位于格雷梅核心老区（İşallı），自带全景露台可直看清晨热气球升空，连住 3 晚锁定 6/7/8 号三次追球窗口。', '¥1,000 / 间夜 × 3'],
-        ['8号 · 1 晚', 'Orientbank Hotel Istanbul, Autograph Collection', '老城 Sirkeci / Eminönü 核心区，步行 4–5 分钟即达 T1 电车、Eminönü 跨欧亚渡轮码头、香料市场与 Marmaray。', '¥900 / 间夜 × 1']
+        ['2号 · 1 晚', H_OLD, '下楼步行 5 分钟圈内覆盖蓝色清真寺、圣索菲亚与地下水宫，3号白天逛新城区前行李免费寄存前台。', '¥850 / 间夜 × 1'],
+        ['3号 / 4号 · 2 晚连住', H_IZMIR, '距 Halkapınar 枢纽（İZBAN 火车 + M1 地铁双线交汇）仅步行 5–7 分钟，机场直达、4号去阿拉恰特都极顺。', '¥650 / 间夜 × 2'],
+        ['5号 / 6号 / 7号 · 3 晚连住', H_CAPPA, '位于格雷梅核心老区（İşallı），自带全景露台可直看清晨热气球升空，连住 3 晚锁定 6/7/8 号三次追球窗口。', '¥1,000 / 间夜 × 3'],
+        ['8号 · 1 晚', H_IST8, '老城 Sirkeci / Eminönü 核心区，步行 4–5 分钟即达 T1 电车、Eminönü 跨欧亚渡轮码头、香料市场与 Marmaray。', '¥900 / 间夜 × 1']
       ],
       days: [
         {
-          date: '2号', tag: '老城轻松逛', city: '伊斯坦布尔', stay: '老城（1晚）',
+          dayNum: '2', date: '2号', tag: '老城轻松逛', city: '伊斯坦布尔', area: '欧洲老城区',
+          stay: `${H_OLD}（1晚）`,
           summary: '10:00 开逛轻松版：蓝色清真寺 → 圣索菲亚 → 慢午餐 → 地下水宫 → 回酒店补觉',
           legSummary: 'IST 乘 M11+M2+T1 / Havaist / 专车',
-          title: '10:00 开逛 · 老城轻量精华版（不赶场）', cost: [850, 450, 460, 1700, 0, 0],
-          note: '轻松原则：刚下红眼航班坚决不特种兵！只在老城广场步行 5 分钟圈内逛 3 个核心，把耗腿的托普卡帕宫（周二闭馆）和大巴扎（周日闭馆）留作体力尚可时的可选。蓝色清真寺周五 14:30 后开放。无视路边掉鞋刷搭讪！',
+          title: '10:00 开逛 · 老城轻量精华版（不赶场）',
+          meta: ['10:00 开逛', `酒店：${H_OLD}`, '3 大核心不赶场', '含下午回房补觉'],
+          cost: [850, 450, 460, 1700, 0, 0],
+          brief: [
+            ['06:00–09:45', 'IST 落地进城寄行李', '过关取现（选 TRY 拒 DCC）、买 Istanbulkart，进城寄大箱洗脸垫肚子'],
+            ['10:00–11:00', '① 蓝色清真寺', '免费入内（备头巾长裤）；如遇周五上午闭馆调至 15:00 后'],
+            ['11:10–12:15', '② 圣索菲亚大教堂', '步行 3m，走二楼回廊（€25）或外围草坪免费拍双清真寺同框'],
+            ['12:30–14:00', '老城慢午餐歇腿', '百年烤肉丸 Köftecisi（门牌 1920）或 Seven Hills 露台喂海鸥'],
+            ['14:15–15:05', '③ 地下水宫', '步行 3m，室内凉爽省力，看 336 根石柱倒影与美杜莎柱底'],
+            ['15:15–17:30', '回酒店入住补觉', '强烈推荐睡 1.5h 午觉回血！体力足可去居尔哈内公园或香料市场散步'],
+            ['18:30–20:00', '老城晚餐 → 早睡', '吃 Şehzade Cağ Kebap 烤肉串或 Hocapaşa 船型披萨，21:00 前睡']
+          ],
           stops: [
-            ['06:00–09:45', 'IST 入境进城 → 酒店寄行李洗漱垫肚子', '走外国人通道出关（免签备返程机票和酒店单）。Ziraat/Halkbank ATM 取 3,000–4,000 TL（拒 DCC 永远选 TRY）；买 Istanbulkart（空卡 165 TL）。进城到老城酒店寄大箱、洗脸换平底鞋，街角吃 Simit/石榴汁垫肚子。', '专车 ¥300 / Havaist HVL-13 (470 TL) / M11+M2+T1 (<100 TL)'],
+            ['06:00–09:45', 'IST 入境进城 → 酒店寄行李洗漱垫肚子', `走外国人通道出关（免签备返程机票和酒店单）。Ziraat/Halkbank ATM 取 3,000–4,000 TL（拒 DCC 永远选 TRY）；买 Istanbulkart（空卡 165 TL）。进城到${H_OLD}寄大箱、洗脸换平底鞋，街角吃 Simit/石榴汁垫肚子。`, '专车 ¥300 / Havaist HVL-13 (470 TL) / M11+M2+T1 (<100 TL)'],
             ['10:00–11:00', '蓝色清真寺（Sultanahmet Camii）', '参观免费（入口领鞋袋）。女生备头巾包头发、穿长裤或过膝裙。如遇周五上午闭馆，调至 15:00 后入内。', '步行 · 免费'],
             ['11:10–12:15', '圣索菲亚大教堂（Ayasofya）', '步行 3 分钟即达，走东侧二楼参观回廊专用入口俯瞰穹顶与马赛克壁画；也可仅在广场外围免费拍双清真寺同框。', '步行 3 分钟 · 门票 €25/人（通票不可用）'],
             ['12:30–14:00', '老城慢午餐 & 歇腿', '百年老字号 Tarihi Sultanahmet Köftecisi Selim Usta（门牌 1920，烤牛肉丸+白豆沙拉+咸酸奶，备现金）；或 Seven Hills 露台喂海鸥拍全景。', '步行 4 分钟 · 约 350–500 TL/人'],
             ['14:15–15:05', '地下水宫（Yerebatan Sarnıcı）', '步行 3 分钟，室内凉爽不晒不累，慢走 45 分钟看 336 根古罗马石柱灯光倒影与深处倒置/侧卧美杜莎柱底。', '步行 3 分钟 · 日场 ~1,950 TL (€32–35)'],
             ['15:15–17:30', '回酒店办入住补觉（极度推荐！）', '刚飞完长途，回房冲澡睡 1.5 小时午觉满血复活！若体力充沛，也可去居尔哈内公园（Gülhane Park）散步、逛托普卡帕宫免费第一庭院或香料市场喝石榴汁。', '酒店内休整 / 可选周边慢逛'],
             ['18:30–20:00', '老城晚餐 → 21:00 前早睡倒时差', '推荐 Şehzade Cağ Kebap 卧式烤羊肉串或 Hocapaşa Pidecisi 船型披萨，吃饱散步回酒店踏实睡觉。', '步行 · 老城美食巷']
-          ]
+          ],
+          note: '轻松原则：刚下红眼航班坚决不特种兵！只在老城广场步行 5 分钟圈内逛 3 个核心，把耗腿的托普卡帕宫（周二闭馆）和大巴扎（周日闭馆）留作体力尚可时的可选。蓝色清真寺周五 14:30 后开放。无视路边掉鞋刷搭讪！'
         },
         {
-          date: '3号', tag: '晚飞伊兹密尔', city: '伊斯坦布尔 → 伊兹密尔', stay: 'Canopy by Hilton（1/2）',
-          summary: '卡拉柯伊蜜饼、加拉塔石塔、独立大街湿汉堡 → 晚飞伊兹密尔入住 Canopy',
+          dayNum: '3', date: '3号', tag: '晚飞伊兹密尔', city: '伊斯坦布尔 → 伊兹密尔', area: '新城 & 飞伊兹密尔',
+          stay: `${H_IZMIR}（1/2）`,
+          summary: '卡拉柯伊蜜饼、加拉塔石塔、独立大街湿汉堡 → 晚飞伊兹密尔入住',
           legSummary: '16:30 赴 IST/SAW → <strong>19:00–20:30 直飞 ADB</strong> + İZBAN',
-          title: '白天慢逛新城区 · 晚飞 ADB 入住 Canopy by Hilton', cost: [650, 450, 320, 0, 800, 0],
-          note: 'IST/SAW → ADB 直飞班次极密！落地后直接走机场连廊进 İZBAN 买 İzmirim Kart（空卡 200 TL + 单程 35 TL），坐到 Halkapınar 站下车（出闸机必拍橙色 Para İade 退费机！），步行 5–7 分钟即达 Canopy by Hilton Izmir Bomonti。',
+          title: '白天慢逛新城区 · 晚飞 ADB 入住伊兹密尔',
+          meta: ['白天新城区慢逛', '19:00–20:30 直飞 ADB', `酒店：${H_IZMIR}`, 'Halkapınar 站步行 5–7m'],
+          cost: [650, 450, 320, 0, 800, 0],
+          brief: [
+            ['08:30–09:30', '退房寄行李 → 卡拉柯伊蜜饼', '大箱免费寄老城前台，T1 过桥去 Karaköy Güllüoğlu 吃开心果蜜饼配红茶'],
+            ['10:30–12:00', '加拉塔石塔', '走石板坡仰拍或登塔（€30）俯瞰金角湾，穿防滑平底鞋'],
+            ['12:00–15:45', '独立大街 & 湿汉堡', '逛圣安东尼教堂、看复古红电车、吃 Kızılkayalar 湿汉堡与咖啡歇脚'],
+            ['16:30–18:45', '取行李赴机场', '飞 IST 坐 T1+M2+M11 零堵车；飞 SAW 可渡轮去 Kadıköy 换 M4'],
+            ['19:00–20:15', '直飞伊兹密尔（ADB）', '土航/飞马直飞约 1h15m，飞抵爱琴海门户'],
+            ['20:30–21:30', 'İZBAN 直达入住酒店', `乘 İZBAN 直达 Halkapınar 站（必刷橙色退费机！），步行 5–7m 入住${H_IZMIR}`]
+          ],
           stops: [
             ['08:30–09:30', '退房寄行李 → 卡拉柯伊百年蜜饼', '大箱子免费寄老城酒店；坐 T1 过桥去 Karaköy Güllüoğlu（1843 年老店）吃开心果酥皮蜜饼配红茶。', 'T1 电车 · 46.20 TL'],
             ['10:30–12:00', '加拉塔石塔（Galata Kulesi）', '走石板坡上去；登塔 €30 俯瞰金角湾，或在塔下广场/网红咖啡露台仰拍同样出片。', '步行（穿防滑平底鞋）'],
             ['12:00–15:45', '独立大街复古红电车 & 湿汉堡', '逛圣安东尼教堂（免费）、看复古红电车、在 Kızılkayalar 吃网红蒜香湿汉堡，找家咖啡馆坐着歇脚。', '步行 / 复古电车'],
             ['16:30–18:45', '取行李赴 IST / SAW 机场', '飞 IST 选 T1→Vezneciler→M2→Gayrettepe→M11 最稳零堵车（75–90m）；若买 SAW 飞马特价，可坐渡轮去 Kadıköy 换 M4 直达。', 'M2+M11 (<100 TL) 或 渡轮+M4'],
             ['19:00–20:15', '【航班①】IST / SAW → ADB（伊兹密尔）', '土航或飞马直飞约 1 小时 15 分，飞抵爱琴海门户伊兹密尔。', '飞机 · 1 小时 15 分 · 约 ¥800/两人'],
-            ['20:30–21:30', 'ADB 乘 İZBAN 直达 Halkapınar（⚠️刷退费机！）→ 入住 Canopy', '连廊进 İZBAN 坐 25–30 分钟直达 Halkapınar 站（免换乘！出站必拍橙色 Para İade 退费机），步行 5–7 分钟入住 Canopy by Hilton Izmir Bomonti（连住 2 晚）。', 'İZBAN 25–30m + 步行 5–7m']
-          ]
+            ['20:30–21:30', `ADB 乘 İZBAN 直达 Halkapınar（⚠️刷退费机！）→ 入住酒店`, `连廊进 İZBAN 坐 25–30 分钟直达 Halkapınar 站（免换乘！出站必拍橙色 Para İade 退费机），步行 5–7 分钟入住${H_IZMIR}（连住 2 晚）。`, 'İZBAN 25–30m + 步行 5–7m']
+          ],
+          note: `IST/SAW → ADB 直飞班次极密！落地后直接走机场连廊进 İZBAN 买 İzmirim Kart（空卡 200 TL + 单程 35 TL），坐到 Halkapınar 站下车（出闸机必拍橙色 Para İade 退费机！），步行 5–7 分钟即达${H_IZMIR}。`
         },
         {
-          date: '4号', tag: '切什梅一日', city: '阿拉恰特 & 切什梅', stay: 'Canopy by Hilton（2/2）',
+          dayNum: '4', date: '4号', tag: '切什梅一日', city: '阿拉恰特 & 切什梅', area: '爱琴海轻装一日游',
+          stay: `${H_IZMIR}（2/2）`,
           summary: '轻装一日往返：阿拉恰特石屋 → 伊利卡玻璃海 → 切什梅城堡日落',
           legSummary: '<code>Halkapınar</code> M1 → <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code>',
-          title: '轻装一日往返 · 破解 Google Maps 4小时假路线', cost: [650, 550, 360, 100, 0, 0],
-          note: '不换房、不拖箱走石板路！严禁穿高跟鞋！早上在 Fahrettin Altay 买票时顺嘴问清当晚 Çeşme Otogar 回程末班时间（旺季约 22–23 点，淡季可能 20:30–21:30）。暖季(5–10月)切什梅港另有整天爱琴海跳岛船 Tekne Turu (€20–35)。',
+          title: '轻装一日往返 · 破解 Google Maps 4小时假路线',
+          meta: ['不换房轻装出行', 'Halkapınar 乘 M1 换大巴', `酒店：${H_IZMIR}`, '石板路禁穿高跟鞋'],
+          cost: [650, 550, 360, 100, 0, 0],
+          brief: [
+            ['08:00–09:30', '酒店 → 阿拉恰特', '步行至 Halkapınar 乘 M1 到 Fahrettin Altay，换 Çeşme Seyahat 直达大巴（1h）'],
+            ['09:30–13:00', '阿拉恰特逛拍 + 午餐', '风车 + Kemalpaşa 三角梅石屋 + Hacımemiş，吃 Kumru 三明治与乳香布丁'],
+            ['13:15–15:30', '伊利卡玻璃海踩水', '路边拦绿松石 Dolmuş（报 Ilıca Plaj，备零钱），免费白沙滩放空'],
+            ['15:45–19:15', '切什梅城堡 + 码头日落', '拦 Dolmuş 报 Çeşme Merkez，登城堡（€6）看海并在游艇码头吃海鲜看日落'],
+            ['19:30–21:00', '大巴 + M1 回酒店', 'Çeşme Otogar 乘始发直达大巴回 Fahrettin Altay，换 M1 到 Halkapınar 回酒店']
+          ],
           stops: [
-            ['08:00–09:30', '【核心破解】Canopy 酒店 → 阿拉恰特（仅约 1.5h）', '从 Canopy 步行 5–7 分钟到 Halkapınar 站乘 M1 地铁到底站 Fahrettin Altay → 步行 2 分钟到换乘中心坐 Çeşme Seyahat 蓝白直达大巴（240–360 TL，45–60 分钟直达阿拉恰特！无视地图 4 小时假路线）。', 'M1 地铁 + Çeşme Seyahat 直达大巴'],
+            ['08:00–09:30', '【核心破解】酒店 → 阿拉恰特（仅约 1.5h）', `从${H_IZMIR}步行 5–7 分钟到 Halkapınar 站乘 M1 地铁到底站 Fahrettin Altay → 步行 2 分钟到换乘中心坐 Çeşme Seyahat 蓝白直达大巴（240–360 TL，45–60 分钟直达阿拉恰特！无视地图 4 小时假路线）。`, 'M1 地铁 + Çeşme Seyahat 直达大巴'],
             ['09:30–13:00', '阿拉恰特风车蓝白石屋 + Kumru & 乳香布丁', '逛阿拉恰特风车 → Kemalpaşa 主街三角梅石屋 → Pazaryeri 清真寺 → Hacımemiş 文艺街（若遇周六可赶周六大集市！）。午餐 Kumrucu Şevki 烤肠芝士三明治 (380–480 TL) + İmren 乳香布丁。', '全程步行（穿平底防滑鞋）'],
             ['13:15–15:30', '乘 Dolmuş 小巴去伊利卡海滩（Ilıca Plajı）', '主干道挥手拦 ÇEŞME-ILICA-ALAÇATI 绿松石色小巴（旺季 10 分钟一班），上车报 "Ilıca Plaj" 付里拉零钱现金，5–10 分钟即达免费细白玻璃海踩水放空。', 'Dolmuş 小巴 · 5–10 分钟 · 备零钱现金'],
             ['15:45–19:15', 'Dolmuş 去切什梅城堡（€6）+ 码头看日落', '路边拦往 Çeşme 小巴报 "Çeşme Merkez/Marina"（10–15 分钟）。登 1508 年切什梅城堡（€6）360° 俯瞰游艇港与希腊希俄斯岛轮廓，傍晚在 Çeşme Marina 吃海鲜或老街 Dost Pide 烤饼。', 'Dolmuş 10–15 分钟 · 城堡门票 €6/人'],
-            ['19:30–21:00', '切什梅客运站乘始发大巴回 Canopy 酒店', '到始发站 Çeşme Otogar 坐 Çeşme Seyahat 直达大巴（70–75 分钟）回 Fahrettin Altay → 换 M1 到 Halkapınar 步行 5–7 分钟回 Canopy 睡觉！', '始发直达大巴 70–75m + M1 地铁']
-          ]
+            ['19:30–21:00', '切什梅客运站乘始发大巴回酒店', `到始发站 Çeşme Otogar 坐 Çeşme Seyahat 直达大巴（70–75 分钟）回 Fahrettin Altay → 换 M1 到 Halkapınar 步行 5–7 分钟回${H_IZMIR}睡觉！`, '始发直达大巴 70–75m + M1 地铁']
+          ],
+          note: '不换房、不拖箱走石板路！严禁穿高跟鞋！早上在 Fahrettin Altay 买票时顺嘴问清当晚 Çeşme Otogar 回程末班时间（旺季约 22–23 点，淡季可能 20:30–21:30）。暖季(5–10月)切什梅港另有整天爱琴海跳岛船 Tekne Turu (€20–35)。'
         },
         {
-          date: '5号', tag: '飞卡帕', city: '伊兹密尔 → 格雷梅', stay: 'Gedik Cave Hotel（1/3）',
-          summary: '科纳克钟楼、韩屋沙煮咖啡、免费历史电梯（或海湾渡轮）→ 飞卡帕入住 Gedik Cave',
+          dayNum: '5', date: '5号', tag: '飞卡帕', city: '伊兹密尔 → 格雷梅', area: '伊兹密尔市区 & 飞卡帕',
+          stay: `${H_CAPPA}（1/3）`,
+          summary: '科纳克钟楼、韩屋沙煮咖啡、免费历史电梯（或海湾渡轮）→ 飞卡帕入住洞穴酒店',
           legSummary: '<code>Halkapınar</code> İZBAN → <strong>ADB 飞 ASR 晚班或经 IST 联程飞 NAV</strong>',
-          title: '钟楼 · 沙煮咖啡 · 历史电梯 → 转飞卡帕住 Gedik Cave', cost: [1000, 400, 420, 100, 1100, 0],
-          note: '中段航班提醒：ADB→NAV 无直飞，ADB→ASR 直飞多在早/晚。有傍晚直飞则白天慢逛伊兹密尔；若选午间土航 ADB→IST→NAV 联程则上午逛完即赴机场。今晚抵达 Gedik Cave Hotel 后立刻确认明早 6 号气球绿灯！',
+          title: '钟楼 · 沙煮咖啡 · 历史电梯 → 转飞卡帕',
+          meta: ['白天伊兹密尔慢逛', 'ADB → ASR / NAV', `酒店：${H_CAPPA}`, '到店确认 6号 气球绿灯'],
+          cost: [1000, 400, 420, 100, 1100, 0],
+          brief: [
+            ['09:30–14:00', '退房寄行李 → 钟楼 & 韩屋咖啡', 'M1 到 Konak 打卡钟楼、逛 Kemeraltı 集市并在 Kızlarağası Hanı 喝热沙煮咖啡'],
+            ['14:00–17:00', '小吃 + 历史电梯 / 海湾渡轮', '吃 Boyoz 与爆浆巧克力球；坐免费百年电梯或 35 TL İZDENİZ 渡轮去 Bostanlı'],
+            ['下午 / 傍晚', '取行李乘 İZBAN 赴 ADB 飞卡帕', '步行至 Halkapınar 坐 İZBAN 25m 到 ADB（刷退费机），飞 ASR 直飞或经 IST 联程飞 NAV'],
+            ['抵达格雷梅后', '入住格迪克洞穴酒店', `入住${H_CAPPA}，立刻跟前台确认明早 6号 热气球绿灯及老爷车接人时间`]
+          ],
           stops: [
-            ['09:30–14:00', 'Canopy 退房寄行李 → 钟楼 & Kemeraltı 集市沙煮咖啡', '从 Halkapınar 乘 M1 几站到 Konak：打卡科纳克钟楼喂鸽子 → 逛 Kemeraltı 集市与免费奥斯曼商栈 Kızlarağası Hanı（周一至六 09:00–20:00）喝热沙煮咖啡；可选逛 Agora 古城（€6）。', 'M1 地铁 / 步行'],
+            ['09:30–14:00', '酒店退房寄行李 → 钟楼 & Kemeraltı 集市沙煮咖啡', `在${H_IZMIR}寄行李后从 Halkapınar 乘 M1 几站到 Konak：打卡科纳克钟楼喂鸽子 → 逛 Kemeraltı 集市与免费奥斯曼商栈 Kızlarağası Hanı（周一至六 09:00–20:00）喝热沙煮咖啡；可选逛 Agora 古城（€6）。`, 'M1 地铁 / 步行'],
             ['14:00–17:00', '小吃 + 免费历史电梯（或 35TL 坐海湾渡轮）', '吃 Boyoz 油酥饼与爆浆巧克力球 İzmir Bombası；乘 T2 到 Karataş 免费坐 1907 年历史电梯看海湾；也可刷 35 TL 坐 İZDENİZ 海湾渡轮（Konak⇄Karşıyaka/Bostanlı）去 Bostanlı 日落台阶吹海风。', 'T2 电车免费电梯 / 渡轮 35 TL'],
-            ['下午 / 傍晚', '回 Canopy 取行李 → Halkapınar 乘 İZBAN 赴 ADB 飞卡帕', '步行 5–7m 到 Halkapınar 乘南行 İZBAN 25m 抵 ADB（出站刷橙色退费机！）。A. 傍晚 Pegasus/SunExpress 直飞 ASR (1.5h) → 70m 接驳进格雷梅；B. 午间土航 ADB→IST→NAV 联程（去格雷梅仅 35m）。', 'İZBAN 25m + 飞机约 ¥1,100/两人 + 卡帕接机'],
-            ['抵达格雷梅后', '入住 Gedik Cave Hotel · 确认明早 6号 气球绿灯', '地址：İşallı Mah. Çerkez Sk. No:8, Göreme。到店第一时间跟前台确认明早热气球放飞通知及老爷车接人时间，早睡备战连续三晨追球窗口！', 'Gedik Cave Hotel（连住 3 晚）']
-          ]
+            ['下午 / 傍晚', '回酒店取行李 → Halkapınar 乘 İZBAN 赴 ADB 飞卡帕', '步行 5–7m 到 Halkapınar 乘南行 İZBAN 25m 抵 ADB（出站刷橙色退费机！）。A. 傍晚 Pegasus/SunExpress 直飞 ASR (1.5h) → 70m 接驳进格雷梅；B. 午间土航 ADB→IST→NAV 联程（去格雷梅仅 35m）。', 'İZBAN 25m + 飞机约 ¥1,100/两人 + 卡帕接机'],
+            ['抵达格雷梅后', '入住洞穴酒店 · 确认明早 6号 气球绿灯', `入住${H_CAPPA}（地址：İşallı Mah. Çerkez Sk. No:8, Göreme）。到店第一时间跟前台确认明早热气球放飞通知及老爷车接人时间，早睡备战连续三晨追球窗口！`, `${H_CAPPA}（连住 3 晚）`]
+          ],
+          note: `中段航班提醒：ADB→NAV 无直飞，ADB→ASR 直飞多在早/晚。有傍晚直飞则白天慢逛伊兹密尔；若选午间土航 ADB→IST→NAV 联程则上午逛完即赴机场。今晚抵达${H_CAPPA}后立刻确认明早 6 号气球绿灯！`
         },
         {
-          date: '6号', tag: '老爷车①', city: '卡帕多奇亚', stay: 'Gedik Cave Hotel（2/3）',
+          dayNum: '6', date: '6号', tag: '老爷车①', city: '卡帕多奇亚', area: '格雷梅 · 首追热气球',
+          stay: `${H_CAPPA}（2/3）`,
           summary: '<strong>老爷车追热气球（第1次）</strong>+ 北线/红线包车 + 情人山日落 + 瓦罐牛肉',
           legSummary: '老爷车接送 + 北线包车 5h',
-          title: '【第1次】老爷车追热气球 + 北线/红线 + 情人山日落', cost: [1000, 450, 900, 600, 0, 800],
-          note: '不坐热气球，改包复古敞篷老爷车（€80–120/车约 ¥800，不含专业跟拍）追着漫天热气球打卡，省钱又好出片！卡帕景点分散，私人包车 5–6 小时混线（€80–120/车）比拼团更躺平。',
+          title: '【第1次】老爷车追热气球 + 北线/红线 + 情人山日落',
+          meta: ['第1次追球窗口', '复古敞篷老爷车 2h', `酒店：${H_CAPPA}`, '北线包车不赶集'],
+          cost: [1000, 450, 900, 600, 0, 800],
+          brief: [
+            ['05:00–07:30', '【第1次】敞篷老爷车追气球', '穿厚防风外套！酒店接人开进爱情谷/玫瑰谷/红谷拍敞篷车与百球同框大片'],
+            ['08:00–10:30', '露台早餐 + 回笼觉', '在酒店露台吃丰盛早餐，回洞穴房补觉 1.5 小时回血'],
+            ['10:30–16:30', '北线 / 红线地貌精华', '格雷梅露天博物馆 → 帕夏贝僧侣谷 → 乌奇希萨尔城堡 → 阿瓦诺斯午餐'],
+            ['17:00–19:00', '情人山日落观景台', '步行上坡 15–20m，喝石榴汁坐地毯看玫瑰谷夕阳'],
+            ['19:30–21:30', '瓦罐牛肉晚餐', 'Dibek 或 Topdeck Cave 吃现敲陶罐牛肉，若今日停飞盯紧明早放飞通知']
+          ],
           stops: [
-            ['05:00–07:30', '【第1次机会】敞篷老爷车追热气球', '夏季约 05:00、冬季约 06:00 到 Gedik Cave Hotel 接人，穿厚防风外套！开进爱情谷/玫瑰谷/红谷贴地低飞点拍敞篷车与百球同框大片（2 小时）。', '包车含接送 · 约 €80–120/车 (¥800/两人)'],
-            ['08:00–10:30', 'Gedik Cave 露台早餐 + 回笼觉', '吃现煎蛋、蜂巢蜜、奶酪橄榄自助早餐，回洞穴房补觉 1.5 小时恢复体力。', 'Gedik Cave Hotel'],
+            ['05:00–07:30', '【第1次机会】敞篷老爷车追热气球', `夏季约 05:00、冬季约 06:00 到${H_CAPPA}接人，穿厚防风外套！开进爱情谷/玫瑰谷/红谷贴地低飞点拍敞篷车与百球同框大片（2 小时）。`, '包车含接送 · 约 €80–120/车 (¥800/两人)'],
+            ['08:00–10:30', '洞穴酒店露台早餐 + 回笼觉', '吃现煎蛋、蜂巢蜜、奶酪橄榄自助早餐，回洞穴房补觉 1.5 小时恢复体力。', H_CAPPA],
             ['10:30–16:30', '北线 / 红线地貌精华（包车或红线小团）', '格雷梅露天博物馆（€20，黑暗教堂另 €6–7）→ 帕夏贝僧侣谷 & Zelve（联票 €12）→ 乌奇希萨尔城堡 → 幻想谷骆驼岩 → 阿瓦诺斯红河畔午餐。', '私人包车 5h (约 €80–120/车) 或红线团'],
             ['17:00–19:00', '情人山日落观景台（Lovers Hill）', '步行上坡 15–20 分钟，喝石榴汁坐在地毯上看玫瑰谷夕阳与小镇剪影。', '步行 · 门票几十里拉'],
             ['19:30–21:30', '瓦罐牛肉晚餐 & 确认次日安排', '推荐 Dibek Traditional Cook 或 Topdeck Cave Restaurant（须提前订位），点现敲陶罐 Testi Kebap。若今日停飞，20:30 盯紧明早第 2 次放飞通知。', '镇内步行']
-          ]
+          ],
+          note: '不坐热气球，改包复古敞篷老爷车（€80–120/车约 ¥800，不含专业跟拍）追着漫天热气球打卡，省钱又好出片！卡帕景点分散，私人包车 5–6 小时混线（€80–120/车）比拼团更躺平。'
         },
         {
-          date: '7号', tag: '老爷车②', city: '卡帕多奇亚', stay: 'Gedik Cave Hotel（3/3）',
+          dayNum: '7', date: '7号', tag: '老爷车②', city: '卡帕多奇亚', area: '格雷梅 · 兜底与ATV',
+          stay: `${H_CAPPA}（3/3）`,
           summary: '<strong>老爷车追热气球（第2次兜底/露台晨拍）</strong>+ 地下城/地毯店 + 日落 ATV',
           legSummary: '半日车 / 日落 ATV 越野 2h',
-          title: '【第2次】老爷车兜底/Gedik 露台晨拍 + 地下城/地毯 + 日落 ATV', cost: [1000, 450, 800, 200, 0, 0],
-          note: '若 6 号首追已成功，今天不用早起赶车，06:00 直接在 Gedik Cave Hotel 自家全景露台端咖啡看满天热气球即可！骑 ATV 务必戴墨镜+口罩+穿深色耐脏鞋服防火山灰。',
+          title: '【第2次】老爷车兜底/露台晨拍 + 地下城/地毯 + 日落 ATV',
+          meta: ['第2次追球/露台晨拍', '地下城或地毯店躺平', '日落 ATV 越野 2h', `酒店：${H_CAPPA}`],
+          cost: [1000, 450, 800, 200, 0, 0],
+          brief: [
+            ['05:30–09:30', '【第2次】补追或露台看气球', '昨日停飞则出车追拍；已拍完就在酒店全景露台喝咖啡看满天气球、睡懒觉'],
+            ['10:30–16:00', '地下城 OR 小镇躺平', '历史控去代林库尤/凯马克勒地下城（€13）；躺平党逛地毯店或咖啡馆发呆'],
+            ['16:30–18:30', '日落 ATV 越野车', '穿越剑谷/红谷/玫瑰谷看悬崖日落（必戴墨镜+口罩+深色耐脏鞋服！）'],
+            ['19:30–21:30', '南瓜灯洞穴晚餐 · 打包', '吃 Pumpkin Göreme 或 Seten，确认明早 8号 送机与最后一次追球安排']
+          ],
           stops: [
-            ['05:30–09:30', '【第2次机会】老爷车补追 OR Gedik 露台躺平看气球', '昨日停飞则今早出车追拍；已追完则 06:00 在酒店全景露台喝咖啡随手拍升空热气球，之后睡懒觉吃早饭。', 'Gedik Cave Hotel 露台 / 补追'],
+            ['05:30–09:30', '【第2次机会】老爷车补追 OR 露台躺平看气球', `昨日停飞则今早出车追拍；已追完则 06:00 在${H_CAPPA}全景露台喝咖啡随手拍升空热气球，之后睡懒觉吃早饭。`, `${H_CAPPA} 露台 / 补追`],
             ['10:30–16:00', '绿线地下城探秘 OR 小镇地毯店躺平', '历史控去代林库尤或凯马克勒地下城（门票各 €13）+ 峡谷漫步；躺平党逛镇上 Galerie Ikman 地毯店（现场询价）、咖啡馆发呆或做泥浴。', '半日包车 / 拼团 / 镇内漫步'],
             ['16:30–18:30', '日落 ATV 四轮越野飙车', '领队带队穿越剑谷、红谷、玫瑰谷，在悬崖看卡帕第二次落日（防尘装备穿戴好！）。', '含酒店接送 · 约 €25–35/辆 (2小时)'],
             ['19:30–21:30', '南瓜灯洞穴晚餐 · 打包行李', '推荐 Pumpkin Göreme Restaurant & Art Gallery（套餐稳、性价比高）或 Seten；20:30 确认 8 号清晨是否需要第 3 次补追，并确认次日送机时间。', '镇内步行']
-          ]
+          ],
+          note: `若 6 号首追已成功，今天不用早起赶车，06:00 直接在${H_CAPPA}自家全景露台端咖啡看满天热气球即可！骑 ATV 务必戴墨镜+口罩+穿深色耐脏鞋服防火山灰。`
         },
         {
-          date: '8号', tag: '14:00抵IST', city: '卡帕 → 伊斯坦布尔', stay: 'Orientbank Hotel（1晚）',
-          summary: '第3次追球窗口 → <strong>14:00 落地 IST</strong> → 入住 Orientbank → 渡轮追日落 + 亚洲区慢晚餐',
+          dayNum: '8', date: '8号', tag: '14:00抵IST', city: '卡帕 → 伊斯坦布尔', area: 'Sirkeci & 亚洲区',
+          stay: `${H_IST8}（1晚）`,
+          summary: '第3次追球窗口 → <strong>14:00 落地 IST</strong> → 入住酒店 → 渡轮追日落 + 亚洲区慢晚餐',
           legSummary: '午间直飞 IST (14:00抵) → <code>Eminönü</code> 渡轮',
-          title: '14:00 落地 IST · 入住 Orientbank · 落日渡轮 + 亚洲区慢晚餐', cost: [900, 450, 340, 0, 900, 0],
-          note: '轻松不暴走之夜！Orientbank Hotel 位于老城 Sirkeci/Eminönü 核心区，步行 4–5 分钟就到 Eminönü 渡轮码头、T1 电车与香料市场。14:00 落地后先回酒店瘫半小时，傍晚纯坐船吹海风看日落 + 吃顿好的。',
+          title: '14:00 落地 IST · 落日渡轮 + 亚洲区慢晚餐',
+          meta: ['14:00 IST 落地', `酒店：${H_IST8}`, 'Eminönü 码头步行 5m', '零暴走轻松之夜'],
+          cost: [900, 450, 340, 0, 900, 0],
+          brief: [
+            ['05:30–09:30', '【第3次】追球兜底 / 露台退房', `若前两晨已拍完，在${H_CAPPA}悠闲吃露台早餐后收拾退房`],
+            ['10:00–14:00', '午间直飞 → 14:00 落地 IST', '赴 NAV（35m）或 ASR（70m）乘午间直飞航班，约 14:00 落地 IST'],
+            ['14:00–16:00', '进城入住酒店歇半小时', `HVL-13 / M11+M2+T1 / 专车抵${H_IST8}，办完入住先歇半小时`],
+            ['17:00–18:00', 'Eminönü 坐船追日落', '步行 5m 到码头：坐 65.21 TL 市政渡轮去 Kadıköy 喂海鸥（或海峡日落船）'],
+            ['18:30–21:00', '亚洲区慢晚餐 → 夜航回酒店', '逛文艺 Moda 街区吃 Çiya Sofrası（或 Karaköy 海边晚餐），21:00 夜航回酒店']
+          ],
           stops: [
-            ['05:30–09:30', '【第3次机会】老爷车终极兜底 / 露台早餐 → 退房', '连续三晨全停飞概率极低；若前两晨已拍满大片，在 Gedik Cave Hotel 吃露台早餐后悠闲收拾退房。', 'Gedik Cave Hotel'],
+            ['05:30–09:30', '【第3次机会】老爷车终极兜底 / 露台早餐 → 退房', `连续三晨全停飞概率极低；若前两晨已拍满大片，在${H_CAPPA}吃露台早餐后悠闲收拾退房。`, H_CAPPA],
             ['10:00–14:00', '【航班③】赴 NAV/ASR → 午间直飞约 14:00 落地 IST', '从格雷梅乘预约送机赴 NAV（35–40m）或 ASR（70m），搭午间直飞航班约 14:00 落地伊斯坦布尔机场（IST）。', '送机 + 飞机 1h20m (约 ¥900/两人)'],
-            ['14:00–16:00', 'IST 进城 → 入住 Orientbank Hotel 歇半小时', '地址：Hobyar Mah. Fındıkcı Remzi Sk. No:7, Sirkeci。可选 Havaist HVL-13 到 Eminönü（步行 5m 到店）、M11+M2+T1 到 Sirkeci 或专车直达。办完入住洗把脸休息半小时！', 'HVL-13 (470 TL) / M11+M2+T1 / 专车'],
+            ['14:00–16:00', `IST 进城 → 入住酒店歇半小时`, `入住${H_IST8}（地址：Hobyar Mah. Fındıkcı Remzi Sk. No:7, Sirkeci）。可选 Havaist HVL-13 到 Eminönü（步行 5m 到店）、M11+M2+T1 到 Sirkeci 或专车直达。办完入住洗把脸休息半小时！`, 'HVL-13 (470 TL) / M11+M2+T1 / 专车'],
             ['17:00–18:00', '傍晚高光：Eminönü 码头坐船追日落（二选一）', '步行 5 分钟至 Eminönü 码头：① 推荐刷卡坐 65.21 TL Şehir Hatları 市政渡轮去亚洲区 Kadıköy（25m），二楼船尾拿 Simit 喂海鸥拍日落清真寺剪影；② 或坐 1.5–2h 博斯普鲁斯海峡日落游船（大船 ~€10–15 / 小游艇 ~€25–50）。', '步行 5m 到码头 · 渡轮 65.21 TL / 游船'],
-            ['18:30–21:00', '亚洲区 Kadıköy 慢逛 + 晚餐 → 夜航回酒店', '下船逛松弛文艺的 Moda 街区，去口碑名店 Çiya Sofrası 吃地道安纳托利亚菜（不想过海也可留在 Karaköy 海边看加拉塔桥日落吃晚餐）。21:00 乘夜航渡轮回 Eminönü，步行 5m 回 Orientbank Hotel 休息。', '亚洲区慢逛 · 21:00 夜航返程']
-          ]
+            ['18:30–21:00', '亚洲区 Kadıköy 慢逛 + 晚餐 → 夜航回酒店', `下船逛松弛文艺的 Moda 街区，去口碑名店 Çiya Sofrası 吃地道安纳托利亚菜（不想过海也可留在 Karaköy 海边看加拉塔桥日落吃晚餐）。21:00 乘夜航渡轮回 Eminönü，步行 5m 回${H_IST8}休息。`, '亚洲区慢逛 · 21:00 夜航返程']
+          ],
+          note: `轻松不暴走之夜！${H_IST8}位于老城 Sirkeci/Eminönü 核心区，步行 4–5 分钟就到 Eminönü 渡轮码头、T1 电车与香料市场。14:00 落地后先回酒店瘫半小时，傍晚纯坐船吹海风看日落 + 吃顿好的。`
         },
         {
-          date: '9号', tag: '23:00回国', city: '伊斯坦布尔 → 返程', stay: '国际返程航班',
+          dayNum: '9', date: '9号', tag: '23:00回国', city: '伊斯坦布尔 → 返程', area: '海峡 & 返程',
+          stay: '国际返程航班',
           summary: '自然醒 → 上午 1 景（新皇宫/巴拉特）→ 海峡边发呆 → 香料市场一站扫货 → 23:00 回国',
           legSummary: '17:45 地铁赴 IST → 19:30 退税 → <strong>23:00 起飞</strong>',
-          title: '全天慢逛（上午 1 景 + 海边发呆 + 一站扫货）· 23:00 回国', cost: [0, 450, 300, 750, 0, 0],
-          note: '多尔玛巴赫切宫周一闭馆（遇周一自动切巴拉特彩色街区+苏莱曼尼耶清真寺）！Orientbank 紧邻香料市场，买完伴手礼走 5 分钟就能回店取箱子。17:30–19:30 严重晚高峰，最迟 17:45 必出发去 IST！',
+          title: '全天慢逛（上午 1 景 + 海边发呆 + 一站扫货）· 23:00 回国',
+          meta: ['全天伊斯坦布尔', `行李寄存：${H_IST8}`, '17:45 必出发赴 IST', '23:00 国际航班'],
+          cost: [0, 450, 300, 750, 0, 0],
+          brief: [
+            ['09:30–10:15', '自然醒退房寄行李', `在${H_IST8}吃早饭、免费寄存大箱，轻装出门`],
+            ['10:30–12:30', '上午只逛 1 景（二选一）', '周二至日 T1 去新皇宫（多尔玛巴赫切宫）；周一选 T5 去巴拉特 + 苏莱曼尼耶清真寺'],
+            ['12:45–14:30', '海峡边慢午餐 & 咖啡', '奥塔科伊烤土豆 / 贝贝克最美星巴克吹风发呆，或回 Karaköy 吃蜜饼喝红茶'],
+            ['14:45–16:45', '酒店旁一站式扫货', 'Eminönü 周边买 Hafız Mustafa 软糖、Mehmet Efendi 咖啡、Migros 红茶（开退税单）'],
+            ['16:45–17:45', '取行李分装退税品', `步行 5m 回${H_IST8}取箱子，按托运/手提分装退税品并在大厅歇脚`],
+            ['17:45–19:15', '避晚高峰赴 IST', 'Sirkeci 乘 T1+M2+M11 地铁零堵车（专车/HVL-13 建议 17:15 出发）'],
+            ['19:30–23:00', 'IST 值机 + 退税 + 登机', '托运退税品先盖章再托运，手提品过边检后盖章，免税区领钱，22:00 到登机口']
+          ],
           stops: [
-            ['09:30–10:15', '睡到自然醒 → Orientbank Hotel 退房寄行李', '吃顿悠闲早餐，将大件行李免费寄存酒店前台，轻装出门。', 'Orientbank Hotel'],
+            ['09:30–10:15', '睡到自然醒 → 酒店退房寄行李', `在${H_IST8}吃顿悠闲早餐，将大件行李免费寄存酒店前台，轻装出门。`, H_IST8],
             ['10:30–12:30', '上午只逛 1 个精华（按喜好或星期几二选一）', '选项 A（周二至日）：步行 4m 到 Sirkeci 坐 T1 到终点 Kabataş 逛多尔玛巴赫切宫（新皇宫，约 €38–56，平地好走看水晶吊灯与白铁门）；选项 B（周一必选/拍照控）：坐 T5 去巴拉特彩色老街喝咖啡 + 山顶免费苏莱曼尼耶清真寺俯瞰金角湾。', 'T1 / T5 电车 · 新皇宫周一闭'],
             ['12:45–14:30', '海峡边慢午餐 + 咖啡放空', '选 A 顺路去奥塔科伊（Ortaköy）海边吃烤土豆 Kumpir 或贝贝克（Bebek）最美星巴克吹风发呆 1 小时；选 B 顺路回 Karaköy Güllüoğlu 吃开心果蜜饼配红茶+简餐。', '海边慢午餐 · 不赶时间'],
-            ['14:45–16:45', '酒店旁一站式伴手礼扫货（开退税单！）', '就在 Orientbank 步行 5 分钟圈内集中买完：Hafız Mustafa 1864 / Koska 真空铁盒软糖 → 香料市场拐角 1871 老店 Mehmet Efendi 现磨咖啡粉 → Migros 超市买 Çaykur 红茶、开心果巧克力与玫瑰水。', '步行 5m 商圈 · 保留退税单'],
-            ['16:45–17:45', '回 Orientbank 取行李 & 分装退税品', '步行 5 分钟回酒店取大箱，把要退税的物品按「托运 / 手提」分开装好，大厅歇 15 分钟。', 'Orientbank Hotel'],
+            ['14:45–16:45', '酒店旁一站式伴手礼扫货（开退税单！）', '就在酒店步行 5 分钟圈内集中买完：Hafız Mustafa 1864 / Koska 真空铁盒软糖 → 香料市场拐角 1871 老店 Mehmet Efendi 现磨咖啡粉 → Migros 超市买 Çaykur 红茶、开心果巧克力与玫瑰水。', '步行 5m 商圈 · 保留退税单'],
+            ['16:45–17:45', '回酒店取行李 & 分装退税品', `步行 5 分钟回${H_IST8}取大箱，把要退税的物品按「托运 / 手提」分开装好，大厅歇 15 分钟。`, H_IST8],
             ['17:45–19:15', '避晚高峰赴 IST 机场', '23:00 国际航班务必 19:15–19:30 到机场！推荐 Sirkeci 乘 T1→Vezneciler→M2→Gayrettepe→M11 地铁零堵车（75–85 分钟）；若行李多约专车或 Eminönü 坐 Havaist HVL-13，建议提前到 17:15 出发。', 'T1+M2+M11 (<100 TL) 或 17:15 专车/HVL-13'],
             ['19:30–23:00', 'IST 值机 + 分流退税 + 登机回家', '托运行李内退税品声明 "Tax Free, keep luggage" 先去出发层海关盖章（TK: G3/G4/G5；他航: K25/K26/K27）再托运；手提品过边检后看右手角落海关盖章 → 免税区中央 Global Exchange 领钱！22:00 前走到登机口。', '23:00 国际航班返程（另计）']
-          ]
+          ],
+          note: '关键红线：① 多尔玛巴赫切宫周一闭馆，遇周一直接去巴拉特彩色老街；② 17:30–19:30 晚高峰极堵，最迟 17:45 必须出发去 IST；③ 退税严格按托运（安检前盖章：TK 在 G3–G5，他航在 K25–K27）与手提（边检后右手角落盖章）分流。'
         }
       ]
     };
@@ -1544,7 +1622,18 @@
       ['eSIM 通讯与境外意外险', '出发前备好（2026 免签省下 $60/人签证费）', 500]
     ];
 
+    let activeCustomDay = '2';
     let transportOnly = false;
+
+    function getDayCost(idx) {
+      const balloon = document.querySelector('#balloon').checked;
+      const arrival = document.querySelector('#arrival').checked;
+      const cost = [...plan.days[idx].cost];
+      if (idx === 0 && !arrival) cost[2] -= 300;
+      if (idx === plan.balloonDayIdx && !balloon) cost[5] = 0;
+      return cost;
+    }
+
     function update() {
       const balloon = document.querySelector('#balloon').checked;
       const arrival = document.querySelector('#arrival').checked;
@@ -1556,133 +1645,82 @@
       document.querySelector('#baseTotal').textContent = money(base);
       document.querySelector('#grandTotal').textContent = money(base + 2000);
       document.querySelector('#heroTotal').textContent = money(base + 2000);
-      plan.days.forEach((d, i) => {
-        const cost = [...d.cost];
-        if (i === 0 && !arrival) cost[2] -= 300;
-        if (i === plan.balloonDayIdx && !balloon) cost[5] = 0;
-        document.querySelector(`[data-daycost="${i}"]`).textContent = money(cost.reduce((a, b) => a + b, 0));
-        document.querySelector(`[data-breakdown="${i}"]`).textContent = cost.map((v, k) => v ? `${labels[k]} ${money(v)}` : '').filter(Boolean).join(' · ');
-      });
+      const idx = plan.days.findIndex(d => d.dayNum === activeCustomDay);
+      if (idx >= 0) {
+        const cost = getDayCost(idx);
+        const costEl = document.querySelector('#customDayCost');
+        const bdEl = document.querySelector('#customDayBreakdown');
+        if (costEl) costEl.textContent = money(cost.reduce((a, b) => a + b, 0));
+        if (bdEl) bdEl.textContent = cost.map((v, k) => v ? `${labels[k]} ${money(v)}` : '').filter(Boolean).join(' · ');
+      }
+    }
+
+    function renderCustomDay(dayNum) {
+      const idx = plan.days.findIndex(d => d.dayNum === String(dayNum));
+      const safeIdx = idx >= 0 ? idx : 0;
+      const d = plan.days[safeIdx];
+      activeCustomDay = d.dayNum;
+      document.querySelector('#customDayBar').innerHTML = plan.days.map(item => {
+        const on = item.dayNum === activeCustomDay;
+        return `<button type="button" class="custom-day-btn${on ? ' active' : ''}" role="tab" aria-selected="${on}" data-custom-day="${item.dayNum}"><b>${item.date}</b><small>${item.tag}</small></button>`;
+      }).join('');
+      const cost = getDayCost(safeIdx);
+      document.querySelector('#customDayContent').innerHTML = `
+        <div class="panel" style="padding:20px 22px;margin-bottom:20px">
+          <div class="custom-block-label">AT A GLANCE · ${d.date}简略版</div>
+          <h3 style="margin-bottom:10px">${d.date} · ${d.area}｜${d.title}</h3>
+          <div class="custom-meta">${d.meta.map(m => `<span>${m}</span>`).join('')}</div>
+          <div class="spot-table-wrap">
+            <table class="guide-table">
+              <thead><tr><th class="nowrap">时间</th><th class="nowrap">地点 / 环节</th><th>一句话要点</th></tr></thead>
+              <tbody>${d.brief.map(r => `<tr><td class="nowrap"><b>${r[0]}</b></td><td class="nowrap"><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+        <article class="day" id="custom-day-${d.dayNum}">
+          <div class="daytop">
+            <div>
+              <div class="daynum">${d.date} 详细版 · ${d.city}</div>
+              <h3>${d.title}</h3>
+            </div>
+            <div class="cost"><strong id="customDayCost">${money(cost.reduce((a, b) => a + b, 0))}</strong><small>两人当日预算</small></div>
+          </div>
+          <div class="timeline">${d.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div>
+          <div class="note">${d.note}</div>
+          <div class="dayfoot" id="customDayBreakdown">${cost.map((v, k) => v ? `${labels[k]} ${money(v)}` : '').filter(Boolean).join(' · ')}</div>
+        </article>`;
+      if (transportOnly) document.querySelectorAll('#customDayContent .detail').forEach(el => el.hidden = true);
     }
 
     document.querySelector('#flightList').innerHTML = plan.flightsHtml;
     document.querySelector('#stayGrid').innerHTML = plan.stays.map(s => `<div class="panel"><div class="daynum">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><strong>${s[3]}</strong></div>`).join('');
-    document.querySelector('#summaryRows').innerHTML = plan.days.map((d, i) => `<tr class="summary-row" data-jump-day="${i}"><td style="white-space:nowrap"><b>${d.date}</b></td><td>${d.city}</td><td>${d.summary} <span class="summary-hint">详情 →</span></td><td>${d.legSummary}</td><td>${d.stay}</td></tr>`).join('');
-    document.querySelector('#daysnav').innerHTML = plan.days.map((d, i) => `<a href="#day${i}" class="${i === 0 ? 'active' : ''}"><b>${d.date}</b><small>${d.tag}</small></a>`).join('');
-    document.querySelector('#days').innerHTML = plan.days.map((d, i) => `<article class="day" id="day${i}"><div class="daytop"><div><div class="daynum">${d.date} · ${d.city}</div><h3>${d.title}</h3></div><div class="cost"><strong data-daycost="${i}"></strong><small>两人当日预算</small></div></div><div class="timeline">${d.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div><div class="note">${d.note}</div><div class="dayfoot" data-breakdown="${i}"></div></article>`).join('');
-    if ('IntersectionObserver' in window) {
-      const dayObserver = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            document.querySelectorAll('.daysnav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-          }
-        });
-      }, { rootMargin: '-90px 0px -65% 0px' });
-      document.querySelectorAll('#days .day').forEach(el => dayObserver.observe(el));
-    }
-    document.querySelectorAll('#balloon,#arrival').forEach(el => el.addEventListener('change', update));
-    document.querySelector('#detailToggle').addEventListener('click', function () { transportOnly = !transportOnly; document.querySelectorAll('#days .detail').forEach(el => el.hidden = transportOnly); this.textContent = transportOnly ? '显示全部细节' : '仅看交通'; this.setAttribute('aria-pressed', String(transportOnly)) });
-    update();
+    document.querySelector('#summaryRows').innerHTML = plan.days.map(d => `<tr class="summary-row" data-jump-day="${d.dayNum}"><td class="nowrap"><b>${d.date}</b></td><td>${d.city}</td><td>${d.summary} <span class="summary-hint">详情 →</span></td><td>${d.legSummary}</td><td>${d.stay}</td></tr>`).join('');
 
-    const customDaysList = ['2', '3', '4', '5', '6', '7', '8', '9'];
-    const customPlans = {
-      '2': {
-        date: '2号',
-        area: '欧洲老城区',
-        shortTag: '老城轻松版',
-        title: '10:00 开逛 → 老城广场 5 分钟圈轻松精华版',
-        meta: ['10:00 开逛', '老城酒店（Sirkeci / Sultanahmet）', '3 大核心不赶场', '含下午回房补觉'],
-        brief: [
-          ['06:00–09:45', 'IST 落地进城寄行李', '过关取现（选 TRY 拒 DCC）、买 Istanbulkart，进城寄大箱洗脸垫肚子'],
-          ['10:00–11:00', '① 蓝色清真寺', '免费入内（备头巾长裤）；如遇周五上午闭馆调至 15:00 后'],
-          ['11:10–12:15', '② 圣索菲亚大教堂', '步行 3m，走二楼回廊（€25）或外围草坪免费拍双清真寺同框'],
-          ['12:30–14:00', '老城慢午餐歇腿', '百年烤肉丸 Köftecisi（门牌 1920）或 Seven Hills 露台喂海鸥'],
-          ['14:15–15:05', '③ 地下水宫', '步行 3m，室内凉爽省力，看 336 根石柱倒影与美杜莎柱底'],
-          ['15:15–17:30', '回酒店入住补觉', '强烈推荐睡 1.5h 午觉回血！体力足可去居尔哈内公园或香料市场散步'],
-          ['18:30–20:00', '老城晚餐 → 早睡', '吃 Şehzade Cağ Kebap 烤肉串或 Hocapaşa 船型披萨，21:00 前睡']
-        ],
-        stops: plan.days[0].stops,
-        note: '轻松防坑：① 只走老城广场步行 5 分钟圈，托普卡帕宫（周二闭）和大巴扎（周日闭）按体力自选不强求；② 蓝色清真寺周五 14:30 后才开放；③ 无视路边掉鞋刷擦鞋匠、打车只用 Uber/BiTaksi、ATM/POS 永远选 TRY。'
-      },
-      '8': {
-        date: '8号',
-        area: 'Sirkeci & 亚洲区',
-        shortTag: '落日渡轮夜',
-        title: '14:00 落地 IST → Orientbank Hotel → 落日渡轮与亚洲区慢晚餐',
-        meta: ['14:00 IST 落地', '酒店：Orientbank Hotel Istanbul', 'Eminönü 码头步行 5m', '零暴走轻松之夜'],
-        brief: [
-          ['14:00–16:00', 'IST 落地 → 入住 Orientbank', 'HVL-13 / M11+M2+T1 / 专车进城，办完入住先歇半小时恢复体力'],
-          ['17:00–18:00', 'Eminönü 坐船追日落', '步行 5m 到码头：坐 65.21 TL 市政渡轮去 Kadıköy 喂海鸥（或海峡日落船）'],
-          ['18:30–20:30', '亚洲区慢逛 + 晚餐', '逛文艺 Moda 街区，吃 Çiya Sofrası 地道家常菜（或欧洲侧 Karaköy 晚餐）'],
-          ['21:00', '夜航渡轮回酒店', '吹海风看亮灯的老城天际线，下船走 5m 回 Orientbank 休息']
-        ],
-        stops: plan.days[6].stops,
-        note: 'Orientbank Hotel Istanbul, Autograph Collection（Hobyar Mah. Fındıkcı Remzi Sk. No:7, Sirkeci）步行 4–5 分钟即达 Eminönü 渡轮码头、T1 电车与香料市场，傍晚坐船极其省腿。'
-      },
-      '9': {
-        date: '9号',
-        area: '海峡 & 返程',
-        shortTag: '慢逛扫货回国',
-        title: '自然醒 → 上午 1 景 → 海峡边发呆 → 一站扫货 → 23:00 返程',
-        meta: ['全天伊斯坦布尔', 'Orientbank 寄行李', '17:45 必出发赴 IST', '23:00 国际航班'],
-        brief: [
-          ['09:30–10:15', '自然醒退房寄行李', '在 Orientbank Hotel 吃早饭、免费寄存大箱，轻装出门'],
-          ['10:30–12:30', '上午只逛 1 景（二选一）', '周二至日 T1 去新皇宫（多尔玛巴赫切宫）；周一选 T5 去巴拉特 + 苏莱曼尼耶清真寺'],
-          ['12:45–14:30', '海峡边慢午餐 & 咖啡', '奥塔科伊烤土豆 / 贝贝克最美星巴克吹风发呆，或回 Karaköy 吃蜜饼喝红茶'],
-          ['14:45–16:45', '酒店旁一站式扫货', 'Eminönü 周边买 Hafız Mustafa 软糖、Mehmet Efendi 咖啡、Migros 红茶（开退税单）'],
-          ['16:45–17:45', '取行李分装退税品', '步行 5m 回 Orientbank 取箱子，按托运/手提分装退税品并在大厅歇脚'],
-          ['17:45–19:15', '避晚高峰赴 IST', 'Sirkeci 乘 T1+M2+M11 地铁零堵车（专车/HVL-13 建议 17:15 出发）'],
-          ['19:30–23:00', 'IST 值机 + 退税 + 登机', '托运退税品先盖章再托运，手提品过边检后盖章，免税区领钱，22:00 到登机口']
-        ],
-        stops: plan.days[7].stops,
-        note: '关键红线：① 新皇宫周一闭馆，遇周一直接去巴拉特彩色老街；② 17:30–19:30 晚高峰极堵，最迟 17:45 必须出发去 IST；③ 退税严格按托运（安检前盖章：TK 在 G3–G5，他航在 K25–K27）与手提（边检后右手角落盖章）分流。'
-      }
-    };
-    let activeCustomDay = '2';
-    function renderCustomDay(dayNum) {
-      activeCustomDay = customDaysList.includes(String(dayNum)) ? String(dayNum) : '2';
-      document.querySelector('#customDayBar').innerHTML = customDaysList.map(d => {
-        const p = customPlans[d];
-        const cls = ['custom-day-btn', d === activeCustomDay ? 'active' : '', !p ? 'pending' : ''].filter(Boolean).join(' ');
-        return `<button type="button" class="${cls}" role="tab" aria-selected="${d === activeCustomDay}" data-custom-day="${d}"><b>${d}号</b><small>${p ? p.shortTag : '待定制'}</small></button>`;
-      }).join('');
-      const p = customPlans[activeCustomDay];
-      const box = document.querySelector('#customDayContent');
-      if (!p) {
-        box.innerHTML = `<div class="panel custom-empty"><strong>${activeCustomDay}号实操计划暂未定制</strong>后续敲定当天航班、酒店与具体节奏后，会按「上方简略版 + 下方详细版」补充到这里。</div>`;
-        return;
-      }
-      box.innerHTML = `
-        <div class="panel" style="padding:20px 22px;margin-bottom:20px">
-          <div class="custom-block-label">AT A GLANCE · ${p.date}简略版</div>
-          <h3 style="margin-bottom:10px">${p.date} · ${p.area}｜${p.title}</h3>
-          <div class="custom-meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
-          <div class="spot-table-wrap">
-            <table class="guide-table">
-              <thead><tr><th style="white-space:nowrap">时间</th><th style="white-space:nowrap">地点 / 环节</th><th>一句话要点</th></tr></thead>
-              <tbody>${p.brief.map(r => `<tr><td style="white-space:nowrap"><b>${r[0]}</b></td><td style="white-space:nowrap"><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody>
-            </table>
-          </div>
-        </div>
-        <article class="day" id="custom-day-${activeCustomDay}">
-          <div class="daytop">
-            <div>
-              <div class="daynum">${p.date} 详细版 · ${p.area}</div>
-              <h3>${p.title}</h3>
-            </div>
-          </div>
-          <div class="timeline">${p.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div>
-          <div class="note">${p.note}</div>
-        </article>`;
-    }
     document.querySelector('#customDayBar').addEventListener('click', e => {
       const btn = e.target.closest('[data-custom-day]');
       if (!btn) return;
       renderCustomDay(btn.dataset.customDay);
+      try { history.replaceState(null, '', '#custom-' + btn.dataset.customDay) } catch (err) { }
     });
-    const checklist = ['确认免签资料：≥6个月护照 + 9号23:00英文返程机票单 + 7晚酒店英文预订单 + 意外险', '购买 3段内陆机票（含20kg行李）：3号晚 IST/SAW→ADB、5号 ADB→ASR/NAV、8号午间 NAV/ASR→IST（14:00落地）', '核对 7晚酒店订单：2号老城(1晚)、3–4号 Canopy by Hilton Izmir Bomonti(2晚)、5–7号 Gedik Cave Hotel(3晚)、8号 Orientbank Hotel Istanbul(1晚)', '预订 6号清晨老爷车追热气球（含 7/8号天气停飞顺延/退订条款）+ 卡帕接送机拼车', '提前买好 8天土耳其 eSIM、配双圆头欧标转换插头、手机装好 Uber/BiTaksi/Moovit/Google Maps', '准备防滑平底运动鞋（石板路救星）、清真寺头巾长裙与卡帕凌晨防风厚外套'];
+    document.querySelectorAll('#balloon,#arrival').forEach(el => el.addEventListener('change', update));
+    document.querySelector('#detailToggle').addEventListener('click', function () {
+      transportOnly = !transportOnly;
+      document.querySelectorAll('#customDayContent .detail').forEach(el => el.hidden = transportOnly);
+      this.textContent = transportOnly ? '显示全部细节' : '仅看交通';
+      this.setAttribute('aria-pressed', String(transportOnly));
+    });
+
+    const checklist = [
+      '确认免签资料：≥6个月护照 + 9号23:00英文返程机票单 + 7晚酒店英文预订单 + 意外险',
+      '购买 3段内陆机票（含20kg行李）：3号晚 IST/SAW→ADB、5号 ADB→ASR/NAV、8号午间 NAV/ASR→IST（14:00落地）',
+      `核对 7晚酒店订单：2号${H_OLD}(1晚)、3–4号${H_IZMIR}(2晚)、5–7号${H_CAPPA}(3晚)、8号${H_IST8}(1晚)`,
+      '预订 6号清晨老爷车追热气球（含 7/8号天气停飞顺延/退订条款）+ 卡帕接送机拼车',
+      '提前买好 8天土耳其 eSIM、配双圆头欧标转换插头、手机装好 Uber/BiTaksi/Moovit/Google Maps',
+      '准备防滑平底运动鞋（石板路救星）、清真寺头巾长裙与卡帕凌晨防风厚外套'
+    ];
     document.querySelector('#checks').innerHTML = checklist.map((v, i) => `<label class="check"><input type="checkbox" data-check="${i}"><span>${v}</span></label>`).join('');
     document.querySelectorAll('[data-check]').forEach(el => { try { el.checked = localStorage.getItem('turkey-trip-v2-check-' + el.dataset.check) === '1' } catch (e) { } el.addEventListener('change', () => { try { localStorage.setItem('turkey-trip-v2-check-' + el.dataset.check, el.checked ? '1' : '0') } catch (e) { } }) });
+
     function activateTab(name, scrollTarget) {
       document.querySelectorAll('.tab-btn').forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)) });
       document.querySelectorAll('.tab-panel').forEach(p => { p.hidden = p.dataset.panel !== name });
@@ -1690,9 +1728,23 @@
     }
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { activateTab(btn.dataset.tab, document.querySelector('#mainTabs')); try { history.replaceState(null, '', '#' + btn.dataset.tab) } catch (e) { } }));
     document.querySelectorAll('[data-tab-link]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = a.dataset.tabLink; activateTab(t, document.querySelector('#mainTabs')); try { history.replaceState(null, '', '#' + t) } catch (err) { } }));
-    document.querySelector('#summaryRows').addEventListener('click', e => { const row = e.target.closest('[data-jump-day]'); if (!row) return; const el = document.querySelector('#day' + row.dataset.jumpDay); activateTab('itinerary', el); try { history.replaceState(null, '', '#day' + row.dataset.jumpDay) } catch (err) { } });
+    document.querySelector('#summaryRows').addEventListener('click', e => {
+      const row = e.target.closest('[data-jump-day]');
+      if (!row) return;
+      renderCustomDay(row.dataset.jumpDay);
+      activateTab('custom', document.querySelector('#custom'));
+      try { history.replaceState(null, '', '#custom-' + row.dataset.jumpDay) } catch (err) { }
+    });
+
     renderCustomDay('2');
-    (() => { const h = location.hash.replace('#', ''); if (['itinerary', 'custom', 'guides', 'attractions', 'budget', 'stay'].includes(h)) activateTab(h); else if (/^custom-([2-9])$/.test(h)) { renderCustomDay(h.split('-')[1]); activateTab('custom', document.querySelector('#mainTabs')) } else if (/^day[0-7]$/.test(h)) activateTab('itinerary', document.querySelector('#' + h)); else activateTab('itinerary') })();
+    update();
+    (() => {
+      const h = location.hash.replace('#', '');
+      if (['custom', 'guides', 'attractions', 'budget', 'stay'].includes(h)) activateTab(h);
+      else if (/^custom-([2-9])$/.test(h)) { renderCustomDay(h.split('-')[1]); activateTab('custom', document.querySelector('#custom')) }
+      else if (/^day([0-7])$/.test(h)) { renderCustomDay(String(Number(h.slice(3)) + 2)); activateTab('custom', document.querySelector('#custom')) }
+      else activateTab('custom');
+    })();
   </script>
 </body>
 
