@@ -1017,6 +1017,77 @@
       margin-bottom: 6px
     }
 
+    .day-details {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden
+    }
+
+    .day-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      transition: background .15s ease
+    }
+
+    .day-summary::-webkit-details-marker {
+      display: none
+    }
+
+    .day-summary:hover {
+      background: #f6f3ea
+    }
+
+    .day-summary-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto
+    }
+
+    .day-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #efede3;
+      color: var(--green);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .day-details[open] .day-toggle-pill {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green)
+    }
+
+    .day-details .toggle-close {
+      display: none
+    }
+
+    .day-details[open] .toggle-open {
+      display: none
+    }
+
+    .day-details[open] .toggle-close {
+      display: inline
+    }
+
+    .day-body {
+      padding: 0 22px 22px;
+      border-top: 1px solid var(--line)
+    }
+
     :focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 3px
@@ -1158,10 +1229,7 @@
         <div>
           <div class="eyebrow">DAILY EXECUTION</div>
           <h2>当日计划</h2>
-          <p class="sub">与上方简略总览严格一一对应；上方简略表 5 秒看动线，下方详细时间轴照着走即可。</p>
-        </div>
-        <div class="head-actions noprint">
-          <button class="button" id="detailToggle">仅看交通</button>
+          <p class="sub">与上方简略总览严格一一对应；上方简略表 5 秒看动线，需要细化攻略时点开下方详细版。</p>
         </div>
       </div>
       <div class="custom-days-bar noprint" id="customDayBar" role="tablist" aria-label="每日计划切换"></div>
@@ -1629,7 +1697,6 @@
     ];
 
     let activeCustomDay = '2';
-    let transportOnly = false;
 
     function getDayCost(idx) {
       const balloon = document.querySelector('#balloon').checked;
@@ -1683,19 +1750,23 @@
             </table>
           </div>
         </div>
-        <article class="day" id="custom-day-${d.dayNum}">
-          <div class="daytop">
+        <details class="day-details" id="custom-day-${d.dayNum}">
+          <summary class="day-summary">
             <div>
               <div class="daynum">${d.date} 详细版 · ${d.city}</div>
               <h3>${d.title}</h3>
             </div>
-            <div class="cost"><strong id="customDayCost">${money(cost.reduce((a, b) => a + b, 0))}</strong><small>两人当日预算</small></div>
+            <div class="day-summary-right">
+              <div class="cost"><strong id="customDayCost">${money(cost.reduce((a, b) => a + b, 0))}</strong><small>两人当日预算</small></div>
+              <span class="day-toggle-pill"><span class="toggle-open">展开详细版 ▾</span><span class="toggle-close">收起详细版 ▴</span></span>
+            </div>
+          </summary>
+          <div class="day-body">
+            <div class="timeline">${d.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div>
+            <div class="note">${d.note}</div>
+            <div class="dayfoot" id="customDayBreakdown">${cost.map((v, k) => v ? `${labels[k]} ${money(v)}` : '').filter(Boolean).join(' · ')}</div>
           </div>
-          <div class="timeline">${d.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div>
-          <div class="note">${d.note}</div>
-          <div class="dayfoot" id="customDayBreakdown">${cost.map((v, k) => v ? `${labels[k]} ${money(v)}` : '').filter(Boolean).join(' · ')}</div>
-        </article>`;
-      if (transportOnly) document.querySelectorAll('#customDayContent .detail').forEach(el => el.hidden = true);
+        </details>`;
     }
 
     document.querySelector('#flightList').innerHTML = plan.flightsHtml;
@@ -1709,12 +1780,6 @@
       try { history.replaceState(null, '', '#custom-' + btn.dataset.customDay) } catch (err) { }
     });
     document.querySelectorAll('#balloon,#arrival').forEach(el => el.addEventListener('change', update));
-    document.querySelector('#detailToggle').addEventListener('click', function () {
-      transportOnly = !transportOnly;
-      document.querySelectorAll('#customDayContent .detail').forEach(el => el.hidden = transportOnly);
-      this.textContent = transportOnly ? '显示全部细节' : '仅看交通';
-      this.setAttribute('aria-pressed', String(transportOnly));
-    });
 
     const checklist = [
       '确认免签资料：≥6个月护照 + 9号23:00英文返程机票单 + 7晚酒店英文预订单 + 意外险',
