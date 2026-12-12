@@ -915,52 +915,6 @@
       margin-top: 24px
     }
 
-    .plan-switch {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: #efede3;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 4px
-    }
-
-    .plan-btn {
-      background: transparent;
-      color: var(--ink);
-      border: 0;
-      border-radius: 7px;
-      padding: 7px 14px;
-      text-align: left;
-      transition: all .18s ease
-    }
-
-    .plan-btn strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 700
-    }
-
-    .plan-btn small {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.35
-    }
-
-    .plan-btn:hover {
-      color: var(--green)
-    }
-
-    .plan-btn.active {
-      background: var(--green);
-      color: #fff
-    }
-
-    .plan-btn.active small {
-      color: rgba(255, 255, 255, .82)
-    }
-
     .head-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1078,15 +1032,6 @@
         font-size: 13px
       }
 
-      .plan-switch {
-        width: 100%
-      }
-
-      .plan-btn {
-        flex: 1 1 140px;
-        padding: 7px 10px
-      }
-
       .custom-days-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1106,7 +1051,6 @@
 
     @media print {
       .tabbar,
-      .plan-switch,
       .custom-days-bar {
         display: none !important
       }
@@ -1132,8 +1076,8 @@
       <div>
         <div class="eyebrow">TÜRKİYE · 2026 免签版</div>
         <h1>从博斯普鲁斯，<br>到<span>卡帕与爱琴海。</span></h1>
-        <p class="intro" id="heroIntro">2号 06:00 落地伊斯坦布尔，3号晚直飞卡帕连住三晚保三次清晨老爷车追热气球，6号转场伊兹密尔并轻装一日往返阿拉恰特与切什梅，8号晚返伊斯坦布尔，9号 23:00 满载回国。</p>
-        <div class="tags"><span class="tag">2号 06:00 — 9号 23:00</span><span class="tag">2 人 · 8 天 7 晚</span><span class="tag">两种路线可一键切换</span><span class="tag">老爷车追热气球 + 爱琴海</span></div>
+        <p class="intro" id="heroIntro">2号 10:00 开逛伊斯坦布尔老城（轻松版），3号晚飞伊兹密尔连住两晚轻装玩阿拉恰特与切什梅，5号转飞卡帕连住三晚保三次清晨老爷车追热气球，8号 14:00 落地返伊斯坦布尔，9号全天慢逛后 23:00 满载回国。</p>
+        <div class="tags"><span class="tag">2号 06:00 — 9号 23:00</span><span class="tag">2 人 · 8 天 7 晚</span><span class="tag">1 + 2 + 3 + 1 晚（定版）</span><span class="tag">老爷车追热气球 + 爱琴海</span></div>
       </div>
       <div class="art" aria-label="卡帕多奇亚热气球与山谷插画" role="img"><svg viewBox="0 0 460 300"
           xmlns="http://www.w3.org/2000/svg">
@@ -1158,15 +1102,15 @@
     </section>
     <section class="stats">
       <div class="stat"><small>建议两人地面预算</small><strong id="heroTotal">¥23,150</strong></div>
-      <div class="stat"><small>旅行节奏</small><strong id="heroRhythm">1+3+2+1</strong><em>晚</em></div>
+      <div class="stat"><small>旅行节奏</small><strong id="heroRhythm">1+2+3+1</strong><em>晚</em></div>
       <div class="stat"><small>追气球候补窗口</small><strong>3</strong><em>个早晨</em></div>
       <div class="stat"><small>计价口径</small><strong>人民币</strong><em>两人合计</em></div>
     </section>
     <div class="route" id="routeStrip">
       <div><small>2号 · 1 晚</small><strong>伊斯坦布尔 · 老城</strong></div><span class="arrow">→</span>
-      <div><small>3–6号 · 3 晚</small><strong>卡帕多奇亚</strong></div><span class="arrow">→</span>
-      <div><small>6–8号 · 2 晚</small><strong>伊兹密尔 · 切什梅 · 阿拉恰特</strong></div><span class="arrow">→</span>
-      <div><small>8–9号 · 1 晚</small><strong>伊斯坦布尔 · 新城</strong></div>
+      <div><small>3–5号 · 2 晚</small><strong>伊兹密尔 · 切什梅 · 阿拉恰特</strong></div><span class="arrow">→</span>
+      <div><small>5–8号 · 3 晚</small><strong>卡帕多奇亚 · 格雷梅</strong></div><span class="arrow">→</span>
+      <div><small>8–9号 · 1 晚</small><strong>伊斯坦布尔 · Sirkeci</strong></div>
     </div>
     <p class="notice">阅读说明：所有时间均为土耳其当地时间（比北京时间晚 5 小时）。自 2026 年 1 月 2 日起中国普通护照享受旅游免签（180 天累计 ≤90 天），无需再办 e-Visa，备好往返英文机票单和全程酒店预订单即可。住宿为一间含早双人房估算，国际往返机票与购物不计入本表；各类里拉及欧元门票请以出行当月官网实时报价为准。</p>
     <section id="summary">
@@ -1174,11 +1118,7 @@
         <div>
           <div class="eyebrow">AT A GLANCE · 8天7晚速览</div>
           <h2>简略版行程一览</h2>
-          <p class="sub">10 秒看懂每天去哪、坐什么、住哪；可一键对调卡帕与伊兹密尔先后顺序，点击任意一天跳转详情。</p>
-        </div>
-        <div class="plan-switch noprint" role="group" aria-label="行程方案切换">
-          <button type="button" class="plan-btn active" data-plan="p1" aria-pressed="true"><strong>方案一 · 先卡帕后伊兹密尔</strong><small>3–6号卡帕(3晚) → 6–8号伊兹密尔(2晚)</small></button>
-          <button type="button" class="plan-btn" data-plan="p2" aria-pressed="false"><strong>方案二 · 先伊兹密尔后卡帕</strong><small>3–5号伊兹密尔(2晚) → 5–8号卡帕(3晚)</small></button>
+          <p class="sub">已定版：伊斯坦布尔(1晚) → 伊兹密尔(2晚) → 卡帕多奇亚(3晚) → 伊斯坦布尔(1晚)，点击任意一天跳转下方详细时间轴。</p>
         </div>
       </div>
       <div class="panel" style="padding:18px 22px">
@@ -1216,10 +1156,6 @@
           <h2>每天怎么走，一眼看清。</h2>
         </div>
         <div class="head-actions noprint">
-          <div class="plan-switch" role="group" aria-label="行程方案切换">
-            <button type="button" class="plan-btn active" data-plan="p1" aria-pressed="true"><strong>方案一</strong><small>先卡帕后伊兹密尔</small></button>
-            <button type="button" class="plan-btn" data-plan="p2" aria-pressed="false"><strong>方案二</strong><small>先伊兹密尔后卡帕</small></button>
-          </div>
           <button class="button" id="detailToggle">仅看交通</button>
         </div>
       </div>
@@ -1235,7 +1171,7 @@
         <div>
           <div class="eyebrow">DAILY EXECUTION · 2号 — 9号</div>
           <h2>当日实操计划</h2>
-          <p class="sub">按实际航班时间与已订酒店逐日敲定；上方简略版 5 秒看动线，下方详细版照着走即可（目前先上线 2 号，其余日期陆续补充）。</p>
+          <p class="sub">按实际航班时间与已订酒店逐日敲定；上方简略版 5 秒看动线，下方详细版照着走即可（已上线 2 号、8 号、9 号，其余日期陆续补充）。</p>
         </div>
       </div>
       <div class="custom-days-bar noprint" id="customDayBar" role="tablist" aria-label="2号至9号每日计划切换"></div>
@@ -1253,7 +1189,7 @@
       </div>
       <div class="guidegrid">
         <div class="panel">
-          <span class="badge-warn" id="flightBadge">按当前方案动态更新</span>
+          <span class="badge-warn" id="flightBadge">定版路线：先伊兹密尔后卡帕（1+2+3+1）</span>
           <h3>三段内陆机票黄金窗口</h3>
           <ul id="flightList"></ul>
         </div>
@@ -1263,10 +1199,10 @@
           <table class="guide-table">
             <thead><tr><th>路线</th><th>正确丝滑走法</th><th>耗时 / 费用</th></tr></thead>
             <tbody>
-              <tr><td><strong>去程</strong><br>伊兹密尔 → 阿拉恰特</td><td>乘 M1 地铁到终点 <code>Fahrettin Altay</code> → 步行 2 分钟换 <code>Çeşme Seyahat</code> 直达大巴（买票顺嘴问清当晚切什梅末班时间）</td><td><strong>45–60 分钟</strong><br>240–360 TL</td></tr>
-              <tr><td><strong>岛内</strong><br>阿拉恰特 → 伊利卡 → 切什梅</td><td>路边挥手拦 <code>Çeşme - Ilıca - Alaçatı</code> 绿松石色 <code>Dolmuş</code> 小巴，上车报 <code>Ilıca Plaj</code> / <code>Çeşme Merkez</code></td><td><strong>5–15 分钟</strong><br>约 30–60 TL <strong>(备现金)</strong></td></tr>
-              <tr><td><strong>返程</strong><br>切什梅 → 伊兹密尔</td><td>去始发站 <code>Çeşme Otogar</code> 乘 <code>Çeşme Seyahat</code> 回 <code>Fahrettin Altay</code> 换 M1（旺季约 22–23 点收车，淡季约 20:30–21:30）</td><td><strong>70–75 分钟</strong><br>240–360 TL</td></tr>
-              <tr><td><strong>机场往返</strong><br>ADB ⇄ 市区</td><td>机场连廊直通 <code>İZBAN</code>（İzmirim Kart 空卡 200 TL + 单程 35 TL）。<strong>出站必刷橙色退费机 <code>Para İade</code>！</strong></td><td><strong>25–30 分钟</strong></td></tr>
+              <tr><td><strong>4号去程</strong><br>Canopy → 阿拉恰特</td><td>酒店步行 5–7m 至 <code>Halkapınar</code> 乘 M1 到终点 <code>Fahrettin Altay</code> → 步行 2 分钟换 <code>Çeşme Seyahat</code> 直达大巴（买票顺嘴问清当晚切什梅末班时间）</td><td><strong>45–60 分钟</strong><br>240–360 TL</td></tr>
+              <tr><td><strong>4号岛内</strong><br>阿拉恰特 → 伊利卡 → 切什梅</td><td>路边挥手拦 <code>Çeşme - Ilıca - Alaçatı</code> 绿松石色 <code>Dolmuş</code> 小巴，上车报 <code>Ilıca Plaj</code> / <code>Çeşme Merkez</code></td><td><strong>5–15 分钟</strong><br>约 30–60 TL <strong>(备现金)</strong></td></tr>
+              <tr><td><strong>4号返程</strong><br>切什梅 → Canopy 酒店</td><td>去始发站 <code>Çeşme Otogar</code> 乘 <code>Çeşme Seyahat</code> 回 <code>Fahrettin Altay</code> 换 M1 至 <code>Halkapınar</code> 步行回酒店</td><td><strong>70–75 分钟</strong><br>240–360 TL</td></tr>
+              <tr><td><strong>机场往返</strong><br>ADB ⇄ Canopy 酒店</td><td>机场连廊直通 <code>İZBAN</code> 直达 <code>Halkapınar</code> 站（步行 5–7m 到酒店，免换乘！İzmirim Kart 空卡 200 TL + 单程 35 TL）。<strong>出站必刷橙色退费机 <code>Para İade</code>！</strong></td><td><strong>25–30 分钟</strong></td></tr>
             </tbody>
           </table>
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px">
@@ -1282,12 +1218,12 @@
           <span class="badge-warn">星期几冲突 + 通票省钱实锤</span>
           <h3>闭馆日一键对调 &amp; 博物馆通票算账</h3>
           <ul>
-            <li><strong>托普卡帕宫（周二闭）</strong>：若 2 号是周二，2号下午改大巴扎+游船，托普卡帕挪去 3号 或 9号 上午。</li>
-            <li><strong>蓝色清真寺（周五 14:30 前闭）</strong>：若 2 号是周五，2号上午先逛圣索菲亚+水宫，15:00 后再进清真寺。</li>
-            <li><strong>大巴扎（周日闭）</strong>：若 2 号是周日，改逛全年无休的香料市场，大巴扎挪 3号/9号。</li>
+            <li><strong>托普卡帕宫（周二闭）</strong>：2号已改为轻松版不强求入内；若体力充沛想逛且遇周二，可挪到 3号 或 9号 上午。</li>
+            <li><strong>蓝色清真寺（周五 14:30 前闭）</strong>：若 2 号是周五，上午先逛圣索菲亚+水宫，15:00 后再进清真寺。</li>
+            <li><strong>大巴扎（周日闭）</strong>：若 2 号是周日，改逛全年无休的香料市场，伴手礼统一留到 9 号。</li>
             <li><strong>多尔玛巴赫切宫（周一闭）</strong>：若 9 号是周一，9号上午直接切换 <strong>巴拉特彩色街区 Balat + 苏莱曼尼耶清真寺</strong>。</li>
-            <li><strong>伊兹密尔韩屋 <code>Kızlarağası Hanı</code>（周日多关）</strong>：若伊兹密尔市区日为周日，上午可去历史电梯或全天换以弗所古城。</li>
-            <li><strong>阿拉恰特大集市（仅周六）</strong>：若阿拉恰特日（方案一 7 号 / 方案二 4 号）恰逢周六，上午顺便逛手工皂与农夫集市！</li>
+            <li><strong>伊兹密尔韩屋 <code>Kızlarağası Hanı</code>（周日多关）</strong>：若 5 号为周日，上午可去历史电梯或全天换以弗所古城。</li>
+            <li><strong>阿拉恰特大集市（仅周六）</strong>：若 4 号恰逢周六，上午顺便逛手工皂与农夫集市！</li>
             <li><strong>通票算账结论：千万别买！</strong>伊斯坦布尔 5 日通票 <strong>€105 不含圣索菲亚（€25）、地下水宫（~€32–35）、多尔玛巴赫切宫（€38–56）</strong>，单买反而省一大截！</li>
           </ul>
         </div>
@@ -1340,7 +1276,7 @@
         </div>
         <div class="panel">
           <h3>按你们的选择计算</h3><label class="toggle"><input id="balloon" type="checkbox" checked><span>包含一次老爷车追热气球<small id="balloonHint">两人一车
-                ¥800，含酒店接送；首追 4号，5/6号候补（不含跟拍）。</small></span></label><label class="toggle"><input id="arrival" type="checkbox"
+                ¥800，含酒店接送；首追 6号，7/8号候补（不含跟拍）。</small></span></label><label class="toggle"><input id="arrival" type="checkbox"
               checked><span>包含 2号 机场 → 酒店接送<small>两人一车 ¥300；坐 M11/Havaist 可取消或微调。</small></span></label>
           <div class="total" id="grandTotal"></div>
           <div class="totalinfo">两人建议准备 · 含 ¥2,000 备用金（人均约 ¥1.16w）</div>
@@ -1350,7 +1286,7 @@
           <div class="legend"><span><i style="background:#214c43"></i>住宿</span><span><i
                 style="background:#799284"></i>交通与航班</span><span><i style="background:#bc6242"></i>门票与热气球</span><span><i
                 style="background:#d9b588"></i>餐饮与其他</span></div>
-          <p class="sub" id="budgetNote" style="margin-top:20px">本版 7 晚按「伊斯坦布尔 1晚 + 格雷梅 3晚 + 伊兹密尔 2晚 + 伊斯坦布尔 1晚」估算，两种方案总预算一致。</p>
+          <p class="sub" id="budgetNote" style="margin-top:20px">定版 7 晚按「伊斯坦布尔老城 1晚 + 伊兹密尔 Canopy 2晚 + 格雷梅 Gedik Cave 3晚 + 伊斯坦布尔 Orientbank 1晚」参考估算，实际房费以已预订订单为准。</p>
         </div>
       </div>
     </section>
@@ -1381,10 +1317,10 @@
         <div class="panel">
           <h3>行前与交通备忘</h3>
           <p class="sub">① 2026 免签：中国普通护照免签入境（180 天内 ≤90 天），无需花钱办 e-Visa，打印英文往返机票和 7 晚酒店单备查。</p>
-          <p class="sub">② 老爷车追热气球：卡帕连住 3 晚共 3 次清晨机会（同样须等民航局清晨放飞绿灯），预订可随天气顺延或退订的车行；凌晨敞篷穿厚防风外套。</p>
-          <p class="sub">③ 第 2 段互飞：卡帕 ⇄ 伊兹密尔（ASR ⇄ ADB）直飞常在早/晚而非中午，若当天无合适直飞可买中午 <code>TK</code> 经 IST 行李直挂联程，别硬熬 22:50 午夜班。</p>
-          <p class="sub">④ 伊兹密尔大巴：去阿拉恰特在地铁终点 <code>Fahrettin Altay</code> 坐 <code>Çeşme Seyahat</code>，无视地图 4 小时绕路。</p>
-          <p class="sub">⑤ 9 号返程：23:00 飞机 17:45 必从市区出发（推荐 M2+M11 地铁零堵车），19:30 到 IST 按托运/手提分流办退税。</p>
+          <p class="sub">② 老爷车追热气球：5–7 号入住 <code>Gedik Cave Hotel</code> 锁定 6/7/8 号三次清晨窗口（须等民航局放飞绿灯），预订可顺延/退订的车行；凌晨敞篷穿厚防风外套。</p>
+          <p class="sub">③ 第 2 段互飞：5 号 <code>ADB → ASR</code> 直飞多在早/晚，若当天无合适直飞可买中午 <code>TK</code> 经 IST 行李直挂联程飞 <code>NAV</code>。</p>
+          <p class="sub">④ 伊兹密尔交通：入住 <code>Canopy by Hilton Izmir Bomonti</code> 步行 5–7 分钟即到 <code>Halkapınar</code>（İZBAN+M1 枢纽）；4 号坐 M1 到 <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code> 去阿拉恰特。</p>
+          <p class="sub">⑤ 9 号返程：从 <code>Orientbank Hotel</code> 出发，23:00 飞机最迟 17:45 走 <code>T1+M2+M11</code> 地铁零堵车（或 17:15 专车/HVL-13），19:30 到 IST 分流办退税。</p>
         </div>
       </div>
     </section>
@@ -1400,50 +1336,50 @@
       </div>
       <div class="spot-stack">
         <div class="panel">
-          <h3>伊斯坦布尔 <small>2号 · 3号 · 9号</small></h3>
+          <h3>伊斯坦布尔 <small>2号 · 3号 · 8号 · 9号</small></h3>
           <div class="spot-table-wrap">
             <table class="guide-table">
               <thead><tr><th>核心地点</th><th>门票 / 费用</th><th>最关键实操与避坑</th><th>日期</th></tr></thead>
               <tbody>
                 <tr><td><strong>蓝色清真寺</strong></td><td>免费</td><td>避开礼拜（每日5次各闭60–90m）；<strong>周五 14:30 后开放</strong>；备头巾与过膝下装</td><td>2号</td></tr>
-                <tr><td><strong>圣索菲亚大教堂</strong></td><td>€25（通票不可用）</td><td>走东侧二楼回廊专用入口（Upper Gallery）俯瞰穹顶与马赛克壁画</td><td>2号</td></tr>
-                <tr><td><strong>地下水宫</strong></td><td>日场 ~1,950 TL（€32–35）</td><td>看 336 根石柱倒影与深处美杜莎底座；通票不可用</td><td>2号</td></tr>
-                <tr><td><strong>托普卡帕宫</strong></td><td>约 €49–54（含后宫联票）</td><td><strong>周二闭馆</strong>；若预算或体力有限可只逛免费第一庭院</td><td>2号</td></tr>
+                <tr><td><strong>圣索菲亚大教堂</strong></td><td>€25（通票不可用）</td><td>走东侧二楼回廊专用入口（Upper Gallery）俯瞰穹顶与马赛克壁画；也可外围免费拍照</td><td>2号</td></tr>
+                <tr><td><strong>地下水宫</strong></td><td>日场 ~1,950 TL（€32–35）</td><td>看 336 根石柱倒影与深处美杜莎底座；通票不可用；室内凉爽轻松</td><td>2号</td></tr>
+                <tr><td><strong>托普卡帕宫（可选）</strong></td><td>约 €49–54（含后宫联票）</td><td><strong>周二闭馆</strong>；2号轻松版不强求，体力充沛可逛免费第一庭院或入内</td><td>2号可选</td></tr>
                 <tr><td><strong>加拉塔石塔 &amp; 独立大街</strong></td><td>塔下免费 / 登塔 €30</td><td>穿防滑鞋走石板坡；顺路吃 <code>Karaköy Güllüoğlu</code> 蜜饼 + <code>Kızılkayalar</code> 湿汉堡</td><td>3号</td></tr>
+                <tr><td><strong>公共渡轮跨欧亚（Kadıköy）</strong></td><td>65.21 TL（刷公交卡）</td><td>从 <code>Orientbank Hotel</code> 步行 5m 至 <code>Eminönü</code> 码头，二楼船尾喂海鸥看日落；亚洲区吃 <code>Çiya Sofrası</code></td><td>8号晚</td></tr>
                 <tr><td><strong>多尔玛巴赫切宫 / 巴拉特</strong></td><td>€38–56 / 免费</td><td>新皇宫<strong>周一闭馆</strong>，遇周一自动切换巴拉特彩色老街 + 苏莱曼尼耶清真寺</td><td>9号</td></tr>
-                <tr><td><strong>公共渡轮跨欧亚（Kadıköy）</strong></td><td>65.21 TL（刷公交卡）</td><td>抢二楼船尾拿 Simit 喂海鸥拍跨海大片；亚洲区吃 <code>Çiya Sofrası</code></td><td>3号 / 9号</td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="panel">
-          <h3>卡帕多奇亚 · 格雷梅 <small>4号 · 5号 · 6号</small></h3>
+          <h3>伊兹密尔 · 阿拉恰特 · 切什梅 <small>4号 · 5号</small></h3>
           <div class="spot-table-wrap">
             <table class="guide-table">
               <thead><tr><th>核心地点</th><th>门票 / 费用</th><th>最关键实操与避坑</th><th>日期</th></tr></thead>
               <tbody>
-                <tr><td><strong>老爷车追热气球</strong></td><td>约 €80–120 / 车（2h）</td><td>不坐气球！4/5/6 号三晨等放飞绿灯后穿防风外套去爱情谷/玫瑰谷追拍同框（跟拍另计）</td><td>4–6号</td></tr>
-                <tr><td><strong>格雷梅露天博物馆</strong></td><td>€20（黑暗教堂另 €6–7）</td><td>岩窟壁画教堂群核心；建议包车连逛北线，省力不赶集</td><td>4号</td></tr>
-                <tr><td><strong>帕夏贝僧侣谷 &amp; Zelve</strong></td><td>联票 €12</td><td>蘑菇状精灵烟囱石林最密集，拍照出片率极高</td><td>4号</td></tr>
-                <tr><td><strong>乌奇希萨尔城堡 &amp; 情人山</strong></td><td>几欧 / 几十里拉</td><td>乌奇希萨尔看全景 + 情人山观景台坐在地毯上追玫瑰谷日落</td><td>4号</td></tr>
-                <tr><td><strong>地下城（Derinkuyu / Kaymaklı）</strong></td><td>€13（二选一）</td><td>通道窄矮，幽闭恐惧症慎入；也可直接改为小镇地毯店/咖啡馆躺平</td><td>5号</td></tr>
-                <tr><td><strong>日落 ATV 越野车</strong></td><td>约 €25–35 / 辆（2h）</td><td>穿剑谷/红谷/玫瑰谷；<strong>必戴墨镜 + 口罩 + 深色耐脏鞋服防火山灰</strong></td><td>5号</td></tr>
+                <tr><td><strong>阿拉恰特（风车 + Kemalpaşa + Hacımemiş）</strong></td><td>免费</td><td>4 号从 <code>Canopy</code> 步行至 <code>Halkapınar</code> 乘 M1 → <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code>；穿平底鞋；周六有大集市；吃 <code>Kumrucu Şevki</code> &amp; <code>İmren</code></td><td>4号</td></tr>
+                <tr><td><strong>伊利卡海滩（Ilıca Plajı）</strong></td><td>免费公共沙滩</td><td>拦绿松石 <code>Dolmuş</code>（报 <code>Ilıca Plaj</code>，备零钱现金，5–10m），细白玻璃海踩水</td><td>4号</td></tr>
+                <tr><td><strong>切什梅城堡 &amp; 游艇码头</strong></td><td>城堡 €6 / 码头免费</td><td>拦 <code>Dolmuş</code>（报 <code>Çeşme Merkez</code>，10–15m）；登堡看海 + 码头海鲜日落；暖季(5–10月)可另排整天跳岛船 <code>Tekne Turu</code> (€20–35)</td><td>4号</td></tr>
+                <tr><td><strong>科纳克钟楼 &amp; Kemeraltı / 韩屋</strong></td><td>免费</td><td>在 <code>Kızlarağası Hanı</code> 喝热沙煮咖啡（<strong>周日多关门</strong>）</td><td>5号</td></tr>
+                <tr><td><strong>百年历史电梯 &amp; 湾区渡轮</strong></td><td>电梯免费 / 渡轮 35 TL</td><td>T2 电车到 <code>Karataş</code> 免费登顶看海湾；也可刷 35 TL 坐 <code>İZDENİZ</code> 海湾渡轮去 Bostanlı 日落台阶吹风</td><td>5号</td></tr>
+                <tr><td><strong>（可选替换）以弗所古城 + 希林斯</strong></td><td>约 €40</td><td>若 5 号想看古罗马遗迹，从 <code>Halkapınar</code> 乘 <code>İZBAN</code> 去塞尔丘克，傍晚前赶航班</td><td>5号备选</td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="panel">
-          <h3>伊兹密尔 · 阿拉恰特 · 切什梅 <small>6号 · 7号 · 8号</small></h3>
+          <h3>卡帕多奇亚 · 格雷梅 <small>6号 · 7号 · 8号</small></h3>
           <div class="spot-table-wrap">
             <table class="guide-table">
               <thead><tr><th>核心地点</th><th>门票 / 费用</th><th>最关键实操与避坑</th><th>日期</th></tr></thead>
               <tbody>
-                <tr><td><strong>阿拉恰特（风车 + Kemalpaşa + Hacımemiş）</strong></td><td>免费</td><td>7 号从 <code>Fahrettin Altay</code> 坐 <code>Çeşme Seyahat</code> 1h 直达；穿平底鞋；周六有大集市；吃 <code>Kumrucu Şevki</code> &amp; <code>İmren</code></td><td>7号</td></tr>
-                <tr><td><strong>伊利卡海滩（Ilıca Plajı）</strong></td><td>免费公共沙滩</td><td>拦绿松石 <code>Dolmuş</code>（报 <code>Ilıca Plaj</code>，备零钱现金，5–10m），细白玻璃海踩水</td><td>7号</td></tr>
-                <tr><td><strong>切什梅城堡 &amp; 游艇码头</strong></td><td>城堡 €6 / 码头免费</td><td>拦 <code>Dolmuş</code>（报 <code>Çeşme Merkez</code>，10–15m）；登堡看海 + 码头海鲜日落；暖季(5–10月)可另排整天跳岛船 <code>Tekne Turu</code> (€20–35)</td><td>7号</td></tr>
-                <tr><td><strong>科纳克钟楼 &amp; Kemeraltı / 韩屋</strong></td><td>免费</td><td>在 <code>Kızlarağası Hanı</code> 喝热沙煮咖啡（<strong>周日多关门</strong>）</td><td>8号</td></tr>
-                <tr><td><strong>百年历史电梯 &amp; 湾区渡轮</strong></td><td>电梯免费 / 渡轮 35 TL</td><td>T2 电车到 <code>Karataş</code> 免费登顶看海湾；也可刷 35 TL 坐 <code>İZDENİZ</code> 海湾渡轮去 Bostanlı 日落台阶吹风</td><td>8号</td></tr>
-                <tr><td><strong>（可选替换）以弗所古城 + 希林斯</strong></td><td>约 €40</td><td>若 8 号想看古罗马遗迹，乘 <code>İZBAN</code> 去塞尔丘克，16:30 前回城赶晚班机</td><td>8号备选</td></tr>
+                <tr><td><strong>老爷车追热气球</strong></td><td>约 €80–120 / 车（2h）</td><td>入住 <code>Gedik Cave Hotel</code> 锁定 6/7/8 号三晨窗口；等放飞绿灯后穿防风外套去爱情谷/玫瑰谷追拍同框（跟拍另计）</td><td>6–8号</td></tr>
+                <tr><td><strong>格雷梅露天博物馆</strong></td><td>€20（黑暗教堂另 €6–7）</td><td>岩窟壁画教堂群核心；建议包车连逛北线，省力不赶集</td><td>6号</td></tr>
+                <tr><td><strong>帕夏贝僧侣谷 &amp; Zelve</strong></td><td>联票 €12</td><td>蘑菇状精灵烟囱石林最密集，拍照出片率极高</td><td>6号</td></tr>
+                <tr><td><strong>乌奇希萨尔城堡 &amp; 情人山</strong></td><td>几欧 / 几十里拉</td><td>乌奇希萨尔看全景 + 情人山观景台坐在地毯上追玫瑰谷日落</td><td>6号</td></tr>
+                <tr><td><strong>地下城（Derinkuyu / Kaymaklı）</strong></td><td>€13（二选一）</td><td>通道窄矮，幽闭恐惧症慎入；也可直接改为小镇地毯店/咖啡馆躺平</td><td>7号</td></tr>
+                <tr><td><strong>日落 ATV 越野车</strong></td><td>约 €25–35 / 辆（2h）</td><td>穿剑谷/红谷/玫瑰谷；<strong>必戴墨镜 + 口罩 + 深色耐脏鞋服防火山灰</strong></td><td>7号</td></tr>
               </tbody>
             </table>
           </div>
@@ -1463,255 +1399,160 @@
     </footer>
   </main>
   <script>
-    const d2 = {
-      date: '2号', tag: '老城', city: '伊斯坦布尔', stay: '老城（1晚）',
-      summary: '06:00 落地 → 蓝色清真寺、圣索菲亚、地下水宫、托普卡帕宫、大巴扎',
-      legSummary: 'IST 乘 M11+M2+T1 / Havaist / 专车',
-      title: '06:00 落地 → 老城千年帝国核心闭环', cost: [850, 450, 460, 1700, 0, 0],
-      note: '闭馆避坑：托普卡帕宫周二闭馆；蓝色清真寺周五 14:30 后才开放（平时礼拜闭 60–90 分钟）；大巴扎周日闭馆（香料市场周日照常）。无视路边掉鞋刷搭讪！',
-      stops: [
-        ['06:00–07:30', 'IST 入境 · ATM 取现 · 买交通卡', '走外国人通道出关（免签备返程机票和酒店单）。Ziraat/Halkbank ATM 取 3,000–4,000 TL（拒 DCC，永远选 TRY）；Biletmatik 买 Istanbulkart 空卡 165 TL（单次刷卡 46.20 TL）。', '机场到达厅 · 拒绝购买 €35–50 机场游客 SIM 卡'],
-        ['07:30–09:30', 'IST 机场 → 老城区酒店（Sultanahmet/Sirkeci）', '三选一进城，把大箱子免费寄存酒店前台，先吃街角 Simit/石榴汁/土耳其红茶。', 'M11→Gayrettepe→M2→Vezneciler→T1 (<100 TL, 80m) 或 Havaist HVL-13 (470 TL) 或专车 ¥300'],
-        ['10:30–11:30', '蓝色清真寺（Sultanahmet Camii）', '参观免费（入口领鞋袋）。女生自备大披肩包头发肩膀，下装过膝。', '步行 · 周五改 15:00 后入'],
-        ['11:40–12:50', '圣索菲亚大教堂（Ayasofya）', '走东侧二楼参观回廊专用入口俯瞰穹顶与马赛克壁画；博物馆通票不可用。', '步行 3 分钟 · 门票 €25/人'],
-        ['13:00–14:15', '百年烤肉丸老字号午餐', 'Tarihi Sultanahmet Köftecisi Selim Usta（认准门牌 1920）：烤牛肉丸+白豆沙拉+甜品+咸酸奶（备现金）；或 Seven Hills 露台喂海鸥。', '步行 4 分钟 · 约 350–500 TL/人'],
-        ['14:20–15:10', '地下水宫（Yerebatan Sarnıcı）', '看 336 根石柱灯光倒影与深处倒置/侧卧美杜莎底座；通票不可用。', '步行 3 分钟 · 日场 ~1,950 TL (€32–35)'],
-        ['15:20–17:15', '托普卡帕宫（Topkapı Sarayı）', '含主宫殿+后宫 Harem+圣伊莲娜联票；预算/体力有限可只逛免费第一庭院。', '步行 5 分钟 · 约 €49–54/人（周二闭馆）'],
-        ['17:30–20:30', '大巴扎 / 香料市场 → 晚餐早睡', '今天只看不买大件伴手礼（周日大巴扎闭则去 Eminönü 香料市场）。晚餐推荐 Şehzade Cağ Kebap 烤肉串或 Hocapaşa Pidecisi，21:00 前补觉倒时差。', 'T1 电车 2 站 · 46.20 TL']
+    const plan = {
+      balloonDayIdx: 4,
+      staySub: '老城1晚 + 伊兹密尔 Canopy 2晚 + 格雷梅 Gedik Cave 3晚 + Orientbank 1晚',
+      flightSub: '3号晚飞ADB + 5号飞ASR/NAV + 8号午间返IST（14:00落地，含行李）',
+      flightsHtml: `<li><strong>① 3号晚｜IST/SAW → ADB（班次极密）</strong>：土航/飞马几乎每小时都有直飞，选 <strong>19:00–20:30 起飞</strong>（约 1h15m），落地走连廊乘 <code>İZBAN</code> 25–30m 直达 <code>Halkapınar</code> 站（出站必拍橙色退费机！），步行 5–7m 入住 <strong>Canopy by Hilton Izmir Bomonti</strong>。</li>
+        <li><strong>② 5号｜伊兹密尔 → 卡帕（ADB → ASR / NAV）</strong>：从 Canopy 步行至 <code>Halkapınar</code> 乘 <code>İZBAN</code> 25m 到 ADB。<code>ADB → NAV</code> 无常规直飞，<code>ADB → ASR</code> 直飞多在早/晚：<br>· <strong>选法 A（有傍晚直飞时，最爽）</strong>：白天慢逛伊兹密尔市区，乘傍晚 <code>Pegasus / SunExpress</code> 直飞 <code>ADB → ASR</code>（1.5h）→ 接驳 70–75m 入住 <strong>Gedik Cave Hotel</strong>。<br>· <strong>选法 B（无傍晚直飞时）</strong>：买中午 <strong>土航 <code>ADB → IST → NAV</code></strong> 行李直挂联程（NAV 距格雷梅仅 35m），或早上赶 <code>06:15/07:30 ADB→ASR</code> 早班直飞。</li>
+        <li><strong>③ 8号午间｜NAV / ASR → IST（约 14:00 落地）</strong>：清晨保留第 3 次追气球窗口，退房后赴 <code>NAV</code>（35m）或 <code>ASR</code>（70m）乘午间直飞航班，<strong>约 14:00 落地 IST</strong>，轻松进城入住 <strong>Orientbank Hotel Istanbul, Autograph Collection</strong>。</li>`,
+      stays: [
+        ['2号 · 1 晚', 'Sirkeci / Sultanahmet · 老城', '下楼步行 5 分钟圈内覆盖蓝色清真寺、圣索菲亚与地下水宫，3号白天逛新城区前行李免费寄存前台。', '¥850 / 间夜 × 1'],
+        ['3号 / 4号 · 2 晚连住', 'Canopy by Hilton Izmir Bomonti', '距 Halkapınar 枢纽（İZBAN 火车 + M1 地铁双线交汇）仅步行 5–7 分钟，机场直达、4号去阿拉恰特都极顺。', '¥650 / 间夜 × 2'],
+        ['5号 / 6号 / 7号 · 3 晚连住', 'Gedik Cave Hotel · 格雷梅', '位于格雷梅核心老区（İşallı），自带全景露台可直看清晨热气球升空，连住 3 晚锁定 6/7/8 号三次追球窗口。', '¥1,000 / 间夜 × 3'],
+        ['8号 · 1 晚', 'Orientbank Hotel Istanbul, Autograph Collection', '老城 Sirkeci / Eminönü 核心区，步行 4–5 分钟即达 T1 电车、Eminönü 跨欧亚渡轮码头、香料市场与 Marmaray。', '¥900 / 间夜 × 1']
+      ],
+      days: [
+        {
+          date: '2号', tag: '老城轻松逛', city: '伊斯坦布尔', stay: '老城（1晚）',
+          summary: '10:00 开逛轻松版：蓝色清真寺 → 圣索菲亚 → 慢午餐 → 地下水宫 → 回酒店补觉',
+          legSummary: 'IST 乘 M11+M2+T1 / Havaist / 专车',
+          title: '10:00 开逛 · 老城轻量精华版（不赶场）', cost: [850, 450, 460, 1700, 0, 0],
+          note: '轻松原则：刚下红眼航班坚决不特种兵！只在老城广场步行 5 分钟圈内逛 3 个核心，把耗腿的托普卡帕宫（周二闭馆）和大巴扎（周日闭馆）留作体力尚可时的可选。蓝色清真寺周五 14:30 后开放。无视路边掉鞋刷搭讪！',
+          stops: [
+            ['06:00–09:45', 'IST 入境进城 → 酒店寄行李洗漱垫肚子', '走外国人通道出关（免签备返程机票和酒店单）。Ziraat/Halkbank ATM 取 3,000–4,000 TL（拒 DCC 永远选 TRY）；买 Istanbulkart（空卡 165 TL）。进城到老城酒店寄大箱、洗脸换平底鞋，街角吃 Simit/石榴汁垫肚子。', '专车 ¥300 / Havaist HVL-13 (470 TL) / M11+M2+T1 (<100 TL)'],
+            ['10:00–11:00', '蓝色清真寺（Sultanahmet Camii）', '参观免费（入口领鞋袋）。女生备头巾包头发、穿长裤或过膝裙。如遇周五上午闭馆，调至 15:00 后入内。', '步行 · 免费'],
+            ['11:10–12:15', '圣索菲亚大教堂（Ayasofya）', '步行 3 分钟即达，走东侧二楼参观回廊专用入口俯瞰穹顶与马赛克壁画；也可仅在广场外围免费拍双清真寺同框。', '步行 3 分钟 · 门票 €25/人（通票不可用）'],
+            ['12:30–14:00', '老城慢午餐 & 歇腿', '百年老字号 Tarihi Sultanahmet Köftecisi Selim Usta（门牌 1920，烤牛肉丸+白豆沙拉+咸酸奶，备现金）；或 Seven Hills 露台喂海鸥拍全景。', '步行 4 分钟 · 约 350–500 TL/人'],
+            ['14:15–15:05', '地下水宫（Yerebatan Sarnıcı）', '步行 3 分钟，室内凉爽不晒不累，慢走 45 分钟看 336 根古罗马石柱灯光倒影与深处倒置/侧卧美杜莎柱底。', '步行 3 分钟 · 日场 ~1,950 TL (€32–35)'],
+            ['15:15–17:30', '回酒店办入住补觉（极度推荐！）', '刚飞完长途，回房冲澡睡 1.5 小时午觉满血复活！若体力充沛，也可去居尔哈内公园（Gülhane Park）散步、逛托普卡帕宫免费第一庭院或香料市场喝石榴汁。', '酒店内休整 / 可选周边慢逛'],
+            ['18:30–20:00', '老城晚餐 → 21:00 前早睡倒时差', '推荐 Şehzade Cağ Kebap 卧式烤羊肉串或 Hocapaşa Pidecisi 船型披萨，吃饱散步回酒店踏实睡觉。', '步行 · 老城美食巷']
+          ]
+        },
+        {
+          date: '3号', tag: '晚飞伊兹密尔', city: '伊斯坦布尔 → 伊兹密尔', stay: 'Canopy by Hilton（1/2）',
+          summary: '卡拉柯伊蜜饼、加拉塔石塔、独立大街湿汉堡 → 晚飞伊兹密尔入住 Canopy',
+          legSummary: '16:30 赴 IST/SAW → <strong>19:00–20:30 直飞 ADB</strong> + İZBAN',
+          title: '白天慢逛新城区 · 晚飞 ADB 入住 Canopy by Hilton', cost: [650, 450, 320, 0, 800, 0],
+          note: 'IST/SAW → ADB 直飞班次极密！落地后直接走机场连廊进 İZBAN 买 İzmirim Kart（空卡 200 TL + 单程 35 TL），坐到 Halkapınar 站下车（出闸机必拍橙色 Para İade 退费机！），步行 5–7 分钟即达 Canopy by Hilton Izmir Bomonti。',
+          stops: [
+            ['08:30–09:30', '退房寄行李 → 卡拉柯伊百年蜜饼', '大箱子免费寄老城酒店；坐 T1 过桥去 Karaköy Güllüoğlu（1843 年老店）吃开心果酥皮蜜饼配红茶。', 'T1 电车 · 46.20 TL'],
+            ['10:30–12:00', '加拉塔石塔（Galata Kulesi）', '走石板坡上去；登塔 €30 俯瞰金角湾，或在塔下广场/网红咖啡露台仰拍同样出片。', '步行（穿防滑平底鞋）'],
+            ['12:00–15:45', '独立大街复古红电车 & 湿汉堡', '逛圣安东尼教堂（免费）、看复古红电车、在 Kızılkayalar 吃网红蒜香湿汉堡，找家咖啡馆坐着歇脚。', '步行 / 复古电车'],
+            ['16:30–18:45', '取行李赴 IST / SAW 机场', '飞 IST 选 T1→Vezneciler→M2→Gayrettepe→M11 最稳零堵车（75–90m）；若买 SAW 飞马特价，可坐渡轮去 Kadıköy 换 M4 直达。', 'M2+M11 (<100 TL) 或 渡轮+M4'],
+            ['19:00–20:15', '【航班①】IST / SAW → ADB（伊兹密尔）', '土航或飞马直飞约 1 小时 15 分，飞抵爱琴海门户伊兹密尔。', '飞机 · 1 小时 15 分 · 约 ¥800/两人'],
+            ['20:30–21:30', 'ADB 乘 İZBAN 直达 Halkapınar（⚠️刷退费机！）→ 入住 Canopy', '连廊进 İZBAN 坐 25–30 分钟直达 Halkapınar 站（免换乘！出站必拍橙色 Para İade 退费机），步行 5–7 分钟入住 Canopy by Hilton Izmir Bomonti（连住 2 晚）。', 'İZBAN 25–30m + 步行 5–7m']
+          ]
+        },
+        {
+          date: '4号', tag: '切什梅一日', city: '阿拉恰特 & 切什梅', stay: 'Canopy by Hilton（2/2）',
+          summary: '轻装一日往返：阿拉恰特石屋 → 伊利卡玻璃海 → 切什梅城堡日落',
+          legSummary: '<code>Halkapınar</code> M1 → <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code>',
+          title: '轻装一日往返 · 破解 Google Maps 4小时假路线', cost: [650, 550, 360, 100, 0, 0],
+          note: '不换房、不拖箱走石板路！严禁穿高跟鞋！早上在 Fahrettin Altay 买票时顺嘴问清当晚 Çeşme Otogar 回程末班时间（旺季约 22–23 点，淡季可能 20:30–21:30）。暖季(5–10月)切什梅港另有整天爱琴海跳岛船 Tekne Turu (€20–35)。',
+          stops: [
+            ['08:00–09:30', '【核心破解】Canopy 酒店 → 阿拉恰特（仅约 1.5h）', '从 Canopy 步行 5–7 分钟到 Halkapınar 站乘 M1 地铁到底站 Fahrettin Altay → 步行 2 分钟到换乘中心坐 Çeşme Seyahat 蓝白直达大巴（240–360 TL，45–60 分钟直达阿拉恰特！无视地图 4 小时假路线）。', 'M1 地铁 + Çeşme Seyahat 直达大巴'],
+            ['09:30–13:00', '阿拉恰特风车蓝白石屋 + Kumru & 乳香布丁', '逛阿拉恰特风车 → Kemalpaşa 主街三角梅石屋 → Pazaryeri 清真寺 → Hacımemiş 文艺街（若遇周六可赶周六大集市！）。午餐 Kumrucu Şevki 烤肠芝士三明治 (380–480 TL) + İmren 乳香布丁。', '全程步行（穿平底防滑鞋）'],
+            ['13:15–15:30', '乘 Dolmuş 小巴去伊利卡海滩（Ilıca Plajı）', '主干道挥手拦 ÇEŞME-ILICA-ALAÇATI 绿松石色小巴（旺季 10 分钟一班），上车报 "Ilıca Plaj" 付里拉零钱现金，5–10 分钟即达免费细白玻璃海踩水放空。', 'Dolmuş 小巴 · 5–10 分钟 · 备零钱现金'],
+            ['15:45–19:15', 'Dolmuş 去切什梅城堡（€6）+ 码头看日落', '路边拦往 Çeşme 小巴报 "Çeşme Merkez/Marina"（10–15 分钟）。登 1508 年切什梅城堡（€6）360° 俯瞰游艇港与希腊希俄斯岛轮廓，傍晚在 Çeşme Marina 吃海鲜或老街 Dost Pide 烤饼。', 'Dolmuş 10–15 分钟 · 城堡门票 €6/人'],
+            ['19:30–21:00', '切什梅客运站乘始发大巴回 Canopy 酒店', '到始发站 Çeşme Otogar 坐 Çeşme Seyahat 直达大巴（70–75 分钟）回 Fahrettin Altay → 换 M1 到 Halkapınar 步行 5–7 分钟回 Canopy 睡觉！', '始发直达大巴 70–75m + M1 地铁']
+          ]
+        },
+        {
+          date: '5号', tag: '飞卡帕', city: '伊兹密尔 → 格雷梅', stay: 'Gedik Cave Hotel（1/3）',
+          summary: '科纳克钟楼、韩屋沙煮咖啡、免费历史电梯（或海湾渡轮）→ 飞卡帕入住 Gedik Cave',
+          legSummary: '<code>Halkapınar</code> İZBAN → <strong>ADB 飞 ASR 晚班或经 IST 联程飞 NAV</strong>',
+          title: '钟楼 · 沙煮咖啡 · 历史电梯 → 转飞卡帕住 Gedik Cave', cost: [1000, 400, 420, 100, 1100, 0],
+          note: '中段航班提醒：ADB→NAV 无直飞，ADB→ASR 直飞多在早/晚。有傍晚直飞则白天慢逛伊兹密尔；若选午间土航 ADB→IST→NAV 联程则上午逛完即赴机场。今晚抵达 Gedik Cave Hotel 后立刻确认明早 6 号气球绿灯！',
+          stops: [
+            ['09:30–14:00', 'Canopy 退房寄行李 → 钟楼 & Kemeraltı 集市沙煮咖啡', '从 Halkapınar 乘 M1 几站到 Konak：打卡科纳克钟楼喂鸽子 → 逛 Kemeraltı 集市与免费奥斯曼商栈 Kızlarağası Hanı（周一至六 09:00–20:00）喝热沙煮咖啡；可选逛 Agora 古城（€6）。', 'M1 地铁 / 步行'],
+            ['14:00–17:00', '小吃 + 免费历史电梯（或 35TL 坐海湾渡轮）', '吃 Boyoz 油酥饼与爆浆巧克力球 İzmir Bombası；乘 T2 到 Karataş 免费坐 1907 年历史电梯看海湾；也可刷 35 TL 坐 İZDENİZ 海湾渡轮（Konak⇄Karşıyaka/Bostanlı）去 Bostanlı 日落台阶吹海风。', 'T2 电车免费电梯 / 渡轮 35 TL'],
+            ['下午 / 傍晚', '回 Canopy 取行李 → Halkapınar 乘 İZBAN 赴 ADB 飞卡帕', '步行 5–7m 到 Halkapınar 乘南行 İZBAN 25m 抵 ADB（出站刷橙色退费机！）。A. 傍晚 Pegasus/SunExpress 直飞 ASR (1.5h) → 70m 接驳进格雷梅；B. 午间土航 ADB→IST→NAV 联程（去格雷梅仅 35m）。', 'İZBAN 25m + 飞机约 ¥1,100/两人 + 卡帕接机'],
+            ['抵达格雷梅后', '入住 Gedik Cave Hotel · 确认明早 6号 气球绿灯', '地址：İşallı Mah. Çerkez Sk. No:8, Göreme。到店第一时间跟前台确认明早热气球放飞通知及老爷车接人时间，早睡备战连续三晨追球窗口！', 'Gedik Cave Hotel（连住 3 晚）']
+          ]
+        },
+        {
+          date: '6号', tag: '老爷车①', city: '卡帕多奇亚', stay: 'Gedik Cave Hotel（2/3）',
+          summary: '<strong>老爷车追热气球（第1次）</strong>+ 北线/红线包车 + 情人山日落 + 瓦罐牛肉',
+          legSummary: '老爷车接送 + 北线包车 5h',
+          title: '【第1次】老爷车追热气球 + 北线/红线 + 情人山日落', cost: [1000, 450, 900, 600, 0, 800],
+          note: '不坐热气球，改包复古敞篷老爷车（€80–120/车约 ¥800，不含专业跟拍）追着漫天热气球打卡，省钱又好出片！卡帕景点分散，私人包车 5–6 小时混线（€80–120/车）比拼团更躺平。',
+          stops: [
+            ['05:00–07:30', '【第1次机会】敞篷老爷车追热气球', '夏季约 05:00、冬季约 06:00 到 Gedik Cave Hotel 接人，穿厚防风外套！开进爱情谷/玫瑰谷/红谷贴地低飞点拍敞篷车与百球同框大片（2 小时）。', '包车含接送 · 约 €80–120/车 (¥800/两人)'],
+            ['08:00–10:30', 'Gedik Cave 露台早餐 + 回笼觉', '吃现煎蛋、蜂巢蜜、奶酪橄榄自助早餐，回洞穴房补觉 1.5 小时恢复体力。', 'Gedik Cave Hotel'],
+            ['10:30–16:30', '北线 / 红线地貌精华（包车或红线小团）', '格雷梅露天博物馆（€20，黑暗教堂另 €6–7）→ 帕夏贝僧侣谷 & Zelve（联票 €12）→ 乌奇希萨尔城堡 → 幻想谷骆驼岩 → 阿瓦诺斯红河畔午餐。', '私人包车 5h (约 €80–120/车) 或红线团'],
+            ['17:00–19:00', '情人山日落观景台（Lovers Hill）', '步行上坡 15–20 分钟，喝石榴汁坐在地毯上看玫瑰谷夕阳与小镇剪影。', '步行 · 门票几十里拉'],
+            ['19:30–21:30', '瓦罐牛肉晚餐 & 确认次日安排', '推荐 Dibek Traditional Cook 或 Topdeck Cave Restaurant（须提前订位），点现敲陶罐 Testi Kebap。若今日停飞，20:30 盯紧明早第 2 次放飞通知。', '镇内步行']
+          ]
+        },
+        {
+          date: '7号', tag: '老爷车②', city: '卡帕多奇亚', stay: 'Gedik Cave Hotel（3/3）',
+          summary: '<strong>老爷车追热气球（第2次兜底/露台晨拍）</strong>+ 地下城/地毯店 + 日落 ATV',
+          legSummary: '半日车 / 日落 ATV 越野 2h',
+          title: '【第2次】老爷车兜底/Gedik 露台晨拍 + 地下城/地毯 + 日落 ATV', cost: [1000, 450, 800, 200, 0, 0],
+          note: '若 6 号首追已成功，今天不用早起赶车，06:00 直接在 Gedik Cave Hotel 自家全景露台端咖啡看满天热气球即可！骑 ATV 务必戴墨镜+口罩+穿深色耐脏鞋服防火山灰。',
+          stops: [
+            ['05:30–09:30', '【第2次机会】老爷车补追 OR Gedik 露台躺平看气球', '昨日停飞则今早出车追拍；已追完则 06:00 在酒店全景露台喝咖啡随手拍升空热气球，之后睡懒觉吃早饭。', 'Gedik Cave Hotel 露台 / 补追'],
+            ['10:30–16:00', '绿线地下城探秘 OR 小镇地毯店躺平', '历史控去代林库尤或凯马克勒地下城（门票各 €13）+ 峡谷漫步；躺平党逛镇上 Galerie Ikman 地毯店（现场询价）、咖啡馆发呆或做泥浴。', '半日包车 / 拼团 / 镇内漫步'],
+            ['16:30–18:30', '日落 ATV 四轮越野飙车', '领队带队穿越剑谷、红谷、玫瑰谷，在悬崖看卡帕第二次落日（防尘装备穿戴好！）。', '含酒店接送 · 约 €25–35/辆 (2小时)'],
+            ['19:30–21:30', '南瓜灯洞穴晚餐 · 打包行李', '推荐 Pumpkin Göreme Restaurant & Art Gallery（套餐稳、性价比高）或 Seten；20:30 确认 8 号清晨是否需要第 3 次补追，并确认次日送机时间。', '镇内步行']
+          ]
+        },
+        {
+          date: '8号', tag: '14:00抵IST', city: '卡帕 → 伊斯坦布尔', stay: 'Orientbank Hotel（1晚）',
+          summary: '第3次追球窗口 → <strong>14:00 落地 IST</strong> → 入住 Orientbank → 渡轮追日落 + 亚洲区慢晚餐',
+          legSummary: '午间直飞 IST (14:00抵) → <code>Eminönü</code> 渡轮',
+          title: '14:00 落地 IST · 入住 Orientbank · 落日渡轮 + 亚洲区慢晚餐', cost: [900, 450, 340, 0, 900, 0],
+          note: '轻松不暴走之夜！Orientbank Hotel 位于老城 Sirkeci/Eminönü 核心区，步行 4–5 分钟就到 Eminönü 渡轮码头、T1 电车与香料市场。14:00 落地后先回酒店瘫半小时，傍晚纯坐船吹海风看日落 + 吃顿好的。',
+          stops: [
+            ['05:30–09:30', '【第3次机会】老爷车终极兜底 / 露台早餐 → 退房', '连续三晨全停飞概率极低；若前两晨已拍满大片，在 Gedik Cave Hotel 吃露台早餐后悠闲收拾退房。', 'Gedik Cave Hotel'],
+            ['10:00–14:00', '【航班③】赴 NAV/ASR → 午间直飞约 14:00 落地 IST', '从格雷梅乘预约送机赴 NAV（35–40m）或 ASR（70m），搭午间直飞航班约 14:00 落地伊斯坦布尔机场（IST）。', '送机 + 飞机 1h20m (约 ¥900/两人)'],
+            ['14:00–16:00', 'IST 进城 → 入住 Orientbank Hotel 歇半小时', '地址：Hobyar Mah. Fındıkcı Remzi Sk. No:7, Sirkeci。可选 Havaist HVL-13 到 Eminönü（步行 5m 到店）、M11+M2+T1 到 Sirkeci 或专车直达。办完入住洗把脸休息半小时！', 'HVL-13 (470 TL) / M11+M2+T1 / 专车'],
+            ['17:00–18:00', '傍晚高光：Eminönü 码头坐船追日落（二选一）', '步行 5 分钟至 Eminönü 码头：① 推荐刷卡坐 65.21 TL Şehir Hatları 市政渡轮去亚洲区 Kadıköy（25m），二楼船尾拿 Simit 喂海鸥拍日落清真寺剪影；② 或坐 1.5–2h 博斯普鲁斯海峡日落游船（大船 ~€10–15 / 小游艇 ~€25–50）。', '步行 5m 到码头 · 渡轮 65.21 TL / 游船'],
+            ['18:30–21:00', '亚洲区 Kadıköy 慢逛 + 晚餐 → 夜航回酒店', '下船逛松弛文艺的 Moda 街区，去口碑名店 Çiya Sofrası 吃地道安纳托利亚菜（不想过海也可留在 Karaköy 海边看加拉塔桥日落吃晚餐）。21:00 乘夜航渡轮回 Eminönü，步行 5m 回 Orientbank Hotel 休息。', '亚洲区慢逛 · 21:00 夜航返程']
+          ]
+        },
+        {
+          date: '9号', tag: '23:00回国', city: '伊斯坦布尔 → 返程', stay: '国际返程航班',
+          summary: '自然醒 → 上午 1 景（新皇宫/巴拉特）→ 海峡边发呆 → 香料市场一站扫货 → 23:00 回国',
+          legSummary: '17:45 地铁赴 IST → 19:30 退税 → <strong>23:00 起飞</strong>',
+          title: '全天慢逛（上午 1 景 + 海边发呆 + 一站扫货）· 23:00 回国', cost: [0, 450, 300, 750, 0, 0],
+          note: '多尔玛巴赫切宫周一闭馆（遇周一自动切巴拉特彩色街区+苏莱曼尼耶清真寺）！Orientbank 紧邻香料市场，买完伴手礼走 5 分钟就能回店取箱子。17:30–19:30 严重晚高峰，最迟 17:45 必出发去 IST！',
+          stops: [
+            ['09:30–10:15', '睡到自然醒 → Orientbank Hotel 退房寄行李', '吃顿悠闲早餐，将大件行李免费寄存酒店前台，轻装出门。', 'Orientbank Hotel'],
+            ['10:30–12:30', '上午只逛 1 个精华（按喜好或星期几二选一）', '选项 A（周二至日）：步行 4m 到 Sirkeci 坐 T1 到终点 Kabataş 逛多尔玛巴赫切宫（新皇宫，约 €38–56，平地好走看水晶吊灯与白铁门）；选项 B（周一必选/拍照控）：坐 T5 去巴拉特彩色老街喝咖啡 + 山顶免费苏莱曼尼耶清真寺俯瞰金角湾。', 'T1 / T5 电车 · 新皇宫周一闭'],
+            ['12:45–14:30', '海峡边慢午餐 + 咖啡放空', '选 A 顺路去奥塔科伊（Ortaköy）海边吃烤土豆 Kumpir 或贝贝克（Bebek）最美星巴克吹风发呆 1 小时；选 B 顺路回 Karaköy Güllüoğlu 吃开心果蜜饼配红茶+简餐。', '海边慢午餐 · 不赶时间'],
+            ['14:45–16:45', '酒店旁一站式伴手礼扫货（开退税单！）', '就在 Orientbank 步行 5 分钟圈内集中买完：Hafız Mustafa 1864 / Koska 真空铁盒软糖 → 香料市场拐角 1871 老店 Mehmet Efendi 现磨咖啡粉 → Migros 超市买 Çaykur 红茶、开心果巧克力与玫瑰水。', '步行 5m 商圈 · 保留退税单'],
+            ['16:45–17:45', '回 Orientbank 取行李 & 分装退税品', '步行 5 分钟回酒店取大箱，把要退税的物品按「托运 / 手提」分开装好，大厅歇 15 分钟。', 'Orientbank Hotel'],
+            ['17:45–19:15', '避晚高峰赴 IST 机场', '23:00 国际航班务必 19:15–19:30 到机场！推荐 Sirkeci 乘 T1→Vezneciler→M2→Gayrettepe→M11 地铁零堵车（75–85 分钟）；若行李多约专车或 Eminönü 坐 Havaist HVL-13，建议提前到 17:15 出发。', 'T1+M2+M11 (<100 TL) 或 17:15 专车/HVL-13'],
+            ['19:30–23:00', 'IST 值机 + 分流退税 + 登机回家', '托运行李内退税品声明 "Tax Free, keep luggage" 先去出发层海关盖章（TK: G3/G4/G5；他航: K25/K26/K27）再托运；手提品过边检后看右手角落海关盖章 → 免税区中央 Global Exchange 领钱！22:00 前走到登机口。', '23:00 国际航班返程（另计）']
+          ]
+        }
       ]
-    };
-    const d9 = {
-      date: '9号', tag: '23:00回国', city: '伊斯坦布尔 → 返程', stay: '国际返程航班',
-      summary: '新皇宫（周一换巴拉特）+ 65TL 渡轮跨欧亚 + 伴手礼扫货',
-      legSummary: '17:45 M2+M11 赴 IST → 19:30 退税 → <strong>23:00 起飞</strong>',
-      title: '新皇宫/巴拉特 · 渡轮/海峡游船 · 扫货退税 23:00 回国', cost: [0, 450, 300, 750, 0, 0],
-      note: '多尔玛巴赫切宫周一闭馆（遇周一自动切巴拉特彩色街区+苏莱曼尼耶清真寺）！17:30–19:30 严重晚高峰，最迟 17:45 必出发去 IST，19:30 到机场分托运/手提办退税！',
-      stops: [
-        ['09:00–12:30', '退房寄行李 → 多尔玛巴赫切宫 OR 巴拉特', '周二至日坐 T1 到 Kabataş 逛新皇宫（约 €38–56，看 4.5 吨水晶吊灯与白铁门）；若 9 号是周一，坐 T5 去 Balat 彩色木屋 + 山顶苏莱曼尼耶清真寺免费俯瞰金角湾。', 'T1/T5 电车 · 新皇宫周一闭'],
-        ['12:30–15:00', '65TL 跨欧亚渡轮 / 博斯普鲁斯游船 + 亚洲区美食', 'Karaköy/Eminönü 码头刷卡乘 Şehir Hatları 去 Kadıköy（65.21 TL）在二楼船尾拿 Simit 喂海鸥、吃 Çiya Sofrası；也可按喜好选 1.5–2.5h 博斯普鲁斯短线大船(~€10–15)或日落小游艇(~€25–50)。', '公共渡轮 25m / 可选海峡游船'],
-        ['15:00–17:30', '伴手礼一站式闭眼扫货（开退税单！）', 'Hafız Mustafa/Koska 石榴开心果软糖真空铁盒 → 香料市场拐角 1871 老店 Mehmet Efendi 现磨咖啡粉 → Migros 超市买 Çaykur 红茶、开心果巧克力与玫瑰水。', '保留 Global Blue/Planet 退税单'],
-        ['17:45–19:30', '取行李避晚高峰赴 IST 机场', '23:00 国际航班务必 19:30 抵机场！在 Şişhane/Taksim 坐 M2 换 M11 直达 IST 最稳零堵车（50–70 分钟）；坐专车或 HVL-9 最迟 17:30 出发。', 'M2+M11 地铁 (<100 TL) 或 HVL-9 (470 TL)'],
-        ['19:30–23:00', 'IST 值机 + 分流退税 + 登机回家', '托运行李内退税品声明 "Tax Free, keep luggage" 先去出发层海关盖章（TK: G3/G4/G5；他航: K25/K26/K27）再托运；手提品过边检后看右手角落海关盖章 → 免税区中央 Global Exchange 领钱！22:00 前走到登机口。', '23:00 国际航班返程（另计）']
-      ]
-    };
-    const istMorningStops = [
-      ['08:30–09:30', '退房寄行李 → 卡拉柯伊百年蜜饼', '大箱子免费寄老城酒店；坐 T1 过桥去 Karaköy Güllüoğlu（1843 年老店）吃开心果酥皮蜜饼配红茶。', 'T1 电车 · 46.20 TL'],
-      ['10:30–12:00', '加拉塔石塔（Galata Kulesi）', '走石板坡上去；登塔 €30 俯瞰金角湾，或在塔下广场/网红咖啡露台仰拍同样出片。', '步行（穿防滑平底鞋）'],
-      ['12:00–15:45', '独立大街电车与湿汉堡（或过海午饭）', '逛圣安东尼教堂（免费）、看复古红电车、在 Kızılkayalar 吃网红蒜香湿汉堡；时间充裕也可乘 65.21 TL 渡轮去亚洲区吃 Çiya Sofrası 后返回。', '步行 / 复古电车 / 可选渡轮']
-    ];
-    const cappaDay1 = date => ({
-      date, tag: '老爷车①', city: '卡帕多奇亚', stay: '格雷梅同酒店（2/3）',
-      summary: '<strong>老爷车追热气球（第1次）</strong>+ 北线/红线包车 + 情人山日落 + 瓦罐牛肉',
-      legSummary: '老爷车接送 + 北线包车 5h',
-      title: '【第1次】老爷车追热气球 + 北线/红线 + 情人山日落', cost: [1000, 450, 900, 600, 0, 800],
-      note: '不坐热气球，改包复古敞篷老爷车（€80–120/车约 ¥800，不含专业跟拍）追着漫天热气球打卡，省钱又好出片！卡帕景点分散，私人包车 5–6 小时混线（€80–120/车）比拼团更躺平。',
-      stops: [
-        ['05:00–07:30', '【第1次机会】敞篷老爷车追热气球', '夏季约 05:00、冬季约 06:00 酒店接人，穿厚防风外套！开进爱情谷/玫瑰谷/红谷贴地低飞点拍敞篷车与百球同框大片（2 小时）。', '包车含接送 · 约 €80–120/车 (¥800/两人)'],
-        ['08:00–10:30', '洞穴酒店露台早餐 + 回笼觉', '吃现煎蛋、蜂巢蜜、奶酪橄榄自助早餐，回房补觉 1.5 小时恢复体力。', '酒店内'],
-        ['10:30–16:30', '北线 / 红线地貌精华（包车或红线小团）', '格雷梅露天博物馆（€20，黑暗教堂另 €6–7）→ 帕夏贝僧侣谷 & Zelve（联票 €12）→ 乌奇希萨尔城堡 → 幻想谷骆驼岩 → 阿瓦诺斯红河畔午餐。', '私人包车 5h (约 €80–120/车) 或红线团'],
-        ['17:00–19:00', '情人山日落观景台（Lovers Hill）', '步行上坡 15–20 分钟，喝石榴汁坐在地毯上看玫瑰谷夕阳与小镇剪影。', '步行 · 门票几十里拉'],
-        ['19:30–21:30', '瓦罐牛肉晚餐 & 确认次日安排', '推荐 Dibek Traditional Cook 或 Topdeck Cave Restaurant（须提前订位），点现敲陶罐 Testi Kebap。若今日气球停飞，20:30 盯紧明早第 2 次放飞通知。', '镇内步行']
-      ]
-    });
-    const cappaDay2 = (date, nextDate) => ({
-      date, tag: '老爷车②', city: '卡帕多奇亚', stay: '格雷梅同酒店（3/3）',
-      summary: '<strong>老爷车追热气球（第2次兜底/露台晨拍）</strong>+ 地下城/地毯店 + 日落 ATV',
-      legSummary: '半日车 / 日落 ATV 越野 2h',
-      title: '【第2次】老爷车兜底/露台晨拍 + 地下城/地毯 + 日落 ATV', cost: [1000, 450, 800, 200, 0, 0],
-      note: '若首追日已经坐老爷车追拍成功，今天不用早起赶车，06:00 穿美裙在自家露台端咖啡看满天热气球即可！骑 ATV 务必戴墨镜+口罩+穿深色耐脏鞋服防火山灰。',
-      stops: [
-        ['05:30–09:30', '【第2次机会】老爷车补追 OR 露台躺平看气球', '昨日停飞则今早出车追拍；已追完则 06:00 去酒店露台喝咖啡随手拍升空热气球，之后睡懒觉吃早饭。', '视首日放飞情况切换'],
-        ['10:30–16:00', '绿线地下城探秘 OR 小镇地毯店躺平', '历史控去代林库尤或凯马克勒地下城（门票各 €13）+ 峡谷漫步；躺平党逛镇上 Galerie Ikman 地毯店（现场询价）、咖啡馆发呆或做泥浴。', '半日包车 / 拼团 / 镇内漫步'],
-        ['16:30–18:30', '日落 ATV 四轮越野飙车', '领队带队穿越剑谷、红谷、玫瑰谷，在悬崖看卡帕第二次落日（防尘装备穿戴好！）。', '含酒店接送 · 约 €25–35/辆 (2小时)'],
-        ['19:30–21:30', '南瓜灯洞穴晚餐 · 备战明早终极清晨', `推荐 Pumpkin Göreme Restaurant & Art Gallery（套餐稳、性价比高）或 Seten；20:30 确认 ${nextDate} 是否还要最后一次补追。`, '镇内步行']
-      ]
-    });
-    const alacatiDay = date => ({
-      date, tag: '切什梅一日', city: '阿拉恰特 & 切什梅', stay: '伊兹密尔同酒店（2/2）',
-      summary: '轻装一日往返：阿拉恰特石屋 → 伊利卡玻璃海 → 切什梅城堡日落',
-      legSummary: '<code>Fahrettin Altay</code> 坐 <code>Çeşme Seyahat</code> + <code>Dolmuş</code>',
-      title: '轻装一日往返 · 破解 Google Maps 4小时假路线', cost: [650, 550, 360, 100, 0, 0],
-      note: '不换房、不拖箱走石板路！严禁穿高跟鞋！早上在 Fahrettin Altay 买票时顺嘴问清当晚 Çeşme Otogar 回程末班时间（旺季约 22–23 点，淡季可能 20:30–21:30）。另外暖季(5–10月)切什梅港有整天爱琴海跳岛船 Tekne Turu (€20–35)，想坐需单独留一整天。',
-      stops: [
-        ['08:00–09:30', '【核心破解】伊兹密尔 → 阿拉恰特（仅约 1.5h）', '千万别信 Google Maps 4 小时公交！坐 M1 地铁到底站 Fahrettin Altay → 步行 2 分钟到换乘中心坐 Çeşme Seyahat 蓝白直达大巴（240–360 TL，45–60 分钟直达阿拉恰特！）。', 'M1 地铁 + Çeşme Seyahat 直达大巴'],
-        ['09:30–13:00', '阿拉恰特风车蓝白石屋 + Kumru & 乳香布丁', '逛阿拉恰特风车 → Kemalpaşa 主街三角梅石屋 → Pazaryeri 清真寺 → Hacımemiş 文艺街（周六赶周六大集市！）。午餐 Kumrucu Şevki 烤肠芝士三明治 (380–480 TL) + İmren 乳香布丁。', '全程步行（穿平底防滑鞋）'],
-        ['13:15–15:30', '乘 Dolmuş 小巴去伊利卡海滩（Ilıca Plajı）', '主干道挥手拦 ÇEŞME-ILICA-ALAÇATI 绿松石色小巴（旺季 10 分钟一班），上车报 "Ilıca Plaj" 付里拉零钱现金，5–10 分钟即达免费细白玻璃海踩水放空。', 'Dolmuş 小巴 · 5–10 分钟 · 备零钱现金'],
-        ['15:45–19:15', 'Dolmuş 去切什梅城堡（€6）+ 码头看日落', '路边拦往 Çeşme 小巴报 "Çeşme Merkez/Marina"（10–15 分钟）。登 1508 年切什梅城堡（€6）360° 俯瞰游艇港与希腊希俄斯岛轮廓，傍晚在 Çeşme Marina 吃海鲜或老街 Dost Pide 烤饼。', 'Dolmuş 10–15 分钟 · 城堡门票 €6/人'],
-        ['19:30–21:00', '切什梅客运站乘始发大巴回伊兹密尔酒店', '到始发站 Çeşme Otogar 坐 Çeşme Seyahat 直达大巴（约 70–75 分钟）回 Fahrettin Altay 换 M1 地铁，轻松回同酒店睡觉！', '始发直达大巴 70–75 分钟 + M1 地铁']
-      ]
-    });
-    const izmirCityStops = [
-      ['09:30–14:00', '退房寄行李 → 钟楼 & Kemeraltı 集市沙煮咖啡', '打卡科纳克钟楼喂鸽子 → 逛 Kemeraltı 集市与免费奥斯曼商栈 Kızlarağası Hanı（周一至六 09:00–20:00）喝热沙煮咖啡；可选逛 Agora 古城（€6）。', '步行 / T2 电车'],
-      ['14:00–17:15', '小吃 + 免费历史电梯（或 35TL 坐海湾渡轮）', '吃 Boyoz 油酥饼与爆浆巧克力球 İzmir Bombası；乘 T2 到 Karataş 免费坐 1907 年历史电梯看海湾；也可刷 35 TL 坐 İZDENİZ 海湾渡轮（Konak⇄Karşıyaka/Bostanlı）去 Bostanlı 日落台阶吹海风。', 'T2 电车免费电梯 / 渡轮 35 TL']
-    ];
-
-    const plans = {
-      p1: {
-        rhythm: '1+3+2+1',
-        balloonDayIdx: 2,
-        balloonHint: '两人一车 ¥800，含酒店接送；首追 4号，5/6号候补（不含跟拍）。',
-        intro: '2号 06:00 落地伊斯坦布尔，3号晚直飞卡帕连住三晚保三次清晨老爷车追热气球，6号转场伊兹密尔并轻装一日往返阿拉恰特与切什梅，8号晚返伊斯坦布尔，9号 23:00 满载回国。',
-        budgetNote: '方案一 7 晚按「伊斯坦布尔 1晚 + 格雷梅 3晚 + 伊兹密尔 2晚 + 伊斯坦布尔 1晚」估算，兼顾卡帕三晨兜底与爱琴海不换房省钱节奏。',
-        staySub: '伊斯坦布尔老城1晚 + 格雷梅3晚 + 伊兹密尔2晚 + 新城1晚',
-        flightSub: '3号 IST→NAV + 6号飞ADB + 8号晚返程（含托运行李）',
-        routeHtml: '<div><small>2号 · 1 晚</small><strong>伊斯坦布尔 · 老城</strong></div><span class="arrow">→</span><div><small>3–6号 · 3 晚</small><strong>卡帕多奇亚</strong></div><span class="arrow">→</span><div><small>6–8号 · 2 晚</small><strong>伊兹密尔 · 切什梅 · 阿拉恰特</strong></div><span class="arrow">→</span><div><small>8–9号 · 1 晚</small><strong>伊斯坦布尔 · 新城</strong></div>',
-        flightsHtml: `<li><strong>① 3号晚｜IST → NAV（首选直飞）</strong>：选土航 <code>TK</code> 约 <strong>19:30 起飞（20:50 落地）</strong>。NAV 距格雷梅仅 35–40 分钟，21:50 到洞穴酒店早睡赶 4 号首追；❌ 别买 21:30 后航班。</li>
-          <li><strong>② 6号｜卡帕 → 伊兹密尔（重点！）</strong>：<code>ASR → ADB</code> 直飞几乎无中午班，按当天放票三选一：<br>· <strong>选法 A（首选直飞）</strong>：Pegasus <code>PC3193</code>（<code>ASR → ADB</code> 约 <strong>19:20–20:00</strong>，留足 6 号清晨第 3 次追球）。<br>· <strong>选法 B（无傍晚直飞最优解）</strong>：别熬 22:50 午夜班！买中午 <strong>12:30–14:30 土航 <code>NAV → IST → ADB</code></strong> 联程票（行李直挂，去 NAV 仅 35m）。<br>· <strong>选法 C（放弃第 3 次兜底时）</strong>：06:30 去 ASR 赶 <code>PC3191 / XQ9039</code>（08:45/09:15 早班直飞）。</li>
-          <li><strong>③ 8号晚｜ADB → IST/SAW</strong>：选 <strong>19:00–20:30 起飞</strong>（优先土航飞 IST），20:15–22:00 落地赶 M11 进城。</li>`,
-        stays: [
-          ['2号 · 1 晚', 'Sirkeci / Sultanahmet · 老城', '下楼步行可达蓝色清真寺、圣索菲亚与水宫，3号白天逛新城区前行李直接免费寄存前台。', '¥850 / 间夜 × 1'],
-          ['3号 / 4号 / 5号 · 3 晚连住', 'Göreme · 洞穴酒店', '选格雷梅镇中心或半山腰带露台酒店，连住 3 晚锁定 4/5/6 号三次清晨气球起飞窗口，约老爷车追拍。', '¥1,000 / 间夜 × 3'],
-          ['6号 / 7号 · 2 晚连住', 'Konak / Alsancak · 伊兹密尔', '近地铁与 İZBAN 火车站。7 号轻装一日往返阿拉恰特和切什梅，省下民宿高溢价且免拖箱走石板路。', '¥650 / 间夜 × 2'],
-          ['8号 · 1 晚', 'Karaköy / Galata · 新城', '靠近电车、渡轮码头与 M2 地铁，方便 9 号白天跨海扫货及 17:45 避开晚高峰赴 IST 回国。', '¥900 / 间夜 × 1']
-        ],
-        days: [
-          d2,
-          {
-            date: '3号', tag: '晚飞卡帕', city: '伊斯坦布尔 → 格雷梅', stay: '格雷梅洞穴（1/3）',
-            summary: '卡拉柯伊蜜饼、加拉塔石塔、独立大街湿汉堡 → 晚飞卡帕',
-            legSummary: '16:00 赴 IST → <strong>TK ~19:30 直飞 NAV</strong>',
-            title: '白天玩转新城区 · 19:30 直飞 NAV 入洞穴酒店', cost: [1000, 450, 360, 0, 900, 0],
-            note: '方案一航班①：土航 TK IST→NAV ~19:30 起飞（20:50 落地），NAV 距格雷梅仅 35–40 分钟！今晚 21:50 到酒店务必确认明早气球是否绿灯及老爷车接人时间。',
-            stops: [
-              ...istMorningStops,
-              ['16:00–18:45', '取行李赴 IST 机场（避晚高峰）', '19:30 航班务必 16:00 出发！老城取行李坐 T1→Vezneciler→M2→Gayrettepe→M11 直达 IST 最稳零堵车。', '地铁联乘 75–90 分钟 (<100 TL) 或 Havaist HVL-13 (470 TL)'],
-              ['19:30–20:50', '【航班①】土航 TK：IST → NAV', '直飞内夫谢希尔（含托运行李），比飞开塞利 ASR 少一半接机路程！', '飞机 · 1 小时 20 分 · 约 ¥900/两人'],
-              ['20:50–22:15', 'NAV 接机入格雷梅洞穴酒店 · 确认气球绿灯', '提前让酒店订好拼车 Shuttle（€10–15/人）或专车，35–40 分钟送到门口。立刻确认明早热气球是否放飞及老爷车接人时间，22:30 前入睡！', '预约接送 · 35–40 分钟']
-            ]
-          },
-          cappaDay1('4号'),
-          cappaDay2('5号', '6号'),
-          {
-            date: '6号', tag: '飞伊兹密尔', city: '卡帕 → 伊兹密尔', stay: '伊兹密尔（1/2）',
-            summary: '<strong>老爷车追气球（第3次终极兜底）</strong>→ 飞抵伊兹密尔',
-            legSummary: '<code>PC3193</code> 傍晚直飞或中午 <code>NAV→IST→ADB</code> + İZBAN',
-            title: '【第3次】终极追球窗口 → 飞抵伊兹密尔连住2晚', cost: [650, 400, 420, 0, 1100, 0],
-            note: '核实真相：ASR→ADB 直飞常无中午班！若当日无 PC3193 (19:20–20:00) 傍晚直飞，别熬 22:50 午夜班，果断改买中午 NAV→IST→ADB 土航联程！出 İZBAN 必拍橙色退费机！',
-            stops: [
-              ['05:30–11:00', '【第3次机会】老爷车终极兜底 → 退房', '连续三晨全停飞概率极低；若前两晨已追完，睡到自然醒吃早餐收拾退房。', '酒店内'],
-              ['11:30–20:00', '第二段航班 3 选 1：卡帕 → 伊兹密尔（ADB）', 'A. 首选直飞：Pegasus PC3193 (ASR→ADB 约 19:20–20:00，提前 3h 乘 75m 接驳去 ASR)；B. 最省心替代：中午 12:30–14:30 土航 NAV→IST→ADB 行李直挂联程（去 NAV 仅 35m，18 点抵伊兹密尔）；C. 仅放弃第3次兜底时：06:30 去 ASR 赶 08:45/09:15 直飞。', '飞机 · 直飞 1h35m / 联程约 4h · 约 ¥1,100/两人'],
-              ['落地后 45 分钟', 'ADB 机场 → İZBAN 进城（⚠️必刷退费机！）', '走连廊进 İZBAN 站，花 200 TL 买 İzmirim Kart 并充值（市区单程 35 TL）。25–30m 到 Hilal/Halkapınar 换 M1 去 Konak，或直达 Alsancak 连住 2 晚。出 İZBAN 闸机务必拍橙色 Para İade Cihazı 退回预扣差额！', 'İZBAN 25–30 分钟 + 退费机操作'],
-              ['傍晚 / 夜间', '入住伊兹密尔酒店 · 海滨晚餐', '若走方案 B 傍晚 18 点落地，直接去 Kordon 海滨吹风吃 Deniz Restaurant 海鲜；走方案 A 晚上落地则就近简餐早睡。', 'Konak / Alsancak']
-            ]
-          },
-          alacatiDay('7号'),
-          {
-            date: '8号', tag: '晚返IST', city: '伊兹密尔 → 伊斯坦布尔', stay: '伊斯坦布尔新城（1晚）',
-            summary: '科纳克钟楼、韩屋沙煮咖啡、免费历史电梯（或以弗所古城）',
-            legSummary: '17:30 İZBAN(刷退费机) → <strong>19:00–20:30 飞回 IST/SAW</strong>',
-            title: '钟楼 · 百年商栈沙煮咖啡 · 免费历史电梯 · 晚返 IST', cost: [900, 450, 300, 100, 800, 0],
-            note: '方案一航班③：19:00–20:30 起飞 ADB→IST（土航优先）或 SAW，赶在 M11 午夜收车前进城。韩屋周日多关门；可选替换：今日白天改为坐 İZBAN 去以弗所古城（€40）+ 希林斯，16:30 回市区取行李。',
-            stops: [
-              ...izmirCityStops,
-              ['17:30–18:30', '取行李乘 İZBAN 去 ADB（⚠️刷橙色退费机！）', '从 Alsancak 或 Hilal 站坐南行 İZBAN 25–30 分钟抵机场，出闸机必拍橙色 Para İade 退费机！', 'İZBAN 25–30 分钟'],
-              ['19:00–22:15', '【航班③】ADB → IST/SAW → 入住新城', '飞抵 IST 坐 Havaist HVL-9 (470 TL) 或 M11+M2 入住 Karaköy / Galata / Şişhane；若买 SAW 飞马特价票可坐 M4 (46.20 TL) 先顺路玩亚洲区再乘渡轮过海入住。', '飞机 1h15m (约 ¥800/两人) + 地铁/大巴']
-            ]
-          },
-          d9
-        ]
-      },
-      p2: {
-        rhythm: '1+2+3+1',
-        balloonDayIdx: 4,
-        balloonHint: '两人一车 ¥800，含酒店接送；首追 6号，7/8号候补（不含跟拍）。',
-        intro: '2号 06:00 落地伊斯坦布尔，3号晚先飞伊兹密尔连住两晚轻装玩阿拉恰特与切什梅，5号转飞卡帕连住三晚保三次清晨老爷车追热气球，8号晚直飞返伊斯坦布尔，9号 23:00 满载回国。',
-        budgetNote: '方案二 7 晚按「伊斯坦布尔 1晚 + 伊兹密尔 2晚 + 格雷梅 3晚 + 伊斯坦布尔 1晚」对调，停留天数与总预算保持一致。',
-        staySub: '伊斯坦布尔老城1晚 + 伊兹密尔2晚 + 格雷梅3晚 + 新城1晚',
-        flightSub: '3号飞ADB + 5号飞ASR/NAV + 8号晚NAV/ASR返程（含行李）',
-        routeHtml: '<div><small>2号 · 1 晚</small><strong>伊斯坦布尔 · 老城</strong></div><span class="arrow">→</span><div><small>3–5号 · 2 晚</small><strong>伊兹密尔 · 切什梅 · 阿拉恰特</strong></div><span class="arrow">→</span><div><small>5–8号 · 3 晚</small><strong>卡帕多奇亚</strong></div><span class="arrow">→</span><div><small>8–9号 · 1 晚</small><strong>伊斯坦布尔 · 新城</strong></div>',
-        flightsHtml: `<li><strong>① 3号晚｜IST/SAW → ADB（班次极密）</strong>：土航/飞马几乎每小时都有直飞，选 <strong>19:00–20:30 起飞</strong>（约 1h15m），落地走连廊乘 <code>İZBAN</code> 进城连住 2 晚。</li>
-          <li><strong>② 5号｜伊兹密尔 → 卡帕（ADB → ASR / NAV）</strong>：<code>ADB → NAV</code> 无常规直飞，<code>ADB → ASR</code> 直飞多在早/晚：<br>· <strong>选法 A（有傍晚直飞时，最爽）</strong>：白天逛完伊兹密尔市区，乘傍晚 <code>Pegasus / SunExpress</code> 直飞 <code>ADB → ASR</code>（1.5h）→ 接驳 70–75m 入格雷梅。<br>· <strong>选法 B（无傍晚直飞时）</strong>：买中午 <strong>土航 <code>ADB → IST → NAV</code></strong> 行李直挂联程（NAV 距格雷梅仅 35m），或早上赶 <code>06:15/07:30 ADB→ASR</code> 早班直飞到卡帕闲逛。</li>
-          <li><strong>③ 8号晚｜NAV/ASR → IST/SAW（回程更顺）</strong>：优先买 <strong><code>NAV → IST</code> 约 19:00–20:30 土航直飞</strong>（去 NAV 仅 35 分钟），比从卡帕直飞伊兹密尔更容易选到晚班直飞！</li>`,
-        stays: [
-          ['2号 · 1 晚', 'Sirkeci / Sultanahmet · 老城', '下楼步行可达蓝色清真寺、圣索菲亚与水宫，3号白天逛新城区前行李直接免费寄存前台。', '¥850 / 间夜 × 1'],
-          ['3号 / 4号 · 2 晚连住', 'Konak / Alsancak · 伊兹密尔', '近地铁与 İZBAN 火车站。4 号轻装一日往返阿拉恰特和切什梅，省下民宿溢价且免拖箱走石板路。', '¥650 / 间夜 × 2'],
-          ['5号 / 6号 / 7号 · 3 晚连住', 'Göreme · 洞穴酒店', '选格雷梅镇中心或半山腰带露台酒店，连住 3 晚锁定 6/7/8 号三次清晨气球起飞窗口，约老爷车追拍。', '¥1,000 / 间夜 × 3'],
-          ['8号 · 1 晚', 'Karaköy / Galata · 新城', '靠近电车、渡轮码头与 M2 地铁，方便 9 号白天跨海扫货及 17:45 避开晚高峰赴 IST 回国。', '¥900 / 间夜 × 1']
-        ],
-        days: [
-          d2,
-          {
-            date: '3号', tag: '晚飞伊兹密尔', city: '伊斯坦布尔 → 伊兹密尔', stay: '伊兹密尔（1/2）',
-            summary: '卡拉柯伊蜜饼、加拉塔石塔、独立大街湿汉堡 → 晚飞伊兹密尔',
-            legSummary: '16:30 赴 IST/SAW → <strong>19:00–20:30 直飞 ADB</strong> + İZBAN',
-            title: '白天玩转新城区 · 晚飞 ADB 入住伊兹密尔 2 晚', cost: [650, 450, 320, 0, 800, 0],
-            note: '方案二优点：IST/SAW → ADB 直飞班次极密且票价稳！落地后直接在机场连廊进 İZBAN 买 İzmirim Kart（空卡 200 TL + 单程 35 TL），出闸机务必拍橙色 Para İade 退费机！',
-            stops: [
-              ...istMorningStops,
-              ['16:30–18:45', '取行李赴 IST / SAW 机场', '飞 IST 选 T1→M2→M11 最稳（75–90m）；若买飞马 SAW 机场特价，可乘 65.21 TL 渡轮去 Kadıköy 换 M4 地铁直达 SAW。', 'M2+M11 (<100 TL) 或 渡轮+M4'],
-              ['19:00–20:15', '【方案二航班①】IST / SAW → ADB（伊兹密尔）', '土航或飞马直飞约 1 小时 15 分，到爱琴海边连住 2 晚不折腾。', '飞机 · 1 小时 15 分 · 约 ¥800/两人'],
-              ['20:30–21:30', 'ADB 乘 İZBAN 进城（⚠️刷退费机！）→ 入住', '连廊进 İZBAN 坐 25–30 分钟到 Hilal/Halkapınar 换 M1 去 Konak，或直达 Alsancak 入住；出站必拍橙色 Para İade Cihazı 退押金差额！', 'İZBAN 25–30 分钟 + 退费机操作']
-            ]
-          },
-          alacatiDay('4号'),
-          {
-            date: '5号', tag: '飞卡帕', city: '伊兹密尔 → 格雷梅', stay: '格雷梅洞穴（1/3）',
-            summary: '科纳克钟楼、韩屋沙煮咖啡、免费历史电梯（或以弗所）→ 飞卡帕',
-            legSummary: 'İZBAN(刷退费机) → <strong>ADB 飞 ASR 晚班或经 IST 联程飞 NAV</strong>',
-            title: '钟楼 · 沙煮咖啡 · 历史电梯 → 转飞卡帕连住 3 晚', cost: [1000, 400, 420, 100, 1100, 0],
-            note: '注意中段航班：ADB→NAV 无直飞，ADB→ASR 直飞多为早班或晚班。若有傍晚 ADB→ASR 直飞就白天慢逛市区；若只有早班或选午间土航 ADB→IST→NAV 联程，则上午逛完直接出发，今晚到格雷梅确认 6 号首追绿灯！',
-            stops: [
-              ...izmirCityStops,
-              ['下午 / 傍晚', '取行李赴 ADB → 第二段航班进卡帕（ASR / NAV）', 'A. 有傍晚直飞：İZBAN 25m 回 ADB 乘 Pegasus/SunExpress 直飞 ASR (1.5h) → 70m 接驳进格雷梅；B. 无傍晚直飞：改乘中午土航 ADB→IST→NAV 联程（去 NAV 仅 35m），或早上搭 06:15/07:30 ADB→ASR 早班先去卡帕躺平。', 'İZBAN + 飞机约 ¥1,100/两人 + 卡帕接机'],
-              ['抵达格雷梅后', '入住洞穴酒店 · 确认明早 6号 气球绿灯', '到店第一时间跟前台确认明早热气球是否放飞及老爷车接人时间，早睡备战连续三晨追球窗口！', '格雷梅镇内']
-            ]
-          },
-          cappaDay1('6号'),
-          cappaDay2('7号', '8号'),
-          {
-            date: '8号', tag: '晚返IST', city: '卡帕 → 伊斯坦布尔', stay: '伊斯坦布尔新城（1晚）',
-            summary: '<strong>老爷车追气球（第3次终极兜底）</strong>→ 镇上闲逛 → 晚飞返伊斯坦布尔',
-            legSummary: '35m 赴 NAV → <strong>19:00–20:30 直飞 IST/SAW</strong>',
-            title: '【第3次】终极追球窗口 → 晚返伊斯坦布尔住新城 1 晚', cost: [900, 450, 340, 0, 900, 0],
-            note: '方案二回程优势：NAV→IST 晚班土航直飞选择比飞伊兹密尔多，且去 NAV 仅 35–40 分钟！买 19:00–20:30 起飞刚好赶在 M11 午夜收车前进住新城。',
-            stops: [
-              ['05:30–11:00', '【第3次机会】老爷车终极兜底 → 退房寄行李', '连续三晨全停飞概率极低；若 6/7 号已拍到满意大片，睡到自然醒吃露台早餐后退房寄行李。', '酒店内'],
-              ['11:00–17:30', '镇上闲逛补拍 / 咖啡放空 → 送机赴 NAV（或 ASR）', '补逛格雷梅手信小店、喝杯土耳其咖啡；NAV 航班起飞前 2 小时（约 17:00）乘 35–40 分钟预约拼车出发即可（若买 ASR 则提前 3h 出发）。', '预约送机 35–75 分钟'],
-              ['19:00–22:15', '【方案二航班③】NAV / ASR → IST/SAW → 入住新城', '首选土航直飞 IST（1h20m），落地坐 Havaist HVL-9 (470 TL) 或 M11+M2 入住 Karaköy / Galata / Şişhane 1 晚，方便明日 9 号扫货退税。', '飞机 1h20m (约 ¥900/两人) + 地铁/大巴']
-            ]
-          },
-          d9
-        ]
-      }
     };
 
     const money = n => '¥' + n.toLocaleString('zh-CN');
     const labels = ['住宿', '餐饮', '交通', '门票 / 游船', '国内机票', '老爷车追气球'];
     const baseRows = [
-      ['7 晚含早双人房', '', 6050],
+      ['7 晚含早双人房', plan.staySub, 6050],
       ['餐饮（8天正餐+小吃咖啡）', '含瓦罐牛肉、海鲜与 Çiya Sofrası', 3650],
-      ['3 段土耳其内陆机票（两人）', '', 2800],
+      ['3 段土耳其内陆机票（两人）', plan.flightSub, 2800],
       ['首日 IST 机场接送', '2号 06:00 落地 → 老城（用地铁/大巴可取消）', 300],
       ['8天城际接送、地铁大巴与 ATV', '含接送机、包车混线、Çeşme Seyahat、Dolmuş、渡轮', 3600],
-      ['各类景点门票与体验', '圣索菲亚(€25)+水宫(€33)+托普卡帕(€50)+卡帕/切什梅/新皇宫（单买省钱）', 3450],
-      ['老爷车追热气球', '两人一车，含酒店接送（连续三晨兜底，不含跟拍）', 800],
+      ['各类景点门票与体验', '圣索菲亚(€25)+水宫(€33)+可选老皇宫/新皇宫/卡帕/切什梅（单买省钱）', 3450],
+      ['老爷车追热气球', '两人一车，含酒店接送（6/7/8号三晨兜底，不含跟拍）', 800],
       ['eSIM 通讯与境外意外险', '出发前备好（2026 免签省下 $60/人签证费）', 500]
     ];
 
-    let activePlanKey = 'p1';
-    try { const saved = localStorage.getItem('turkey-trip-v2-plan'); if (saved === 'p1' || saved === 'p2') activePlanKey = saved } catch (e) { }
     let transportOnly = false;
-    let dayObserver = null;
-    if ('IntersectionObserver' in window) {
-      dayObserver = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            document.querySelectorAll('.daysnav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-          }
-        });
-      }, { rootMargin: '-90px 0px -65% 0px' });
-    }
-
     function update() {
-      const plan = plans[activePlanKey];
       const balloon = document.querySelector('#balloon').checked;
       const arrival = document.querySelector('#arrival').checked;
-      const rows = baseRows.map((r, i) => [r[0], i === 0 ? plan.staySub : i === 2 ? plan.flightSub : r[1], r[2]]);
-      const vals = rows.map(r => r[2]);
+      const vals = baseRows.map(r => r[2]);
       if (!balloon) vals[6] = 0;
       if (!arrival) vals[3] = 0;
       const base = vals.reduce((a, b) => a + b, 0);
-      document.querySelector('#budgetRows').innerHTML = rows.map((r, i) => `<tr><td>${r[0]}<br><small style="color:var(--muted)">${i === 3 && !arrival ? '改乘 M11 地铁 / Havaist 进城' : r[1]}</small></td><td>${money(vals[i])}</td></tr>`).join('');
+      document.querySelector('#budgetRows').innerHTML = baseRows.map((r, i) => `<tr><td>${r[0]}<br><small style="color:var(--muted)">${i === 3 && !arrival ? '改乘 M11 地铁 / Havaist 进城' : r[1]}</small></td><td>${money(vals[i])}</td></tr>`).join('');
       document.querySelector('#baseTotal').textContent = money(base);
       document.querySelector('#grandTotal').textContent = money(base + 2000);
       document.querySelector('#heroTotal').textContent = money(base + 2000);
@@ -1724,81 +1565,86 @@
       });
     }
 
-    function applyPlan(key) {
-      activePlanKey = key === 'p2' ? 'p2' : 'p1';
-      try { localStorage.setItem('turkey-trip-v2-plan', activePlanKey) } catch (e) { }
-      const plan = plans[activePlanKey];
-      document.querySelectorAll('.plan-btn').forEach(btn => {
-        const on = btn.dataset.plan === activePlanKey;
-        btn.classList.toggle('active', on);
-        btn.setAttribute('aria-pressed', String(on));
-      });
-      document.querySelector('#heroIntro').textContent = plan.intro;
-      document.querySelector('#heroRhythm').textContent = plan.rhythm;
-      document.querySelector('#routeStrip').innerHTML = plan.routeHtml;
-      document.querySelector('#flightBadge').textContent = activePlanKey === 'p1' ? '方案一：先卡帕后伊兹密尔' : '方案二：先伊兹密尔后卡帕';
-      document.querySelector('#flightList').innerHTML = plan.flightsHtml;
-      document.querySelector('#balloonHint').textContent = plan.balloonHint;
-      document.querySelector('#budgetNote').textContent = plan.budgetNote;
-      document.querySelector('#stayGrid').innerHTML = plan.stays.map(s => `<div class="panel"><div class="daynum">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><strong>${s[3]}</strong></div>`).join('');
-      document.querySelector('#summaryRows').innerHTML = plan.days.map((d, i) => `<tr class="summary-row" data-jump-day="${i}"><td style="white-space:nowrap"><b>${d.date}</b></td><td>${d.city}</td><td>${d.summary} <span class="summary-hint">详情 →</span></td><td>${d.legSummary}</td><td>${d.stay}</td></tr>`).join('');
-      document.querySelector('#daysnav').innerHTML = plan.days.map((d, i) => `<a href="#day${i}" class="${i === 0 ? 'active' : ''}"><b>${d.date}</b><small>${d.tag}</small></a>`).join('');
-      document.querySelector('#days').innerHTML = plan.days.map((d, i) => `<article class="day" id="day${i}"><div class="daytop"><div><div class="daynum">${d.date} · ${d.city}</div><h3>${d.title}</h3></div><div class="cost"><strong data-daycost="${i}"></strong><small>两人当日预算</small></div></div><div class="timeline">${d.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div><div class="note">${d.note}</div><div class="dayfoot" data-breakdown="${i}"></div></article>`).join('');
-      if (transportOnly) document.querySelectorAll('#days .detail').forEach(el => el.hidden = true);
-      if (dayObserver) {
-        dayObserver.disconnect();
-        document.querySelectorAll('#days .day').forEach(el => dayObserver.observe(el));
-      }
-      update();
+    document.querySelector('#flightList').innerHTML = plan.flightsHtml;
+    document.querySelector('#stayGrid').innerHTML = plan.stays.map(s => `<div class="panel"><div class="daynum">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><strong>${s[3]}</strong></div>`).join('');
+    document.querySelector('#summaryRows').innerHTML = plan.days.map((d, i) => `<tr class="summary-row" data-jump-day="${i}"><td style="white-space:nowrap"><b>${d.date}</b></td><td>${d.city}</td><td>${d.summary} <span class="summary-hint">详情 →</span></td><td>${d.legSummary}</td><td>${d.stay}</td></tr>`).join('');
+    document.querySelector('#daysnav').innerHTML = plan.days.map((d, i) => `<a href="#day${i}" class="${i === 0 ? 'active' : ''}"><b>${d.date}</b><small>${d.tag}</small></a>`).join('');
+    document.querySelector('#days').innerHTML = plan.days.map((d, i) => `<article class="day" id="day${i}"><div class="daytop"><div><div class="daynum">${d.date} · ${d.city}</div><h3>${d.title}</h3></div><div class="cost"><strong data-daycost="${i}"></strong><small>两人当日预算</small></div></div><div class="timeline">${d.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div><div class="note">${d.note}</div><div class="dayfoot" data-breakdown="${i}"></div></article>`).join('');
+    if ('IntersectionObserver' in window) {
+      const dayObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            document.querySelectorAll('.daysnav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+          }
+        });
+      }, { rootMargin: '-90px 0px -65% 0px' });
+      document.querySelectorAll('#days .day').forEach(el => dayObserver.observe(el));
     }
-
-    document.querySelectorAll('.plan-btn').forEach(btn => btn.addEventListener('click', () => applyPlan(btn.dataset.plan)));
     document.querySelectorAll('#balloon,#arrival').forEach(el => el.addEventListener('change', update));
     document.querySelector('#detailToggle').addEventListener('click', function () { transportOnly = !transportOnly; document.querySelectorAll('#days .detail').forEach(el => el.hidden = transportOnly); this.textContent = transportOnly ? '显示全部细节' : '仅看交通'; this.setAttribute('aria-pressed', String(transportOnly)) });
+    update();
+
     const customDaysList = ['2', '3', '4', '5', '6', '7', '8', '9'];
     const customPlans = {
       '2': {
         date: '2号',
         area: '欧洲老城区',
-        shortTag: '老城已定',
-        title: '07:00 落地 → Erboy Hotel 老城顺时针闭环',
-        meta: ['07:00 IST 落地', '酒店：Erboy Hotel (Sirkeci)', '策略 A：重老皇宫 + 地下水宫', '无午休 · 顺下坡不回头'],
+        shortTag: '老城轻松版',
+        title: '10:00 开逛 → 老城广场 5 分钟圈轻松精华版',
+        meta: ['10:00 开逛', '老城酒店（Sirkeci / Sultanahmet）', '3 大核心不赶场', '含下午回房补觉'],
         brief: [
-          ['07:00–08:30', 'IST 机场落地办理', '过关取行李、Ziraat/Halkbank ATM 取现（选 TRY 拒 DCC）、买 Istanbulkart'],
-          ['08:30–10:15', '进城 → Erboy Hotel', '推荐专车直达酒店寄行李洗脸，楼下街角喝石榴汁/红茶配 Simit 垫肚子'],
-          ['10:25–11:10', '① 地下水宫', '酒店步行 7m，上午排队短、室内凉爽，看 336 根石柱与美杜莎柱底（~€32–40）'],
-          ['11:15–11:45', '② 蓝色清真寺', '步行 4m，免费；赶在 12:30 午礼闭馆前看完（遇周五改 16:00 后补看）'],
-          ['11:45–12:00', '③ 圣索菲亚外围打卡', '步行 3m，避开维修脚手架省 €25，广场拍外观与双清真寺同框'],
-          ['12:05–13:15', '老城午餐歇脚', '先吃饱再进大皇宫！百年烤肉丸 Köftecisi 或 Seven Hills 露台喂海鸥'],
-          ['13:25–16:00', '④ 托普卡帕宫（主角）', '步行 5m，走第二→第三→第四庭院观景台→后宫（约 2.5h；周二闭馆；ISIC 学生票 400 TL）'],
-          ['16:05–16:45', '⑤ 苏莱曼尼耶清真寺', '皇宫门口打车 6–8m 省爬坡！免费看震撼高穹顶 + 露台俯瞰金角湾'],
-          ['16:50–17:30', '⑥ 埃及巴扎 / 香料市场', '从清真寺一路顺下坡走 10m 即达；跳过大巴扎，只逛香料市场试吃甜点'],
-          ['17:35–18:30', '⑦ 加拉塔大桥日落', '步行 5m 到海边与大桥，吹风看垂钓客、海鸥与老城夕阳剪影'],
-          ['18:45–20:15', 'Hocapaşa 晚餐 → 入住', '步行 8m 回酒店旁美食巷吃烤肉串/船型披萨，20:15 走 2m 回 Erboy Hotel 办入住早睡']
+          ['06:00–09:45', 'IST 落地进城寄行李', '过关取现（选 TRY 拒 DCC）、买 Istanbulkart，进城寄大箱洗脸垫肚子'],
+          ['10:00–11:00', '① 蓝色清真寺', '免费入内（备头巾长裤）；如遇周五上午闭馆调至 15:00 后'],
+          ['11:10–12:15', '② 圣索菲亚大教堂', '步行 3m，走二楼回廊（€25）或外围草坪免费拍双清真寺同框'],
+          ['12:30–14:00', '老城慢午餐歇腿', '百年烤肉丸 Köftecisi（门牌 1920）或 Seven Hills 露台喂海鸥'],
+          ['14:15–15:05', '③ 地下水宫', '步行 3m，室内凉爽省力，看 336 根石柱倒影与美杜莎柱底'],
+          ['15:15–17:30', '回酒店入住补觉', '强烈推荐睡 1.5h 午觉回血！体力足可去居尔哈内公园或香料市场散步'],
+          ['18:30–20:00', '老城晚餐 → 早睡', '吃 Şehzade Cağ Kebap 烤肉串或 Hocapaşa 船型披萨，21:00 前睡']
         ],
-        stops: [
-          ['07:00–08:30', 'IST 落地 → 过关、取现、买交通卡', '走外国人通道出关（2026 免签备返程机票和 Erboy Hotel 英文预订单）。到达厅用 Ziraat / Halkbank ATM 取 3,000–4,000 TL（拒汇率转换，永远选 TRY）；在 Biletmatik 买 Istanbulkart（空卡 165 TL，充 300–400 TL，两人可共用）。别在机场买高价游客 SIM 卡。', '机场到达厅 · 提前备好 eSIM'],
-          ['08:30–10:15', '进城 → Erboy Hotel 寄行李 & 垫肚子', '酒店地址：Hoca Paşa, Ebussuud Cd. No:18, 34110 Fatih/İstanbul（步行 2m 到 T1 Gülhane 站与 Hocapaşa 美食巷）。刚下红眼强烈建议约接机专车直达门口（55–70m，约 ¥250–300/车）；省钱可选 Havaist HVL-13 (470 TL) 到 Eminönü 再步行 8m。到前台免费寄大箱、洗脸换平底鞋，楼下街角买 Simit + 鲜榨石榴汁/红茶垫肚子。', '接机专车 55–70m / Havaist HVL-13'],
-          ['10:25–11:10', '① 地下水宫（Yerebatan Sarnıcı）', '放第一站排队最短、室内凉爽省力；慢走 40–45 分钟看 336 根古罗马石柱灯光倒影，走到最深处拍倒置与侧卧的美杜莎头像石柱底座。', '酒店步行 7 分钟 · 日场 ~1,950 TL (€32–40，通票不可用)'],
-          ['11:15–11:45', '② 蓝色清真寺（Sultanahmet Camii）', '入口免费领鞋袋。女生备头巾包头发、穿长裤/过膝裙、不露肩。这个时段刚好在 12:30 午间礼拜闭馆前轻松看完（25–30 分钟）。如 2 号遇周五上午不开放，挪到 16:00 后补看。', '步行 4 分钟 · 免费'],
-          ['11:45–12:00', '③ 圣索菲亚大教堂（Ayasofya）外围打卡', '就在蓝色清真寺正对面；近期教堂内外有维修脚手架和塔吊，跳过 €25 内部门票，在喷泉广场和草坪拍外观穹顶与双清真寺经典同框即可。', '步行 3 分钟 · 外围免费（省 €25）'],
-          ['12:05–13:15', '老城午餐（务必先吃饱再进大皇宫！）', '托普卡帕宫面积大且里面餐饮贵又一般，先吃踏实再逛。二选一：百年老字号 Tarihi Sultanahmet Köftecisi Selim Usta（门牌 1920，烤牛肉丸 + 白豆沙拉 + 咸酸奶，备现金，人均 350–500 TL）；或 Seven Hills 顶楼露台看双清真寺喂海鸥。', '步行 4 分钟 · 坐着歇脚'],
-          ['13:25–16:00', '④ 托普卡帕宫（Topkapı Palace · 本日主角）', '按小红书实测省腿精华动线逛约 2.5 小时：第二庭院（议会厅 + 御膳房中国明代青花瓷）→ 第三庭院（珍宝馆 86 克拉钻石 + 御袍圣物）→ 第四庭院观景台（必坐着吹风歇 15 分钟，360° 俯瞰博斯普鲁斯海峡与金角湾）→ 后宫 Harem（苏丹蓝瓷砖寝宫）。25 岁以下带 ISIC 国际学生证学生票仅 400 TL 含后宫！', '步行 5 分钟 · 成人联票约 €49–54（周二闭馆！）'],
-          ['16:05–16:45', '⑤ 苏莱曼尼耶清真寺（Süleymaniye Camii）', '刚逛完 2.5 小时皇宫别硬爬 25 分钟上坡，直接在皇宫外用 Uber / BiTaksi 打车 6–8 分钟直达门口！殿内穹顶比蓝色清真寺更开阔震撼且人少，出来在外围露台俯瞰金角湾与加拉塔石塔全景。', 'Uber / BiTaksi 打车 6–8 分钟 · 免费'],
-          ['16:50–17:30', '⑥ 埃及巴扎 / 香料市场（Spice Bazaar）', '从苏莱曼尼耶清真寺一路顺下坡步行约 10 分钟即达！彻底跳过同质化严重的大巴扎，只逛小而精的香料市场，拍彩灯穹顶、免费试吃开心果软糖与干果（今天只看不买重物，伴手礼留到 9 号回国前集中买）。', '顺下坡步行 10 分钟 · 免费'],
-          ['17:35–18:30', '⑦ 加拉塔大桥（Galata Bridge）日落收尾', '在桥上和 Eminönü 海边看成排垂钓客、海鸥、跨海渡轮和夕阳染红老城清真寺天际线，吹海风放松放空。', '步行 5 分钟 · 免费（日落时刻按月份微调）'],
-          ['18:45–20:15', '酒店隔壁 Hocapaşa 美食巷晚餐 → 入住早睡', '从桥南步行 8 分钟回到 Erboy Hotel 旁 2 分钟的美食巷，两家高分老店二选一：Şehzade Cağ Kebap（卧式炭烤羊肉串）或 Hocapaşa Pidecisi（现烤船型披萨）。吃完步行 2 分钟回 Erboy Hotel 办入住拿行李、冲澡早睡倒时差！', '步行 8 分钟晚餐 · 步行 2 分钟回酒店']
+        stops: plan.days[0].stops,
+        note: '轻松防坑：① 只走老城广场步行 5 分钟圈，托普卡帕宫（周二闭）和大巴扎（周日闭）按体力自选不强求；② 蓝色清真寺周五 14:30 后才开放；③ 无视路边掉鞋刷擦鞋匠、打车只用 Uber/BiTaksi、ATM/POS 永远选 TRY。'
+      },
+      '8': {
+        date: '8号',
+        area: 'Sirkeci & 亚洲区',
+        shortTag: '落日渡轮夜',
+        title: '14:00 落地 IST → Orientbank Hotel → 落日渡轮与亚洲区慢晚餐',
+        meta: ['14:00 IST 落地', '酒店：Orientbank Hotel Istanbul', 'Eminönü 码头步行 5m', '零暴走轻松之夜'],
+        brief: [
+          ['14:00–16:00', 'IST 落地 → 入住 Orientbank', 'HVL-13 / M11+M2+T1 / 专车进城，办完入住先歇半小时恢复体力'],
+          ['17:00–18:00', 'Eminönü 坐船追日落', '步行 5m 到码头：坐 65.21 TL 市政渡轮去 Kadıköy 喂海鸥（或海峡日落船）'],
+          ['18:30–20:30', '亚洲区慢逛 + 晚餐', '逛文艺 Moda 街区，吃 Çiya Sofrası 地道家常菜（或欧洲侧 Karaköy 晚餐）'],
+          ['21:00', '夜航渡轮回酒店', '吹海风看亮灯的老城天际线，下船走 5m 回 Orientbank 休息']
         ],
-        note: '随身速查 & 防坑：① 门票预算（单人）：地下水宫 ~€32–40 + 托普卡帕宫联票 ~€49–54（25 岁以下带 ISIC 国际学生证约 400 TL），其余全免费；② 必核星期几：托普卡帕宫周二闭馆，蓝色清真寺周五 14:30 后开放；③ 日落时间：冬季约 17:30–18:00，夏秋约 19:30–20:30，加拉塔桥日落可按季节顺延；④ 防骗：无视掉鞋刷擦鞋匠、打车只用 Uber/BiTaksi、ATM/POS 永远选 TRY。'
+        stops: plan.days[6].stops,
+        note: 'Orientbank Hotel Istanbul, Autograph Collection（Hobyar Mah. Fındıkcı Remzi Sk. No:7, Sirkeci）步行 4–5 分钟即达 Eminönü 渡轮码头、T1 电车与香料市场，傍晚坐船极其省腿。'
+      },
+      '9': {
+        date: '9号',
+        area: '海峡 & 返程',
+        shortTag: '慢逛扫货回国',
+        title: '自然醒 → 上午 1 景 → 海峡边发呆 → 一站扫货 → 23:00 返程',
+        meta: ['全天伊斯坦布尔', 'Orientbank 寄行李', '17:45 必出发赴 IST', '23:00 国际航班'],
+        brief: [
+          ['09:30–10:15', '自然醒退房寄行李', '在 Orientbank Hotel 吃早饭、免费寄存大箱，轻装出门'],
+          ['10:30–12:30', '上午只逛 1 景（二选一）', '周二至日 T1 去新皇宫（多尔玛巴赫切宫）；周一选 T5 去巴拉特 + 苏莱曼尼耶清真寺'],
+          ['12:45–14:30', '海峡边慢午餐 & 咖啡', '奥塔科伊烤土豆 / 贝贝克最美星巴克吹风发呆，或回 Karaköy 吃蜜饼喝红茶'],
+          ['14:45–16:45', '酒店旁一站式扫货', 'Eminönü 周边买 Hafız Mustafa 软糖、Mehmet Efendi 咖啡、Migros 红茶（开退税单）'],
+          ['16:45–17:45', '取行李分装退税品', '步行 5m 回 Orientbank 取箱子，按托运/手提分装退税品并在大厅歇脚'],
+          ['17:45–19:15', '避晚高峰赴 IST', 'Sirkeci 乘 T1+M2+M11 地铁零堵车（专车/HVL-13 建议 17:15 出发）'],
+          ['19:30–23:00', 'IST 值机 + 退税 + 登机', '托运退税品先盖章再托运，手提品过边检后盖章，免税区领钱，22:00 到登机口']
+        ],
+        stops: plan.days[7].stops,
+        note: '关键红线：① 新皇宫周一闭馆，遇周一直接去巴拉特彩色老街；② 17:30–19:30 晚高峰极堵，最迟 17:45 必须出发去 IST；③ 退税严格按托运（安检前盖章：TK 在 G3–G5，他航在 K25–K27）与手提（边检后右手角落盖章）分流。'
       }
     };
     let activeCustomDay = '2';
     function renderCustomDay(dayNum) {
       activeCustomDay = customDaysList.includes(String(dayNum)) ? String(dayNum) : '2';
       document.querySelector('#customDayBar').innerHTML = customDaysList.map(d => {
-        const plan = customPlans[d];
-        const cls = ['custom-day-btn', d === activeCustomDay ? 'active' : '', !plan ? 'pending' : ''].filter(Boolean).join(' ');
-        return `<button type="button" class="${cls}" role="tab" aria-selected="${d === activeCustomDay}" data-custom-day="${d}"><b>${d}号</b><small>${plan ? plan.shortTag : '待定制'}</small></button>`;
+        const p = customPlans[d];
+        const cls = ['custom-day-btn', d === activeCustomDay ? 'active' : '', !p ? 'pending' : ''].filter(Boolean).join(' ');
+        return `<button type="button" class="${cls}" role="tab" aria-selected="${d === activeCustomDay}" data-custom-day="${d}"><b>${d}号</b><small>${p ? p.shortTag : '待定制'}</small></button>`;
       }).join('');
       const p = customPlans[activeCustomDay];
       const box = document.querySelector('#customDayContent');
@@ -1834,7 +1680,7 @@
       if (!btn) return;
       renderCustomDay(btn.dataset.customDay);
     });
-    const checklist = ['确认免签资料：≥6个月护照 + 9号23:00英文返程机票单 + 7晚酒店单 + 意外险', '购买 3段内陆机票（含20kg行李）：按选定方案顺序购买 3号晚、5/6号中段、8号晚返IST/SAW', '预订 7晚酒店：2号老城(1晚)、格雷梅露台洞穴(3晚)、伊兹密尔市区(2晚)、8号新城(1晚)', '预订首追日清晨老爷车追热气球（含后两晨天气停飞顺延/退订条款）+ 卡帕接机拼车', '提前买好 8天土耳其 eSIM、配双圆头欧标转换插头、手机装好 Uber/BiTaksi/Moovit/Google Maps', '准备防滑平底运动鞋（石板路救星）、清真寺头巾长裙与卡帕凌晨防风厚外套'];
+    const checklist = ['确认免签资料：≥6个月护照 + 9号23:00英文返程机票单 + 7晚酒店英文预订单 + 意外险', '购买 3段内陆机票（含20kg行李）：3号晚 IST/SAW→ADB、5号 ADB→ASR/NAV、8号午间 NAV/ASR→IST（14:00落地）', '核对 7晚酒店订单：2号老城(1晚)、3–4号 Canopy by Hilton Izmir Bomonti(2晚)、5–7号 Gedik Cave Hotel(3晚)、8号 Orientbank Hotel Istanbul(1晚)', '预订 6号清晨老爷车追热气球（含 7/8号天气停飞顺延/退订条款）+ 卡帕接送机拼车', '提前买好 8天土耳其 eSIM、配双圆头欧标转换插头、手机装好 Uber/BiTaksi/Moovit/Google Maps', '准备防滑平底运动鞋（石板路救星）、清真寺头巾长裙与卡帕凌晨防风厚外套'];
     document.querySelector('#checks').innerHTML = checklist.map((v, i) => `<label class="check"><input type="checkbox" data-check="${i}"><span>${v}</span></label>`).join('');
     document.querySelectorAll('[data-check]').forEach(el => { try { el.checked = localStorage.getItem('turkey-trip-v2-check-' + el.dataset.check) === '1' } catch (e) { } el.addEventListener('change', () => { try { localStorage.setItem('turkey-trip-v2-check-' + el.dataset.check, el.checked ? '1' : '0') } catch (e) { } }) });
     function activateTab(name, scrollTarget) {
@@ -1845,7 +1691,6 @@
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { activateTab(btn.dataset.tab, document.querySelector('#mainTabs')); try { history.replaceState(null, '', '#' + btn.dataset.tab) } catch (e) { } }));
     document.querySelectorAll('[data-tab-link]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = a.dataset.tabLink; activateTab(t, document.querySelector('#mainTabs')); try { history.replaceState(null, '', '#' + t) } catch (err) { } }));
     document.querySelector('#summaryRows').addEventListener('click', e => { const row = e.target.closest('[data-jump-day]'); if (!row) return; const el = document.querySelector('#day' + row.dataset.jumpDay); activateTab('itinerary', el); try { history.replaceState(null, '', '#day' + row.dataset.jumpDay) } catch (err) { } });
-    applyPlan(activePlanKey);
     renderCustomDay('2');
     (() => { const h = location.hash.replace('#', ''); if (['itinerary', 'custom', 'guides', 'attractions', 'budget', 'stay'].includes(h)) activateTab(h); else if (/^custom-([2-9])$/.test(h)) { renderCustomDay(h.split('-')[1]); activateTab('custom', document.querySelector('#mainTabs')) } else if (/^day[0-7]$/.test(h)) activateTab('itinerary', document.querySelector('#' + h)); else activateTab('itinerary') })();
   </script>
