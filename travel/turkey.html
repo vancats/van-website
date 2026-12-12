@@ -67,26 +67,19 @@
 
     .brand {
       font-weight: 750;
-      letter-spacing: 2px
+      letter-spacing: 2px;
+      text-decoration: none
     }
 
     .navlinks {
       display: flex;
-      gap: 22px;
+      gap: 18px;
       align-items: center
     }
 
     .nav a {
       text-decoration: none;
-      font-size: 13px
-    }
-
-    .button {
-      background: var(--green);
-      color: #fff;
-      border: 0;
-      border-radius: 7px;
-      padding: 8px 15px
+      font-size: 13.5px
     }
 
     .wrap {
@@ -97,9 +90,9 @@
 
     .hero {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 45px;
-      padding: 64px 0 42px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 40px;
+      padding: 42px 0 24px;
       align-items: center
     }
 
@@ -111,9 +104,9 @@
     }
 
     h1 {
-      font: 500 clamp(38px, 5vw, 66px)/1.2 Georgia, "Songti SC", serif;
-      margin: 18px 0 22px;
-      letter-spacing: -2px
+      font: 500 clamp(34px, 4.6vw, 56px)/1.2 Georgia, "Songti SC", serif;
+      margin: 12px 0 16px;
+      letter-spacing: -1.5px
     }
 
     h1 span {
@@ -122,79 +115,55 @@
 
     .intro {
       color: var(--muted);
-      max-width: 570px
+      margin: 0;
+      max-width: 600px
     }
 
     .tags {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 25px
+      margin-top: 16px
     }
 
     .tag {
-      font-size: 12px;
-      background: #e9eade;
-      padding: 4px 11px;
-      border-radius: 99px
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-size: 12.5px
     }
 
     .art {
-      height: 300px;
-      background: #e5e4d4;
-      border-radius: 150px 150px 16px 16px;
-      position: relative;
-      overflow: hidden
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #e9e9df;
+      overflow: hidden;
+      position: relative
     }
 
     .art svg {
+      display: block;
       width: 100%;
-      height: 100%
+      height: auto
     }
 
     .caption {
       position: absolute;
-      bottom: 14px;
-      left: 22px;
+      left: 14px;
+      bottom: 12px;
       font-size: 11px;
       letter-spacing: 2px;
-      color: #fff
+      color: #fff;
+      background: rgba(33, 76, 67, .74);
+      padding: 4px 10px;
+      border-radius: 99px
     }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fffaf2;
-      margin-bottom: 38px
-    }
-
-    .stat {
-      padding: 20px 26px;
-      border-right: 1px solid var(--line)
-    }
-
-    .stat:last-child {
-      border: 0
-    }
-
-    .stat small {
-      display: block;
+    .notice {
+      font-size: 12.5px;
       color: var(--muted);
-      font-size: 12px
-    }
-
-    .stat strong {
-      font-size: 26px;
-      font-weight: 650
-    }
-
-    .stat em {
-      font-size: 12px;
-      font-style: normal;
-      color: var(--muted);
-      margin-left: 7px
+      margin: 0 0 8px
     }
 
     .sectionhead {
@@ -202,642 +171,78 @@
       align-items: end;
       justify-content: space-between;
       gap: 15px;
-      margin: 38px 0 18px
+      margin: 26px 0 14px
     }
 
     h2 {
-      font-size: 25px;
+      font-size: 24px;
       letter-spacing: -.5px;
       margin: 0
     }
 
     h3 {
       margin: 0;
-      font-size: 19px
+      font-size: 18px
     }
 
     .sub {
       color: var(--muted);
       font-size: 13px;
-      margin: 5px 0
-    }
-
-    .route {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-      align-items: center;
-      padding: 24px 30px;
-      background: var(--green);
-      border-radius: 12px;
-      color: #fff;
-      gap: 14px
-    }
-
-    .route small {
-      color: #b5cdc3;
-      display: block
-    }
-
-    .route strong {
-      font-size: 21px
-    }
-
-    .route .arrow {
-      color: #c6a477;
-      font-size: 24px
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 30px;
-      align-items: start
-    }
-
-    .daysnav {
-      position: sticky;
-      top: 124px;
-      display: grid;
-      gap: 5px
-    }
-
-    .daysnav a {
-      padding: 9px 12px;
-      text-decoration: none;
-      border-radius: 7px;
-      font-size: 13px;
-      display: flex;
-      gap: 12px;
-      align-items: center
-    }
-
-    .daysnav a:hover,
-    .daysnav a.active {
-      background: var(--green);
-      color: #fff
-    }
-
-    .daysnav small {
-      opacity: .7
-    }
-
-    .day {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #fffdf8;
-      margin-bottom: 20px;
-      overflow: hidden;
-      scroll-margin-top: 85px
-    }
-
-    .daytop {
-      padding: 24px 26px 18px;
-      display: flex;
-      gap: 18px;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line)
-    }
-
-    .daynum {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--orange);
-      letter-spacing: 2px;
-      margin-bottom: 5px
-    }
-
-    .cost {
-      text-align: right;
-      flex-shrink: 0
-    }
-
-    .cost strong {
-      font-size: 23px
-    }
-
-    .cost small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px
-    }
-
-    .timeline {
-      padding: 8px 26px
-    }
-
-    .stop {
-      display: grid;
-      grid-template-columns: 100px 1fr;
-      gap: 18px;
-      padding: 16px 0;
-      border-bottom: 1px solid #eeeee5
-    }
-
-    .stop:last-child {
-      border: 0
-    }
-
-    .time {
-      color: var(--orange);
-      font-size: 12px;
-      font-weight: 650;
-      padding-top: 3px
-    }
-
-    .stop b {
-      font-size: 14px
-    }
-
-    .stop p {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 4px 0 0
-    }
-
-    .stop .leg {
-      display: inline-block;
-      font-size: 12px;
-      background: #eff1e8;
-      color: #496151;
-      padding: 3px 9px;
-      border-radius: 4px;
-      margin-top: 7px
-    }
-
-    .dayfoot {
-      padding: 14px 26px;
-      background: #f0f0e6;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap
-    }
-
-    .note {
-      margin: 0 26px 20px;
-      padding: 12px 15px;
-      border-left: 3px solid #bc6242;
-      background: #fbefe2;
-      font-size: 12px
-    }
-
-    .budgetgrid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px
+      margin: 4px 0
     }
 
     .panel {
       background: #fffdf8;
       border: 1px solid var(--line);
-      padding: 26px;
-      border-radius: 12px
+      border-radius: 14px;
+      padding: 20px 22px
     }
 
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      font-size: 13px
-    }
-
-    td,
-    th {
-      text-align: left;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--line)
-    }
-
-    th {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 500
-    }
-
-    td:last-child,
-    th:last-child {
-      text-align: right;
-      white-space: nowrap
-    }
-
-    tfoot td {
-      font-size: 17px;
-      font-weight: 700;
-      border: 0
-    }
-
-    .toggle {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      cursor: pointer;
-      font-size: 14px
-    }
-
-    .toggle input {
-      accent-color: var(--green);
-      margin-top: 7px;
-      width: 16px;
-      height: 16px
-    }
-
-    .toggle small {
-      display: block;
-      color: var(--muted)
-    }
-
-    .total {
-      font: 500 43px/1.3 Georgia, serif;
-      color: var(--green);
-      margin: 24px 0 4px
-    }
-
-    .totalinfo {
-      font-size: 12px;
-      color: var(--muted)
-    }
-
-    .bar {
-      height: 12px;
-      display: flex;
-      border-radius: 20px;
-      overflow: hidden;
-      margin: 22px 0 12px
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 11px;
-      color: var(--muted)
-    }
-
-    .legend i {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 5px
-    }
-
-    .staygrid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px
-    }
-
-    .guidegrid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px
-    }
-
-    .guidegrid .panel {
-      padding: 22px 24px
-    }
-
-    .guidegrid h3 {
-      margin-bottom: 10px
-    }
-
-    .guidegrid ul,
-    .guidegrid ol {
-      margin: 8px 0 0;
+    .panel ul,
+    .panel ol {
       padding-left: 18px;
-      font-size: 13px;
-      color: var(--ink)
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      line-height: 1.75
     }
 
-    .guidegrid li {
+    .panel li {
       margin-bottom: 6px
     }
 
-    .guide-table th,
-    .guide-table td {
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .88em;
+      background: #f0eee5;
+      padding: 1px 5px;
+      border-radius: 4px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    th,
+    td {
       padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
       font-size: 12.5px;
-      text-align: left !important;
-      white-space: normal;
+      text-align: left;
       vertical-align: top
     }
 
-    .nowrap {
-      white-space: nowrap !important
-    }
-
-    .guide-table th {
+    th {
       color: var(--green);
       font-weight: 700
     }
 
-    .badge-warn {
-      display: inline-block;
-      background: #fbefe2;
-      color: var(--orange);
-      border: 1px solid #e7c5a6;
-      padding: 2px 8px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 8px
+    tbody tr:last-child td {
+      border-bottom: 0
     }
 
-    code {
-      background: #ecece1;
-      color: var(--green);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.92em
-    }
-
-    .staygrid .panel {
-      padding: 22px
-    }
-
-    .staygrid p {
-      font-size: 13px;
-      color: var(--muted)
-    }
-
-    .staygrid strong {
-      font-size: 19px
-    }
-
-    .checkgrid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px
-    }
-
-    .check {
-      display: flex;
-      gap: 12px;
-      align-items: start;
-      margin-top: 14px;
-      font-size: 13px;
-      cursor: pointer
-    }
-
-    .check input {
-      margin-top: 6px;
-      accent-color: var(--green)
-    }
-
-    .check:has(input:checked) span {
-      text-decoration: line-through;
-      color: var(--muted)
-    }
-
-    footer {
-      margin-top: 50px;
-      padding: 25px 0 36px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--muted)
-    }
-
-    .sources {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-      font-size: 12px
-    }
-
-    .notice {
-      font-size: 12px;
-      color: var(--muted);
-      padding: 16px 0
-    }
-
-    .printonly {
-      display: none
-    }
-
-    @media(max-width:800px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 35px 0 24px;
-        gap: 25px
-      }
-
-      .art {
-        height: 200px;
-        border-radius: 100px 100px 12px 12px
-      }
-
-      .stats {
-        grid-template-columns: 1fr 1fr
-      }
-
-      .stat {
-        padding: 15px 18px
-      }
-
-      .stat:nth-child(2) {
-        border: 0
-      }
-
-      .stat:nth-child(-n+2) {
-        border-bottom: 1px solid var(--line)
-      }
-
-      .layout {
-        grid-template-columns: 1fr;
-        gap: 14px
-      }
-
-      .daysnav {
-        position: static;
-        display: flex;
-        overflow: auto;
-        padding-bottom: 8px
-      }
-
-      .daysnav a {
-        white-space: nowrap;
-        border: 1px solid var(--line);
-        flex-shrink: 0
-      }
-
-      .daysnav small {
-        display: none
-      }
-
-      .budgetgrid,
-      .checkgrid,
-      .guidegrid {
-        grid-template-columns: 1fr
-      }
-
-      .staygrid {
-        grid-template-columns: 1fr
-      }
-
-      .route {
-        grid-template-columns: 1fr;
-        padding: 18px;
-        gap: 8px
-      }
-
-      .route .arrow {
-        display: none
-      }
-
-      .route strong {
-        font-size: 15px
-      }
-
-      .route small {
-        font-size: 10px
-      }
-
-      .nav {
-        padding: 12px 18px
-      }
-
-      .navlinks {
-        gap: 13px
-      }
-
-      .navlinks a {
-        display: none
-      }
-
-      .wrap {
-        padding: 0 18px
-      }
-
-      .daytop {
-        padding: 18px
-      }
-
-      .timeline {
-        padding: 5px 18px
-      }
-
-      .stop {
-        grid-template-columns: 78px 1fr;
-        gap: 10px
-      }
-
-      .note {
-        margin: 0 18px 18px
-      }
-
-      .dayfoot {
-        padding: 12px 18px
-      }
-
-      .sectionhead {
-        align-items: start
-      }
-
-      h2 {
-        font-size: 22px
-      }
-    }
-
-    @media print {
-      body {
-        background: #fff;
-        font-size: 12px
-      }
-
-      header,
-      .daysnav,
-      .noprint,
-      .art {
-        display: none !important
-      }
-
-      .wrap {
-        max-width: none;
-        padding: 0
-      }
-
-      .hero {
-        display: block;
-        padding: 12px 0
-      }
-
-      .hero h1 {
-        font-size: 30px
-      }
-
-      .stats {
-        margin-bottom: 18px
-      }
-
-      .layout,
-      .budgetgrid {
-        display: block
-      }
-
-      .day {
-        break-inside: avoid
-      }
-
-      .daytop {
-        padding: 12px
-      }
-
-      .timeline {
-        padding: 0 12px
-      }
-
-      .stop {
-        padding: 8px 0
-      }
-
-      .sectionhead {
-        margin: 20px 0 10px
-      }
-
-      .panel {
-        margin-bottom: 12px
-      }
-
-      .printonly {
-        display: block
-      }
-
-      a {
-        text-decoration: none
-      }
-
-      .total {
-        font-size: 30px
-      }
-    }
-  </style>
-  <style>
-    .spot-stack {
-      display: grid;
-      gap: 18px
-    }
-
-    .spot-stack .panel {
-      padding: 22px 24px
-    }
-
-    .spot-stack h3 {
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px
-    }
-
-    .spot-stack h3 small {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted)
+    .nowrap {
+      white-space: nowrap !important
     }
 
     .spot-table-wrap {
@@ -870,14 +275,14 @@
 
     .tabbar {
       position: sticky;
-      top: 58px;
+      top: 52px;
       z-index: 9;
       background: rgba(247, 244, 237, .96);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       padding: 12px 0;
-      margin: 26px 0 6px;
+      margin: 24px 0 6px;
       display: flex;
       gap: 10px;
       overflow-x: auto;
@@ -917,21 +322,14 @@
     }
 
     .tab-panel .sectionhead:first-child {
-      margin-top: 24px
-    }
-
-    .head-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px
+      margin-top: 20px
     }
 
     .custom-days-bar {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin: 0 0 20px
+      margin: 0 0 18px
     }
 
     .custom-day-btn {
@@ -963,13 +361,7 @@
       color: var(--green)
     }
 
-    .custom-day-btn.pending {
-      opacity: .62;
-      background: #f3f1e7
-    }
-
     .custom-day-btn.active {
-      opacity: 1;
       background: var(--green);
       color: #fff;
       border-color: var(--green)
@@ -1001,20 +393,14 @@
       letter-spacing: 2px;
       color: var(--orange);
       font-weight: 700;
-      margin: 0 0 10px
+      margin: 0 0 8px
     }
 
-    .custom-empty {
-      padding: 36px 24px;
-      text-align: center;
-      color: var(--muted)
-    }
-
-    .custom-empty strong {
-      display: block;
-      color: var(--ink);
-      font-size: 17px;
-      margin-bottom: 6px
+    .daynum {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--orange);
+      font-weight: 700
     }
 
     .day-details {
@@ -1044,17 +430,9 @@
       background: #f6f3ea
     }
 
-    .day-summary-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-left: auto
-    }
-
     .day-toggle-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
       background: #efede3;
       color: var(--green);
       border: 1px solid var(--line);
@@ -1062,7 +440,8 @@
       padding: 6px 14px;
       font-size: 12.5px;
       font-weight: 700;
-      white-space: nowrap
+      white-space: nowrap;
+      margin-left: auto
     }
 
     .day-details[open] .day-toggle-pill {
@@ -1088,24 +467,164 @@
       border-top: 1px solid var(--line)
     }
 
+    .timeline {
+      margin-top: 6px
+    }
+
+    .stop {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--line)
+    }
+
+    .stop:last-child {
+      border-bottom: 0
+    }
+
+    .time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap
+    }
+
+    .stop b {
+      display: block;
+      font-size: 14.5px
+    }
+
+    .detail {
+      margin: 4px 0 6px;
+      font-size: 13.5px;
+      color: #364b4a
+    }
+
+    .leg {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--green);
+      background: #ecf0e8;
+      padding: 2px 9px;
+      border-radius: 6px
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f5f1e4;
+      border-left: 3px solid var(--orange);
+      border-radius: 6px;
+      font-size: 13px;
+      color: #414f4c
+    }
+
+    .guidegrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px
+    }
+
+    .badge-warn {
+      display: inline-block;
+      background: #fbefe2;
+      color: var(--orange);
+      border: 1px solid #e7c5a6;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .staygrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px
+    }
+
+    .staygrid p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--muted)
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13.5px;
+      cursor: pointer
+    }
+
+    .check:last-child {
+      border-bottom: 0
+    }
+
+    .check input {
+      margin-top: 4px;
+      accent-color: var(--green)
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 42px;
+      padding: 22px 0 36px;
+      font-size: 12.5px;
+      color: var(--muted)
+    }
+
     :focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 3px
     }
 
     @media(max-width:800px) {
-      .spot-stack .panel {
-        padding: 16px
+      .nav {
+        padding: 12px 16px
+      }
+
+      .wrap {
+        padding: 0 16px
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 0 16px
+      }
+
+      .guidegrid,
+      .staygrid {
+        grid-template-columns: 1fr
+      }
+
+      .stop {
+        grid-template-columns: 1fr;
+        gap: 4px
       }
 
       .tabbar {
-        top: 53px;
+        top: 49px;
         padding: 10px 0
       }
 
       .tab-btn {
         padding: 7px 14px;
         font-size: 13px
+      }
+
+      .panel,
+      .day-summary {
+        padding: 16px
+      }
+
+      .day-body {
+        padding: 0 16px 16px
       }
 
       .custom-days-bar {
@@ -1124,39 +643,32 @@
         padding: 7px 12px
       }
     }
-
-    @media print {
-      .tabbar,
-      .custom-days-bar {
-        display: none !important
-      }
-
-      .tab-panel,
-      .tab-panel[hidden] {
-        display: block !important
-      }
-    }
   </style>
 </head>
 
 <body>
   <header>
     <div class="nav">
-      <a class="brand" href="index.html" style="text-decoration:none">远行手记 <span style="color:#bc6242">/</span> TÜRKİYE</a>
-      <div class="navlinks"><a href="index.html">旅行清单</a><a href="#summary">简略总览</a><a href="#custom" data-tab-link="custom">当日计划</a><a href="#guides" data-tab-link="guides">交通与避坑</a><a href="#attractions" data-tab-link="attractions">核心地点</a><a href="#budget" data-tab-link="budget">费用预算</a><a href="#stay" data-tab-link="stay">住宿与行前</a><button
-          class="button" onclick="window.print()">打印 / 存为 PDF</button></div>
+      <a class="brand" href="index.html">远行手记 <span style="color:#bc6242">/</span> TÜRKİYE</a>
+      <div class="navlinks"><a href="index.html">旅行清单</a></div>
     </div>
   </header>
+
   <main class="wrap">
     <section class="hero">
       <div>
         <div class="eyebrow">TÜRKİYE · 2026 免签版</div>
-        <h1>从博斯普鲁斯，<br>到<span>卡帕与爱琴海。</span></h1>
-        <p class="intro" id="heroIntro">2号 07:00 落地伊斯坦布尔走老城顺时针闭环，3号晚飞伊兹密尔连住两晚轻装玩阿拉恰特与切什梅，5号转飞卡帕连住三晚保三次清晨老爷车追热气球，8号 14:00 落地返伊斯坦布尔，9号全天慢逛后 23:00 满载回国。</p>
-        <div class="tags"><span class="tag">2号 07:00 — 9号 23:00</span><span class="tag">2 人 · 8 天 7 晚</span><span class="tag">1 + 2 + 3 + 1 晚（定版）</span><span class="tag">老爷车追热气球 + 爱琴海</span></div>
+        <h1>从博斯普鲁斯，<br>到<span>爱琴海与卡帕。</span></h1>
+        <p class="intro">2号 07:00 落地伊斯坦布尔走老城顺时针闭环，3号晚飞伊兹密尔连住两晚轻装玩阿拉恰特与切什梅，5号转飞卡帕连住三晚保三次清晨老爷车追热气球，8号 14:00 落地返伊斯坦布尔，9号全天慢逛后 23:00 满载回国。</p>
+        <div class="tags">
+          <span class="tag">2号 07:00 — 9号 23:00</span>
+          <span class="tag">2 人 · 8 天 7 晚</span>
+          <span class="tag">1 + 2 + 3 + 1 晚（定版）</span>
+          <span class="tag">老爷车追热气球 + 爱琴海</span>
+        </div>
       </div>
-      <div class="art" aria-label="卡帕多奇亚热气球与山谷插画" role="img"><svg viewBox="0 0 460 300"
-          xmlns="http://www.w3.org/2000/svg">
+      <div class="art" aria-label="卡帕多奇亚热气球与山谷插画" role="img">
+        <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
           <rect width="460" height="300" fill="#dedfcf" />
           <circle cx="335" cy="73" r="37" fill="#eeb985" />
           <path d="M0 205L58 132 114 211 166 152 225 212 280 130 347 210 401 145 460 203V300H0Z" fill="#b5b8a0" />
@@ -1174,32 +686,24 @@
             <path d="M-8 64L-5 75H5L8 64" fill="none" stroke="#4c5c4e" />
             <rect x="-5" y="75" width="10" height="8" fill="#5d5946" />
           </g>
-        </svg><span class="caption">ISTANBUL / CAPPADOCIA / İZMİR · ALAÇATI</span></div>
+        </svg>
+        <span class="caption">ISTANBUL / İZMİR · ALAÇATI / CAPPADOCIA</span>
+      </div>
     </section>
-    <section class="stats">
-      <div class="stat"><small>建议两人地面预算</small><strong id="heroTotal">¥23,150</strong></div>
-      <div class="stat"><small>旅行节奏</small><strong id="heroRhythm">1+2+3+1</strong><em>晚</em></div>
-      <div class="stat"><small>追气球候补窗口</small><strong>3</strong><em>个早晨</em></div>
-      <div class="stat"><small>计价口径</small><strong>人民币</strong><em>两人合计</em></div>
-    </section>
-    <div class="route" id="routeStrip">
-      <div><small>2号 · 1 晚</small><strong>伊斯坦布尔 · 老城</strong></div><span class="arrow">→</span>
-      <div><small>3–5号 · 2 晚</small><strong>伊兹密尔 · 切什梅 · 阿拉恰特</strong></div><span class="arrow">→</span>
-      <div><small>5–8号 · 3 晚</small><strong>卡帕多奇亚 · 格雷梅</strong></div><span class="arrow">→</span>
-      <div><small>8–9号 · 1 晚</small><strong>伊斯坦布尔 · Sirkeci</strong></div>
-    </div>
-    <p class="notice">阅读说明：所有时间均为土耳其当地时间（比北京时间晚 5 小时）。自 2026 年 1 月 2 日起中国普通护照享受旅游免签（180 天累计 ≤90 天），无需再办 e-Visa，备好往返英文机票单和全程酒店预订单即可。住宿为一间含早双人房估算，国际往返机票与购物不计入本表；各类里拉及欧元门票请以出行当月官网实时报价为准。</p>
+
+    <p class="notice">所有时间均为土耳其当地时间（比北京时间晚 5 小时）；2026 年中国普通护照免签（备好返程机票单与全程酒店英文预订单），票价以出行当月实时报价为准。</p>
+
     <section id="summary">
-      <div class="sectionhead" style="flex-wrap:wrap">
+      <div class="sectionhead">
         <div>
           <div class="eyebrow">AT A GLANCE · 8天7晚速览</div>
           <h2>简略版行程一览</h2>
-          <p class="sub">已定版：伊斯坦布尔(1晚) → 伊兹密尔(2晚) → 卡帕多奇亚(3晚) → 伊斯坦布尔(1晚)，点击任意一天直接跳转下方「当日计划」对应详情。</p>
+          <p class="sub">点击任意一天直接跳转下方「当日计划」对应详情。</p>
         </div>
       </div>
-      <div class="panel" style="padding:18px 22px">
+      <div class="panel" style="padding:16px 20px">
         <div class="spot-table-wrap">
-          <table class="guide-table">
+          <table>
             <thead>
               <tr>
                 <th class="nowrap">日期</th>
@@ -1215,247 +719,232 @@
       </div>
     </section>
 
-    <div class="tabbar noprint" id="mainTabs" role="tablist" aria-label="详细攻略分段切换">
+    <div class="tabbar" id="mainTabs" role="tablist" aria-label="攻略分段切换">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="custom">当日计划</button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guides">交通与避坑</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="attractions">核心地点速查</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="budget">费用预算账本</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stay">住宿与行前清单</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="costs">门票与交通参考</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stay">住宿与清单</button>
     </div>
 
     <div class="tab-panel" role="tabpanel" data-panel="custom">
-    <section id="custom">
-      <div class="sectionhead" style="flex-wrap:wrap">
-        <div>
-          <div class="eyebrow">DAILY EXECUTION</div>
-          <h2>当日计划</h2>
-          <p class="sub">与上方简略总览严格一一对应；上方简略表 5 秒看动线，需要细化攻略时点开下方详细版。</p>
+      <section id="custom">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">DAILY EXECUTION</div>
+            <h2>当日计划</h2>
+            <p class="sub">先看上方简略表，需要细化攻略时点开下方详细版。</p>
+          </div>
         </div>
-      </div>
-      <div class="custom-days-bar noprint" id="customDayBar" role="tablist" aria-label="每日计划切换"></div>
-      <div id="customDayContent"></div>
-    </section>
+        <div class="custom-days-bar" id="customDayBar" role="tablist" aria-label="每日计划切换"></div>
+        <div id="customDayContent"></div>
+      </section>
     </div>
+
     <div class="tab-panel" role="tabpanel" data-panel="guides" hidden>
-    <section id="guides">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">PLAYBOOK &amp; CHEATSHEET</div>
-          <h2>关键交通、闭馆对调、通票算账与退税防坑。</h2>
-          <p class="sub">把最容易踩雷的伊兹密尔大巴、内陆航班、闭馆日与 IST 机场退税浓缩成四张随查卡片。</p>
+      <section id="guides">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">PLAYBOOK &amp; CHEATSHEET</div>
+            <h2>关键交通、闭馆对调与退税防坑</h2>
+          </div>
         </div>
-      </div>
-      <div class="guidegrid">
-        <div class="panel">
-          <span class="badge-warn" id="flightBadge">定版路线：先伊兹密尔后卡帕（1+2+3+1）</span>
-          <h3>三段内陆机票黄金窗口</h3>
-          <ul id="flightList"></ul>
-        </div>
-        <div class="panel">
-          <span class="badge-warn">破解 Google Maps 4 小时假路线</span>
-          <h3>伊兹密尔 ⇄ 阿拉恰特 / 切什梅 &amp; İZBAN</h3>
-          <table class="guide-table">
-            <thead><tr><th>路线</th><th>正确丝滑走法</th><th>耗时 / 费用</th></tr></thead>
-            <tbody>
-              <tr><td><strong>4号去程</strong><br>酒店 → 阿拉恰特</td><td>伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）步行 5–7m 至 <code>Halkapınar</code> 乘 M1 到终点 <code>Fahrettin Altay</code> → 步行 2 分钟换 <code>Çeşme Seyahat</code> 直达大巴（买票顺嘴问清当晚切什梅末班时间）</td><td><strong>45–60 分钟</strong><br>240–360 TL</td></tr>
-              <tr><td><strong>4号岛内</strong><br>阿拉恰特 → 伊利卡 → 切什梅</td><td>路边挥手拦 <code>Çeşme - Ilıca - Alaçatı</code> 绿松石色 <code>Dolmuş</code> 小巴，上车报 <code>Ilıca Plaj</code> / <code>Çeşme Merkez</code></td><td><strong>5–15 分钟</strong><br>约 30–60 TL <strong>(备现金)</strong></td></tr>
-              <tr><td><strong>4号返程</strong><br>切什梅 → 酒店</td><td>去始发站 <code>Çeşme Otogar</code> 乘 <code>Çeşme Seyahat</code> 回 <code>Fahrettin Altay</code> 换 M1 至 <code>Halkapınar</code> 步行回酒店</td><td><strong>70–75 分钟</strong><br>240–360 TL</td></tr>
-              <tr><td><strong>机场往返</strong><br>ADB ⇄ 酒店</td><td>机场连廊直通 <code>İZBAN</code> 直达 <code>Halkapınar</code> 站（步行 5–7m 即到伊兹密尔博蒙蒂希尔顿嘉悦里酒店，免换乘！İzmirim Kart 空卡 200 TL + 单程 35 TL）。<strong>出站必刷橙色退费机 <code>Para İade</code>！</strong></td><td><strong>25–30 分钟</strong></td></tr>
-            </tbody>
-          </table>
-          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px">
-            <strong>三城坐船灵感（按需自选）：</strong>
-            <ul style="margin:6px 0 0">
-              <li><strong>伊斯坦布尔</strong>：① 市政跨欧亚渡轮 <code>Karaköy/Eminönü ⇄ Kadıköy</code>（65.21 TL，25m 喂海鸥）；② 博斯普鲁斯海峡游船（1.5–2.5h，大船 ~€10–15 / 日落游艇 ~€25–50）。</li>
-              <li><strong>伊兹密尔</strong>：<code>İZDENİZ</code> 海湾公共渡轮 <code>Konak ⇄ Karşıyaka / Bostanlı</code>（刷公交卡 <strong>35 TL</strong>，15–20m，Bostanlı 下船即网红日落台阶）。</li>
-              <li><strong>切什梅</strong>：爱琴海跳岛游船 <code>Tekne Turu</code>（仅限 <strong>5月中–10月初暖季</strong>，10:30–17:30 约 €20–35 含简餐，会占满一整天需单独安排）。</li>
+        <div class="guidegrid">
+          <div class="panel">
+            <span class="badge-warn">定版路线：先伊兹密尔后卡帕（1+2+3+1）</span>
+            <h3>三段内陆机票黄金窗口</h3>
+            <ul id="flightList"></ul>
+          </div>
+          <div class="panel">
+            <span class="badge-warn">破解 Google Maps 4 小时假路线</span>
+            <h3>伊兹密尔 ⇄ 阿拉恰特 / 切什梅 &amp; İZBAN</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>路线</th>
+                  <th>正确丝滑走法</th>
+                  <th>耗时 / 费用</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>4号去程</strong><br>酒店 → 阿拉恰特</td>
+                  <td>伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）步行 5–7m 至 <code>Halkapınar</code> 乘 M1 到终点 <code>Fahrettin Altay</code> → 步行 2m 换 <code>Çeşme Seyahat</code> 直达大巴（顺嘴问清当晚末班）</td>
+                  <td class="nowrap"><strong>45–60 分钟</strong><br>240–360 TL</td>
+                </tr>
+                <tr>
+                  <td><strong>4号岛内</strong><br>阿拉恰特 → 伊利卡 → 切什梅</td>
+                  <td>路边挥手拦 <code>Çeşme - Ilıca - Alaçatı</code> 绿松石色 <code>Dolmuş</code> 小巴，上车报 <code>Ilıca Plaj</code> / <code>Çeşme Merkez</code></td>
+                  <td class="nowrap"><strong>5–15 分钟</strong><br>30–60 TL <strong>(现金)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>4号返程</strong><br>切什梅 → 酒店</td>
+                  <td>去始发站 <code>Çeşme Otogar</code> 乘 <code>Çeşme Seyahat</code> 回 <code>Fahrettin Altay</code> 换 M1 至 <code>Halkapınar</code> 步行回酒店</td>
+                  <td class="nowrap"><strong>70–75 分钟</strong><br>240–360 TL</td>
+                </tr>
+                <tr>
+                  <td><strong>机场往返</strong><br>ADB ⇄ 酒店</td>
+                  <td>机场连廊直通 <code>İZBAN</code> 直达 <code>Halkapınar</code> 站（步行 5–7m 即到酒店，免换乘！）。<strong>出站必刷橙色退费机 <code>Para İade</code>！</strong></td>
+                  <td class="nowrap"><strong>25–30 分钟</strong><br>单程 35 TL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <span class="badge-warn">星期几冲突 + 通票算账</span>
+            <h3>闭馆日一键对调 &amp; 博物馆通票</h3>
+            <ul>
+              <li><strong>托普卡帕宫（周二闭）</strong>：2号主角景点；若 2 号恰逢周二，可挪到 3号 或 9号 上午。</li>
+              <li><strong>蓝色清真寺（周五 14:30 前闭）</strong>：若 2 号是周五，挪到 16:00 后补看。</li>
+              <li><strong>多尔玛巴赫切宫（周一闭）</strong>：若 9 号是周一，上午直接切 <strong>巴拉特彩色老街 + 苏莱曼尼耶清真寺</strong>。</li>
+              <li><strong>伊兹密尔韩屋 <code>Kızlarağası Hanı</code>（周日多关）</strong>：若 5 号为周日，上午改逛历史电梯或以弗所古城。</li>
+              <li><strong>阿拉恰特大集市（仅周六）</strong>：若 4 号恰逢周六，上午顺路逛手工皂与农夫集市。</li>
+              <li><strong>博物馆通票别买！</strong>伊斯坦布尔 5 日通票 <strong>€105 不含圣索菲亚、地下水宫、多尔玛巴赫切宫</strong>，单买更省钱。</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <span class="badge-warn">9号回国退税 + 六大红线 + 土语急救</span>
+            <h3>IST 机场退税流程与防坑速查</h3>
+            <ol>
+              <li><strong>退税品放【托运行李】（先盖章再托运！）</strong>：值机声明 <code>"Tax Free, keep luggage"</code> 别让箱子走 → 安检前出发层海关盖章：<strong>土航（TK）G3/G4/G5</strong>，<strong>其他航司 K25/K26/K27</strong> → 当场托运。</li>
+              <li><strong>退税品放【手提包】（先过边检再盖章！）</strong>：过完护照边检（Passport Control）立刻看<strong>右手边角落</strong>海关点盖章。</li>
+              <li><strong>领钱</strong>：免税区中央问讯台后方左右两侧 <strong>Global Exchange</strong> 领现金或退卡；<strong>22:00 前走到登机口</strong>。</li>
+            </ol>
+            <ul>
+              <li><strong>防坑红线</strong>：无视掉鞋刷擦鞋匠；拒绝陌生人酒吧搭讪；打车只用 <code>Uber / BiTaksi</code>；ATM/POS 遇到汇率转换<strong>永远选 TRY（Without Conversion）</strong>；餐厅未点先上面包冷盘先问 <code>Free or paid?</code>；阿拉恰特石板路<strong>禁穿高跟鞋</strong>。</li>
+              <li><strong>随身土语</strong>：<code>Merhaba</code>(你好) · <code>Ne kadar?</code>(多少钱) · <code>Kredi kartı geçer mi?</code>(能刷卡吗) · <code>Para İade</code>(退费机) · <code>Ilıca Plaj</code>(伊利卡海滩) · <code>Çeşme Merkez</code>(切什梅中心) · <code>Hesap lütfen</code>(结账)。</li>
             </ul>
           </div>
         </div>
-        <div class="panel">
-          <span class="badge-warn">星期几冲突 + 通票省钱实锤</span>
-          <h3>闭馆日一键对调 &amp; 博物馆通票算账</h3>
-          <ul>
-            <li><strong>托普卡帕宫（周二闭）</strong>：2号主角景点；若 2 号恰逢周二，可挪到 3号 或 9号 上午。</li>
-            <li><strong>蓝色清真寺（周五 14:30 前闭）</strong>：若 2 号是周五，上午先逛圣索菲亚+水宫，15:00 后再进清真寺。</li>
-            <li><strong>大巴扎（周日闭）</strong>：若 2 号是周日，改逛全年无休的香料市场，伴手礼统一留到 9 号。</li>
-            <li><strong>多尔玛巴赫切宫（周一闭）</strong>：若 9 号是周一，9号上午直接切换 <strong>巴拉特彩色街区 Balat + 苏莱曼尼耶清真寺</strong>。</li>
-            <li><strong>伊兹密尔韩屋 <code>Kızlarağası Hanı</code>（周日多关）</strong>：若 5 号为周日，上午可去历史电梯或全天换以弗所古城。</li>
-            <li><strong>阿拉恰特大集市（仅周六）</strong>：若 4 号恰逢周六，上午顺便逛手工皂与农夫集市！</li>
-            <li><strong>通票算账结论：千万别买！</strong>伊斯坦布尔 5 日通票 <strong>€105 不含圣索菲亚（€25）、地下水宫（~€32–35）、多尔玛巴赫切宫（€38–56）</strong>，单买反而省一大截！</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <span class="badge-warn">9号回国退税 + 六大红线 + 土语急救</span>
-          <h3>IST 机场退税流程与防坑速查</h3>
-          <ol>
-            <li><strong>退税物品放【托运行李】（先盖章再托运！）</strong>：值机拿登机牌和行李条时声明 <code>"Tax Free, keep luggage"</code> 别让箱子走 → 去安检前出发层海关盖章：<strong>土航（TK）G3/G4/G5</strong>，<strong>其他航司 K25/K26/K27</strong> → 当场托运。</li>
-            <li><strong>退税物品放【手提包】（先过边检再盖章！）</strong>：过完护照边检（Passport Control）立刻看<strong>右手边角落</strong>海关点盖章。</li>
-            <li><strong>领钱</strong>：免税区中央问讯台后方左右两侧 <strong>Global Exchange</strong> 领欧元/美元现金或退卡；<strong>22:00 前务必走到登机口</strong>。</li>
-          </ol>
-          <ul>
-            <li><strong>防坑红线</strong>：无视掉鞋刷擦鞋匠；拒绝陌生男子酒吧搭讪；打车只用 <code>Uber / BiTaksi</code>；ATM/POS 遇到汇率转换<strong>永远选 TRY（Without Conversion）</strong>；餐厅未点先上的面包冷盘先问 <code>Free or paid?</code>；阿拉恰特石板路<strong>禁穿高跟鞋</strong>。</li>
-            <li><strong>随身土语</strong>：<code>Merhaba</code>(你好) · <code>Ne kadar?</code>(多少钱) · <code>Kredi kartı geçer mi?</code>(能刷卡吗) · <code>Para İade</code>(退费机) · <code>Ilıca Plaj</code>(伊利卡海滩) · <code>Çeşme Merkez</code>(切什梅中心) · <code>Hesap lütfen</code>(结账)。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      </section>
     </div>
-    <div class="tab-panel" role="tabpanel" data-panel="budget" hidden>
-    <section id="budget">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">TRAVEL BUDGET</div>
-          <h2>两个人的地面旅行账本</h2>
-          <p class="sub">与逐日费用核对一致；右侧可切换热气球和首日接机，不含国际机票与购物。</p>
+
+    <div class="tab-panel" role="tabpanel" data-panel="costs" hidden>
+      <section id="costs">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">TICKETS &amp; TRANSPORT</div>
+            <h2>门票、包车、坐船与交通参考</h2>
+            <p class="sub">仅记录后续可能用到的门票、车子、坐船和公共交通单价参考（不含吃住与机票），实际以现场为准。</p>
+          </div>
         </div>
-      </div>
-      <div class="budgetgrid">
-        <div class="panel">
-          <table>
-            <thead>
-              <tr>
-                <th>费用项目 / 计算方式</th>
-                <th>两人预算</th>
-              </tr>
-            </thead>
-            <tbody id="budgetRows"></tbody>
-            <tfoot>
-              <tr>
-                <td>基础费用</td>
-                <td id="baseTotal"></td>
-              </tr>
-              <tr>
-                <td>备用金</td>
-                <td>¥2,000</td>
-              </tr>
-            </tfoot>
-          </table>
+        <div class="guidegrid">
+          <div class="panel">
+            <span class="badge-warn">景点门票（单人）</span>
+            <h3>伊斯坦布尔 / 卡帕 / 切什梅门票</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>景点</th>
+                  <th class="nowrap">参考票价</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>托普卡帕宫</strong>（2号）</td><td class="nowrap">€49–54 / 人</td><td>含后宫联票；25岁以下 ISIC 学生票 <strong>400 TL</strong>（周二闭）</td></tr>
+                <tr><td><strong>地下水宫</strong>（2号夜场备选）</td><td class="nowrap">日 ~1,950 TL<br>夜 ~3,000 TL</td><td>通票不可用；夜场常规约 19:30–22:00</td></tr>
+                <tr><td><strong>蓝色 / 苏莱曼尼耶清真寺</strong></td><td class="nowrap">免费</td><td>圣索菲亚外围打卡免费（入内 €25）</td></tr>
+                <tr><td><strong>加拉塔石塔</strong>（3号）</td><td class="nowrap">塔下免费<br>登塔 €30</td><td>按需登塔</td></tr>
+                <tr><td><strong>切什梅城堡</strong>（4号）</td><td class="nowrap">€6 / 人</td><td>游艇码头与伊利卡海滩均免费</td></tr>
+                <tr><td><strong>格雷梅露天博物馆</strong>（6号）</td><td class="nowrap">€20 / 人</td><td>黑暗教堂另加 €6–7</td></tr>
+                <tr><td><strong>帕夏贝 &amp; Zelve</strong>（6号）</td><td class="nowrap">€12 / 人</td><td>联票</td></tr>
+                <tr><td><strong>地下城</strong>（7号可选）</td><td class="nowrap">€13 / 人</td><td>代林库尤 / 凯马克勒二选一</td></tr>
+                <tr><td><strong>多尔玛巴赫切宫</strong>（9号）</td><td class="nowrap">€38–56 / 人</td><td>周一闭馆；选巴拉特老街则免费</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <span class="badge-warn">车子（包车 / 接送 / 老爷车 / ATV）</span>
+            <h3>专车、老爷车与越野体验</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>项目</th>
+                  <th class="nowrap">参考费用</th>
+                  <th>说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>IST 机场接送专车</strong></td><td class="nowrap">¥250–300 / 车</td><td>2号/8号/9号按需预约，省搬箱换乘</td></tr>
+                <tr><td><strong>卡帕接送机拼车</strong></td><td class="nowrap">€10–15 / 人</td><td>NAV 35m / ASR 70m（专车约 €60–90/车）</td></tr>
+                <tr><td><strong>老爷车追热气球</strong>（6号）</td><td class="nowrap">€80–120 / 车</td><td>约 ¥650–950，2小时含接送（不含专业跟拍）</td></tr>
+                <tr><td><strong>卡帕北线/红线包车</strong>（6号）</td><td class="nowrap">€80–120 / 车</td><td>私人包车 5–6 小时，躺平不赶集</td></tr>
+                <tr><td><strong>卡帕日落 ATV 越野</strong>（7号）</td><td class="nowrap">€25–35 / 辆</td><td>2 小时含酒店接送</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <span class="badge-warn">坐船与渡轮</span>
+            <h3>三城坐船价格参考</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>路线 / 船种</th>
+                  <th class="nowrap">参考票价</th>
+                  <th>时长与亮点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>伊斯坦布尔跨欧亚渡轮</strong><br><code>Eminönü ⇄ Kadıköy</code></td><td class="nowrap">65.21 TL / 人</td><td>25m，刷公交卡，二楼船尾喂海鸥看日落（8号晚）</td></tr>
+                <tr><td><strong>博斯普鲁斯海峡游船</strong></td><td class="nowrap">大船 €10–15<br>游艇 €25–50</td><td>1.5–2.5h，看两岸皇宫与跨海大桥夜景（8号晚可选）</td></tr>
+                <tr><td><strong>伊兹密尔海湾渡轮</strong><br><code>İZDENİZ</code></td><td class="nowrap">35 TL / 人</td><td>15–20m，刷 İzmirim Kart 去 Bostanlı 日落台阶（5号可选）</td></tr>
+                <tr><td><strong>切什梅跳岛船</strong><br><code>Tekne Turu</code></td><td class="nowrap">€20–35 / 人</td><td>仅 5月中–10月初暖季，10:30–17:30 含简餐（占整天）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <span class="badge-warn">市内与城际公交</span>
+            <h3>交通卡、地铁、大巴与小巴</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>交通方式</th>
+                  <th class="nowrap">参考费用</th>
+                  <th>使用要点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Istanbulkart 公交卡</strong></td><td class="nowrap">空卡 165 TL</td><td>两人可共用；地铁/电车单次 46.20 TL，M11 机场线 &lt;50 TL</td></tr>
+                <tr><td><strong>Havaist 机场大巴</strong></td><td class="nowrap">470 TL / 人</td><td>HVL-13 直达 Eminönü / HVL-9 直达 Taksim</td></tr>
+                <tr><td><strong>İzmirim Kart 公交卡</strong></td><td class="nowrap">空卡 200 TL</td><td>İZBAN 机场线与 M1 地铁单程 35 TL（出 İZBAN 刷退费机）</td></tr>
+                <tr><td><strong>Çeşme Seyahat 大巴</strong></td><td class="nowrap">240–360 TL</td><td>单程每人；Fahrettin Altay ⇄ 阿拉恰特 / 切什梅</td></tr>
+                <tr><td><strong>切什梅 Dolmuş 小巴</strong></td><td class="nowrap">30–60 TL</td><td>单程每人；阿拉恰特 ⇄ 伊利卡 ⇄ 切什梅，<strong>备里拉零钱现金</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="panel">
-          <h3>按你们的选择计算</h3><label class="toggle"><input id="balloon" type="checkbox" checked><span>包含一次老爷车追热气球<small id="balloonHint">两人一车
-                ¥800，含酒店接送；首追 6号，7/8号候补（不含跟拍）。</small></span></label><label class="toggle"><input id="arrival" type="checkbox"
-              checked><span>包含 2号 机场 → 酒店接送<small>两人一车 ¥300；坐 M11/Havaist 可取消或微调。</small></span></label>
-          <div class="total" id="grandTotal"></div>
-          <div class="totalinfo">两人建议准备 · 含 ¥2,000 备用金（人均约 ¥1.16w）</div>
-          <div class="bar"><span style="background:#214c43;width:24.7%"></span><span
-              style="background:#799284;width:29.8%"></span><span style="background:#bc6242;width:26.5%"></span><span
-              style="background:#d9b588;width:19%"></span></div>
-          <div class="legend"><span><i style="background:#214c43"></i>住宿</span><span><i
-                style="background:#799284"></i>交通与航班</span><span><i style="background:#bc6242"></i>门票与热气球</span><span><i
-                style="background:#d9b588"></i>餐饮与其他</span></div>
-          <p class="sub" id="budgetNote" style="margin-top:20px">定版 7 晚按「埃尔博伊酒店 1晚 + 伊兹密尔博蒙蒂希尔顿嘉悦里酒店 2晚 + 格迪克洞穴酒店 3晚 + 伊斯坦布尔东方银行傲途格精选酒店 1晚」参考估算，实际房费以已预订订单为准。</p>
-        </div>
-      </div>
-    </section>
+      </section>
     </div>
+
     <div class="tab-panel" role="tabpanel" data-panel="stay" hidden>
-    <section id="stay">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">WHERE TO STAY</div>
-          <h2>四段落脚，不带大箱子奔波爱琴海。</h2>
+      <section id="stay">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">WHERE TO STAY</div>
+            <h2>已定四段住宿</h2>
+          </div>
         </div>
-      </div>
-      <div class="staygrid" id="stayGrid"></div>
-    </section>
-    <section>
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">BEFORE YOU GO</div>
-          <h2>出发前，先落实这些。</h2>
+        <div class="staygrid" id="stayGrid"></div>
+      </section>
+      <section>
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">BEFORE YOU GO</div>
+            <h2>出发前核对清单</h2>
+          </div>
         </div>
-      </div>
-      <div class="checkgrid">
         <div class="panel">
-          <h3>预订清单</h3>
           <div id="checks"></div>
-          <p class="sub">勾选仅保存在当前浏览器，本页不会产生任何预订。</p>
+          <p class="sub" style="margin-top:10px">勾选仅保存在当前浏览器本地。</p>
         </div>
-        <div class="panel">
-          <h3>行前与交通备忘</h3>
-          <p class="sub">① 2026 免签：中国普通护照免签入境（180 天内 ≤90 天），无需花钱办 e-Visa，打印英文往返机票和 7 晚酒店单备查。</p>
-          <p class="sub">② 老爷车追热气球：5–7 号入住格迪克洞穴酒店（Gedik Cave Hotel）锁定 6/7/8 号三次清晨窗口（须等民航局放飞绿灯），预订可顺延/退订的车行；凌晨敞篷穿厚防风外套。</p>
-          <p class="sub">③ 第 2 段互飞：5 号 <code>ADB → ASR</code> 直飞多在早/晚，若当天无合适直飞可买中午 <code>TK</code> 经 IST 行李直挂联程飞 <code>NAV</code>。</p>
-          <p class="sub">④ 伊兹密尔交通：入住伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）步行 5–7 分钟即到 <code>Halkapınar</code>（İZBAN+M1 枢纽）；4 号坐 M1 到 <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code> 去阿拉恰特。</p>
-          <p class="sub">⑤ 9 号返程：从伊斯坦布尔东方银行傲途格精选酒店（Orientbank Hotel Istanbul, Autograph Collection）出发，23:00 飞机最迟 17:45 走 <code>T1+M2+M11</code> 地铁零堵车（或 17:15 专车/HVL-13），19:30 到 IST 分流办退税。</p>
-        </div>
-      </div>
-    </section>
+      </section>
     </div>
-    <div class="tab-panel" role="tabpanel" data-panel="attractions" hidden>
-    <section id="attractions">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">ESSENTIAL SPOTS · 3 REGIONS</div>
-          <h2>本次行程核心地点速查</h2>
-          <p class="sub">只留这 8 天真正要去的 3 大片区精华，一眼看清门票、闭馆与实操要点。</p>
-        </div>
-      </div>
-      <div class="spot-stack">
-        <div class="panel">
-          <h3>伊斯坦布尔 <small>2号 · 3号 · 8号 · 9号</small></h3>
-          <div class="spot-table-wrap">
-            <table class="guide-table">
-              <thead><tr><th>核心地点</th><th>门票 / 费用</th><th>最关键实操与避坑</th><th>日期</th></tr></thead>
-              <tbody>
-                <tr><td><strong>蓝色清真寺</strong></td><td>免费</td><td>避开礼拜（每日5次各闭60–90m）；<strong>周五 14:30 后开放</strong>；备头巾与过膝下装</td><td>2号</td></tr>
-                <tr><td><strong>圣索菲亚大教堂</strong></td><td>外围免费（入内 €25）</td><td>近期内外维修有脚手架，2号采取广场外围免费拍外观与双清真寺同框（省 €25）</td><td>2号</td></tr>
-                <tr><td><strong>地下水宫（夜场备选）</strong></td><td>日场 ~1,950 TL / 夜场 ~3,000 TL</td><td>距埃尔博伊酒店步行 7m，2号白天不强塞，可晚饭后视体力去看夜场灯光倒影与美杜莎底座；通票不可用</td><td>2号晚备选</td></tr>
-                <tr><td><strong>托普卡帕宫</strong></td><td>约 €49–54（ISIC 学生票 400 TL）</td><td><strong>2号主角 · 周二闭馆</strong>；走第二→第三→第四庭院观景台→后宫（约 2.5h）</td><td>2号</td></tr>
-                <tr><td><strong>加拉塔石塔 &amp; 独立大街</strong></td><td>塔下免费 / 登塔 €30</td><td>穿防滑鞋走石板坡；顺路吃 <code>Karaköy Güllüoğlu</code> 蜜饼 + <code>Kızılkayalar</code> 湿汉堡</td><td>3号</td></tr>
-                <tr><td><strong>公共渡轮跨欧亚（Kadıköy）</strong></td><td>65.21 TL（刷公交卡）</td><td>从伊斯坦布尔东方银行傲途格精选酒店（Orientbank Hotel Istanbul, Autograph Collection）步行 5m 至 <code>Eminönü</code> 码头，二楼船尾喂海鸥看日落；亚洲区吃 <code>Çiya Sofrası</code></td><td>8号晚</td></tr>
-                <tr><td><strong>多尔玛巴赫切宫 / 巴拉特</strong></td><td>€38–56 / 免费</td><td>新皇宫<strong>周一闭馆</strong>，遇周一自动切换巴拉特彩色老街 + 苏莱曼尼耶清真寺</td><td>9号</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>伊兹密尔 · 阿拉恰特 · 切什梅 <small>4号 · 5号</small></h3>
-          <div class="spot-table-wrap">
-            <table class="guide-table">
-              <thead><tr><th>核心地点</th><th>门票 / 费用</th><th>最关键实操与避坑</th><th>日期</th></tr></thead>
-              <tbody>
-                <tr><td><strong>阿拉恰特（风车 + Kemalpaşa + Hacımemiş）</strong></td><td>免费</td><td>4 号从伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）步行至 <code>Halkapınar</code> 乘 M1 → <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code>；穿平底鞋；周六有大集市；吃 <code>Kumrucu Şevki</code> &amp; <code>İmren</code></td><td>4号</td></tr>
-                <tr><td><strong>伊利卡海滩（Ilıca Plajı）</strong></td><td>免费公共沙滩</td><td>拦绿松石 <code>Dolmuş</code>（报 <code>Ilıca Plaj</code>，备零钱现金，5–10m），细白玻璃海踩水</td><td>4号</td></tr>
-                <tr><td><strong>切什梅城堡 &amp; 游艇码头</strong></td><td>城堡 €6 / 码头免费</td><td>拦 <code>Dolmuş</code>（报 <code>Çeşme Merkez</code>，10–15m）；登堡看海 + 码头海鲜日落；暖季(5–10月)可另排整天跳岛船 <code>Tekne Turu</code> (€20–35)</td><td>4号</td></tr>
-                <tr><td><strong>科纳克钟楼 &amp; Kemeraltı / 韩屋</strong></td><td>免费</td><td>在 <code>Kızlarağası Hanı</code> 喝热沙煮咖啡（<strong>周日多关门</strong>）</td><td>5号</td></tr>
-                <tr><td><strong>百年历史电梯 &amp; 湾区渡轮</strong></td><td>电梯免费 / 渡轮 35 TL</td><td>T2 电车到 <code>Karataş</code> 免费登顶看海湾；也可刷 35 TL 坐 <code>İZDENİZ</code> 海湾渡轮去 Bostanlı 日落台阶吹风</td><td>5号</td></tr>
-                <tr><td><strong>（可选替换）以弗所古城 + 希林斯</strong></td><td>约 €40</td><td>若 5 号想看古罗马遗迹，从 <code>Halkapınar</code> 乘 <code>İZBAN</code> 去塞尔丘克，傍晚前赶航班</td><td>5号备选</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>卡帕多奇亚 · 格雷梅 <small>6号 · 7号 · 8号</small></h3>
-          <div class="spot-table-wrap">
-            <table class="guide-table">
-              <thead><tr><th>核心地点</th><th>门票 / 费用</th><th>最关键实操与避坑</th><th>日期</th></tr></thead>
-              <tbody>
-                <tr><td><strong>老爷车追热气球</strong></td><td>约 €80–120 / 车（2h）</td><td>入住格迪克洞穴酒店（Gedik Cave Hotel）锁定 6/7/8 号三晨窗口；等放飞绿灯后穿防风外套去爱情谷/玫瑰谷追拍同框（跟拍另计）</td><td>6–8号</td></tr>
-                <tr><td><strong>格雷梅露天博物馆</strong></td><td>€20（黑暗教堂另 €6–7）</td><td>岩窟壁画教堂群核心；建议包车连逛北线，省力不赶集</td><td>6号</td></tr>
-                <tr><td><strong>帕夏贝僧侣谷 &amp; Zelve</strong></td><td>联票 €12</td><td>蘑菇状精灵烟囱石林最密集，拍照出片率极高</td><td>6号</td></tr>
-                <tr><td><strong>乌奇希萨尔城堡 &amp; 情人山</strong></td><td>几欧 / 几十里拉</td><td>乌奇希萨尔看全景 + 情人山观景台坐在地毯上追玫瑰谷日落</td><td>6号</td></tr>
-                <tr><td><strong>地下城（Derinkuyu / Kaymaklı）</strong></td><td>€13（二选一）</td><td>通道窄矮，幽闭恐惧症慎入；也可直接改为小镇地毯店/咖啡馆躺平</td><td>7号</td></tr>
-                <tr><td><strong>日落 ATV 越野车</strong></td><td>约 €25–35 / 辆（2h）</td><td>穿剑谷/红谷/玫瑰谷；<strong>必戴墨镜 + 口罩 + 深色耐脏鞋服防火山灰</strong></td><td>7号</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-    </div>
-    <footer><b>土耳其 8 天 7 晚自由行 · 定版</b><br>行程锚点：2号 07:00 抵达伊斯坦布尔 — 9号 23:00 离境回国。票价依据 2026 公开数据整理，酒店、机票、大巴时刻及汇率均需预订前复核；页面可离线打开，地图与来源链接需要网络。
-      <div class="sources"><a href="https://muze.gen.tr/muze-detay/ayasofya" target="_blank" rel="noopener">圣索菲亚参观信息
-          ↗</a><a
-          href="https://www.tursab.org.tr/announcements/announcement-on-current-ticket-prices-for-the-basilica-cistern"
-          target="_blank" rel="noopener">地下水宫票价依据 ↗</a><a
-          href="https://destek.ktb.gov.tr/TR-134996/muzeler-hangi-gunler-ziyarete-aciktir.html" target="_blank"
-          rel="noopener">博物馆闭馆日 ↗</a><a href="https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en"
-          target="_blank" rel="noopener">多尔玛巴赫切宫 ↗</a><a href="https://bitaksi.com/en/faq" target="_blank"
-          rel="noopener">BiTaksi 使用说明 ↗</a></div>
-    </footer>
+
+    <footer>土耳其 8 天 7 晚自由行 · 定版 · 2号 07:00 抵达伊斯坦布尔 — 9号 23:00 离境回国</footer>
   </main>
+
   <script>
     const H_OLD = '埃尔博伊酒店（Erboy Hotel）';
     const H_IZMIR = '伊兹密尔博蒙蒂希尔顿嘉悦里酒店（Canopy by Hilton Izmir Bomonti）';
@@ -1463,17 +952,14 @@
     const H_IST8 = '伊斯坦布尔东方银行傲途格精选酒店（Orientbank Hotel Istanbul, Autograph Collection）';
 
     const plan = {
-      balloonDayIdx: 4,
-      staySub: `${H_OLD} 1晚 + ${H_IZMIR} 2晚 + ${H_CAPPA} 3晚 + ${H_IST8} 1晚`,
-      flightSub: '3号晚飞ADB + 5号飞ASR/NAV + 8号午间返IST（14:00落地，含行李）',
       flightsHtml: `<li><strong>① 3号晚｜IST/SAW → ADB（班次极密）</strong>：土航/飞马几乎每小时都有直飞，选 <strong>19:00–20:30 起飞</strong>（约 1h15m），落地走连廊乘 <code>İZBAN</code> 25–30m 直达 <code>Halkapınar</code> 站（出站必拍橙色退费机！），步行 5–7m 入住 <strong>${H_IZMIR}</strong>。</li>
         <li><strong>② 5号｜伊兹密尔 → 卡帕（ADB → ASR / NAV）</strong>：从酒店步行至 <code>Halkapınar</code> 乘 <code>İZBAN</code> 25m 到 ADB。<code>ADB → NAV</code> 无常规直飞，<code>ADB → ASR</code> 直飞多在早/晚：<br>· <strong>选法 A（有傍晚直飞时，最爽）</strong>：白天慢逛伊兹密尔市区，乘傍晚 <code>Pegasus / SunExpress</code> 直飞 <code>ADB → ASR</code>（1.5h）→ 接驳 70–75m 入住 <strong>${H_CAPPA}</strong>。<br>· <strong>选法 B（无傍晚直飞时）</strong>：买中午 <strong>土航 <code>ADB → IST → NAV</code></strong> 行李直挂联程（NAV 距格雷梅仅 35m），或早上赶 <code>06:15/07:30 ADB→ASR</code> 早班直飞。</li>
         <li><strong>③ 8号午间｜NAV / ASR → IST（约 14:00 落地）</strong>：清晨保留第 3 次追气球窗口，退房后赴 <code>NAV</code>（35m）或 <code>ASR</code>（70m）乘午间直飞航班，<strong>约 14:00 落地 IST</strong>，轻松进城入住 <strong>${H_IST8}</strong>。</li>`,
       stays: [
-        ['2号 · 1 晚', H_OLD, '地址：Hoca Paşa, Ebussuud Cd. No:18（Sirkeci / Gülhane 交界），步行 2m 到 T1 Gülhane 站与 Hocapaşa 美食巷，步行 7m 到地下水宫。', '¥850 / 间夜 × 1'],
-        ['3号 / 4号 · 2 晚连住', H_IZMIR, '距 Halkapınar 枢纽（İZBAN 火车 + M1 地铁双线交汇）仅步行 5–7 分钟，机场直达、4号去阿拉恰特都极顺。', '¥650 / 间夜 × 2'],
-        ['5号 / 6号 / 7号 · 3 晚连住', H_CAPPA, '位于格雷梅核心老区（İşallı），自带全景露台可直看清晨热气球升空，连住 3 晚锁定 6/7/8 号三次追球窗口。', '¥1,000 / 间夜 × 3'],
-        ['8号 · 1 晚', H_IST8, '老城 Sirkeci / Eminönü 核心区，步行 4–5 分钟即达 T1 电车、Eminönü 跨欧亚渡轮码头、香料市场与 Marmaray。', '¥900 / 间夜 × 1']
+        ['2号 · 1 晚', H_OLD, '地址：Hoca Paşa, Ebussuud Cd. No:18（Sirkeci / Gülhane 交界），步行 2m 到 T1 Gülhane 站与 Hocapaşa 美食巷，步行 7m 到地下水宫。'],
+        ['3号 / 4号 · 2 晚连住', H_IZMIR, '地址：Mahall Bomonti Izmir, Halkapınar。距 Halkapınar 枢纽（İZBAN + M1 双线）步行 5–7 分钟，机场直达、4号去阿拉恰特极顺。'],
+        ['5号 / 6号 / 7号 · 3 晚连住', H_CAPPA, '地址：İşallı Mah. Çerkez Sk. No:8, Göreme。格雷梅核心老区洞穴酒店，自带全景露台可直看清晨热气球，连住 3 晚保 6/7/8 号三晨窗口。'],
+        ['8号 · 1 晚', H_IST8, '地址：Hobyar Mah. Fındıkcı Remzi Sk. No:7, Sirkeci。步行 4–5 分钟即达 T1 电车、Eminönü 跨欧亚渡轮码头、香料市场与 Marmaray。']
       ],
       days: [
         {
@@ -1483,7 +969,6 @@
           legSummary: '接机专车 55–70m / Havaist HVL-13',
           title: `07:00 落地 → ${H_OLD}老城顺时针闭环`,
           meta: ['07:00 IST 落地', `酒店：${H_OLD}`, '策略 A：重老皇宫（地下水宫备选夜场）', '无午休 · 顺下坡不回头'],
-          cost: [850, 450, 460, 1700, 0, 0],
           brief: [
             ['07:00–08:30', 'IST 机场落地办理', '过关取行李、Ziraat/Halkbank ATM 取现（选 TRY 拒 DCC）、买 Istanbulkart'],
             ['08:30–10:15', '进城 → 埃尔博伊酒店', `推荐专车直达${H_OLD}寄行李洗脸，楼下街角喝石榴汁/红茶配 Simit 垫肚子`],
@@ -1517,7 +1002,6 @@
           legSummary: '16:30 赴 IST/SAW → <strong>19:00–20:30 直飞 ADB</strong> + İZBAN',
           title: '白天慢逛新城区 · 晚飞 ADB 入住伊兹密尔',
           meta: ['白天新城区慢逛', '19:00–20:30 直飞 ADB', `酒店：${H_IZMIR}`, 'Halkapınar 站步行 5–7m'],
-          cost: [650, 450, 320, 0, 800, 0],
           brief: [
             ['08:30–09:30', '退房寄行李 → 卡拉柯伊蜜饼', '大箱免费寄老城前台，T1 过桥去 Karaköy Güllüoğlu 吃开心果蜜饼配红茶'],
             ['10:30–12:00', '加拉塔石塔', '走石板坡仰拍或登塔（€30）俯瞰金角湾，穿防滑平底鞋'],
@@ -1531,8 +1015,8 @@
             ['10:30–12:00', '加拉塔石塔（Galata Kulesi）', '走石板坡上去；登塔 €30 俯瞰金角湾，或在塔下广场/网红咖啡露台仰拍同样出片。', '步行（穿防滑平底鞋）'],
             ['12:00–15:45', '独立大街复古红电车 & 湿汉堡', '逛圣安东尼教堂（免费）、看复古红电车、在 Kızılkayalar 吃网红蒜香湿汉堡，找家咖啡馆坐着歇脚。', '步行 / 复古电车'],
             ['16:30–18:45', '取行李赴 IST / SAW 机场', '飞 IST 选 T1→Vezneciler→M2→Gayrettepe→M11 最稳零堵车（75–90m）；若买 SAW 飞马特价，可坐渡轮去 Kadıköy 换 M4 直达。', 'M2+M11 (<100 TL) 或 渡轮+M4'],
-            ['19:00–20:15', '【航班①】IST / SAW → ADB（伊兹密尔）', '土航或飞马直飞约 1 小时 15 分，飞抵爱琴海门户伊兹密尔。', '飞机 · 1 小时 15 分 · 约 ¥800/两人'],
-            ['20:30–21:30', `ADB 乘 İZBAN 直达 Halkapınar（⚠️刷退费机！）→ 入住酒店`, `连廊进 İZBAN 坐 25–30 分钟直达 Halkapınar 站（免换乘！出站必拍橙色 Para İade 退费机），步行 5–7 分钟入住${H_IZMIR}（连住 2 晚）。`, 'İZBAN 25–30m + 步行 5–7m']
+            ['19:00–20:15', '【航班①】IST / SAW → ADB（伊兹密尔）', '土航或飞马直飞约 1 小时 15 分，飞抵爱琴海门户伊兹密尔。', '飞机 · 1 小时 15 分'],
+            ['20:30–21:30', 'ADB 乘 İZBAN 直达 Halkapınar（⚠️刷退费机！）→ 入住酒店', `连廊进 İZBAN 坐 25–30 分钟直达 Halkapınar 站（免换乘！出站必拍橙色 Para İade 退费机），步行 5–7 分钟入住${H_IZMIR}（连住 2 晚）。`, 'İZBAN 25–30m (35 TL) + 步行 5–7m']
           ],
           note: `IST/SAW → ADB 直飞班次极密！落地后直接走机场连廊进 İZBAN 买 İzmirim Kart（空卡 200 TL + 单程 35 TL），坐到 Halkapınar 站下车（出闸机必拍橙色 Para İade 退费机！），步行 5–7 分钟即达${H_IZMIR}。`
         },
@@ -1543,7 +1027,6 @@
           legSummary: '<code>Halkapınar</code> M1 → <code>Fahrettin Altay</code> 换 <code>Çeşme Seyahat</code>',
           title: '轻装一日往返 · 破解 Google Maps 4小时假路线',
           meta: ['不换房轻装出行', 'Halkapınar 乘 M1 换大巴', `酒店：${H_IZMIR}`, '石板路禁穿高跟鞋'],
-          cost: [650, 550, 360, 100, 0, 0],
           brief: [
             ['08:00–09:30', '酒店 → 阿拉恰特', '步行至 Halkapınar 乘 M1 到 Fahrettin Altay，换 Çeşme Seyahat 直达大巴（1h）'],
             ['09:30–13:00', '阿拉恰特逛拍 + 午餐', '风车 + Kemalpaşa 三角梅石屋 + Hacımemiş，吃 Kumru 三明治与乳香布丁'],
@@ -1553,7 +1036,7 @@
           ],
           stops: [
             ['08:00–09:30', '【核心破解】酒店 → 阿拉恰特（仅约 1.5h）', `从${H_IZMIR}步行 5–7 分钟到 Halkapınar 站乘 M1 地铁到底站 Fahrettin Altay → 步行 2 分钟到换乘中心坐 Çeşme Seyahat 蓝白直达大巴（240–360 TL，45–60 分钟直达阿拉恰特！无视地图 4 小时假路线）。`, 'M1 地铁 + Çeşme Seyahat 直达大巴'],
-            ['09:30–13:00', '阿拉恰特风车蓝白石屋 + Kumru & 乳香布丁', '逛阿拉恰特风车 → Kemalpaşa 主街三角梅石屋 → Pazaryeri 清真寺 → Hacımemiş 文艺街（若遇周六可赶周六大集市！）。午餐 Kumrucu Şevki 烤肠芝士三明治 (380–480 TL) + İmren 乳香布丁。', '全程步行（穿平底防滑鞋）'],
+            ['09:30–13:00', '阿拉恰特风车蓝白石屋 + Kumru & 乳香布丁', '逛阿拉恰特风车 → Kemalpaşa 主街三角梅石屋 → Pazaryeri 清真寺 → Hacımemiş 文艺街（若遇周六可赶周六大集市！）。午餐 Kumrucu Şevki 烤肠芝士三明治 + İmren 乳香布丁。', '全程步行（穿平底防滑鞋）'],
             ['13:15–15:30', '乘 Dolmuş 小巴去伊利卡海滩（Ilıca Plajı）', '主干道挥手拦 ÇEŞME-ILICA-ALAÇATI 绿松石色小巴（旺季 10 分钟一班），上车报 "Ilıca Plaj" 付里拉零钱现金，5–10 分钟即达免费细白玻璃海踩水放空。', 'Dolmuş 小巴 · 5–10 分钟 · 备零钱现金'],
             ['15:45–19:15', 'Dolmuş 去切什梅城堡（€6）+ 码头看日落', '路边拦往 Çeşme 小巴报 "Çeşme Merkez/Marina"（10–15 分钟）。登 1508 年切什梅城堡（€6）360° 俯瞰游艇港与希腊希俄斯岛轮廓，傍晚在 Çeşme Marina 吃海鲜或老街 Dost Pide 烤饼。', 'Dolmuş 10–15 分钟 · 城堡门票 €6/人'],
             ['19:30–21:00', '切什梅客运站乘始发大巴回酒店', `到始发站 Çeşme Otogar 坐 Çeşme Seyahat 直达大巴（70–75 分钟）回 Fahrettin Altay → 换 M1 到 Halkapınar 步行 5–7 分钟回${H_IZMIR}睡觉！`, '始发直达大巴 70–75m + M1 地铁']
@@ -1567,7 +1050,6 @@
           legSummary: '<code>Halkapınar</code> İZBAN → <strong>ADB 飞 ASR 晚班或经 IST 联程飞 NAV</strong>',
           title: '钟楼 · 沙煮咖啡 · 历史电梯 → 转飞卡帕',
           meta: ['白天伊兹密尔慢逛', 'ADB → ASR / NAV', `酒店：${H_CAPPA}`, '到店确认 6号 气球绿灯'],
-          cost: [1000, 400, 420, 100, 1100, 0],
           brief: [
             ['09:30–14:00', '退房寄行李 → 钟楼 & 韩屋咖啡', 'M1 到 Konak 打卡钟楼、逛 Kemeraltı 集市并在 Kızlarağası Hanı 喝热沙煮咖啡'],
             ['14:00–17:00', '小吃 + 历史电梯 / 海湾渡轮', '吃 Boyoz 与爆浆巧克力球；坐免费百年电梯或 35 TL İZDENİZ 渡轮去 Bostanlı'],
@@ -1577,7 +1059,7 @@
           stops: [
             ['09:30–14:00', '酒店退房寄行李 → 钟楼 & Kemeraltı 集市沙煮咖啡', `在${H_IZMIR}寄行李后从 Halkapınar 乘 M1 几站到 Konak：打卡科纳克钟楼喂鸽子 → 逛 Kemeraltı 集市与免费奥斯曼商栈 Kızlarağası Hanı（周一至六 09:00–20:00）喝热沙煮咖啡；可选逛 Agora 古城（€6）。`, 'M1 地铁 / 步行'],
             ['14:00–17:00', '小吃 + 免费历史电梯（或 35TL 坐海湾渡轮）', '吃 Boyoz 油酥饼与爆浆巧克力球 İzmir Bombası；乘 T2 到 Karataş 免费坐 1907 年历史电梯看海湾；也可刷 35 TL 坐 İZDENİZ 海湾渡轮（Konak⇄Karşıyaka/Bostanlı）去 Bostanlı 日落台阶吹海风。', 'T2 电车免费电梯 / 渡轮 35 TL'],
-            ['下午 / 傍晚', '回酒店取行李 → Halkapınar 乘 İZBAN 赴 ADB 飞卡帕', '步行 5–7m 到 Halkapınar 乘南行 İZBAN 25m 抵 ADB（出站刷橙色退费机！）。A. 傍晚 Pegasus/SunExpress 直飞 ASR (1.5h) → 70m 接驳进格雷梅；B. 午间土航 ADB→IST→NAV 联程（去格雷梅仅 35m）。', 'İZBAN 25m + 飞机约 ¥1,100/两人 + 卡帕接机'],
+            ['下午 / 傍晚', '回酒店取行李 → Halkapınar 乘 İZBAN 赴 ADB 飞卡帕', '步行 5–7m 到 Halkapınar 乘南行 İZBAN 25m 抵 ADB（出站刷橙色退费机！）。A. 傍晚 Pegasus/SunExpress 直飞 ASR (1.5h) → 70m 接驳进格雷梅；B. 午间土航 ADB→IST→NAV 联程（去格雷梅仅 35m）。', 'İZBAN 25m + 航班 + 卡帕接机 €10–15/人'],
             ['抵达格雷梅后', '入住洞穴酒店 · 确认明早 6号 气球绿灯', `入住${H_CAPPA}（地址：İşallı Mah. Çerkez Sk. No:8, Göreme）。到店第一时间跟前台确认明早热气球放飞通知及老爷车接人时间，早睡备战连续三晨追球窗口！`, `${H_CAPPA}（连住 3 晚）`]
           ],
           note: `中段航班提醒：ADB→NAV 无直飞，ADB→ASR 直飞多在早/晚。有傍晚直飞则白天慢逛伊兹密尔；若选午间土航 ADB→IST→NAV 联程则上午逛完即赴机场。今晚抵达${H_CAPPA}后立刻确认明早 6 号气球绿灯！`
@@ -1589,7 +1071,6 @@
           legSummary: '老爷车接送 + 北线包车 5h',
           title: '【第1次】老爷车追热气球 + 北线/红线 + 情人山日落',
           meta: ['第1次追球窗口', '复古敞篷老爷车 2h', `酒店：${H_CAPPA}`, '北线包车不赶集'],
-          cost: [1000, 450, 900, 600, 0, 800],
           brief: [
             ['05:00–07:30', '【第1次】敞篷老爷车追气球', '穿厚防风外套！酒店接人开进爱情谷/玫瑰谷/红谷拍敞篷车与百球同框大片'],
             ['08:00–10:30', '露台早餐 + 回笼觉', '在酒店露台吃丰盛早餐，回洞穴房补觉 1.5 小时回血'],
@@ -1598,13 +1079,13 @@
             ['19:30–21:30', '瓦罐牛肉晚餐', 'Dibek 或 Topdeck Cave 吃现敲陶罐牛肉，若今日停飞盯紧明早放飞通知']
           ],
           stops: [
-            ['05:00–07:30', '【第1次机会】敞篷老爷车追热气球', `夏季约 05:00、冬季约 06:00 到${H_CAPPA}接人，穿厚防风外套！开进爱情谷/玫瑰谷/红谷贴地低飞点拍敞篷车与百球同框大片（2 小时）。`, '包车含接送 · 约 €80–120/车 (¥800/两人)'],
+            ['05:00–07:30', '【第1次机会】敞篷老爷车追热气球', `夏季约 05:00、冬季约 06:00 到${H_CAPPA}接人，穿厚防风外套！开进爱情谷/玫瑰谷/红谷贴地低飞点拍敞篷车与百球同框大片（2 小时）。`, '包车含接送 · 约 €80–120/车'],
             ['08:00–10:30', '洞穴酒店露台早餐 + 回笼觉', '吃现煎蛋、蜂巢蜜、奶酪橄榄自助早餐，回洞穴房补觉 1.5 小时恢复体力。', H_CAPPA],
             ['10:30–16:30', '北线 / 红线地貌精华（包车或红线小团）', '格雷梅露天博物馆（€20，黑暗教堂另 €6–7）→ 帕夏贝僧侣谷 & Zelve（联票 €12）→ 乌奇希萨尔城堡 → 幻想谷骆驼岩 → 阿瓦诺斯红河畔午餐。', '私人包车 5h (约 €80–120/车) 或红线团'],
             ['17:00–19:00', '情人山日落观景台（Lovers Hill）', '步行上坡 15–20 分钟，喝石榴汁坐在地毯上看玫瑰谷夕阳与小镇剪影。', '步行 · 门票几十里拉'],
             ['19:30–21:30', '瓦罐牛肉晚餐 & 确认次日安排', '推荐 Dibek Traditional Cook 或 Topdeck Cave Restaurant（须提前订位），点现敲陶罐 Testi Kebap。若今日停飞，20:30 盯紧明早第 2 次放飞通知。', '镇内步行']
           ],
-          note: '不坐热气球，改包复古敞篷老爷车（€80–120/车约 ¥800，不含专业跟拍）追着漫天热气球打卡，省钱又好出片！卡帕景点分散，私人包车 5–6 小时混线（€80–120/车）比拼团更躺平。'
+          note: '不坐热气球，改包复古敞篷老爷车（€80–120/车，不含专业跟拍）追着漫天热气球打卡，省钱又好出片！卡帕景点分散，私人包车 5–6 小时混线（€80–120/车）比拼团更躺平。'
         },
         {
           dayNum: '7', date: '7号', tag: '老爷车②', city: '卡帕多奇亚', area: '格雷梅 · 兜底与ATV',
@@ -1613,7 +1094,6 @@
           legSummary: '半日车 / 日落 ATV 越野 2h',
           title: '【第2次】老爷车兜底/露台晨拍 + 地下城/地毯 + 日落 ATV',
           meta: ['第2次追球/露台晨拍', '地下城或地毯店躺平', '日落 ATV 越野 2h', `酒店：${H_CAPPA}`],
-          cost: [1000, 450, 800, 200, 0, 0],
           brief: [
             ['05:30–09:30', '【第2次】补追或露台看气球', '昨日停飞则出车追拍；已拍完就在酒店全景露台喝咖啡看满天气球、睡懒觉'],
             ['10:30–16:00', '地下城 OR 小镇躺平', '历史控去代林库尤/凯马克勒地下城（€13）；躺平党逛地毯店或咖啡馆发呆'],
@@ -1624,7 +1104,7 @@
             ['05:30–09:30', '【第2次机会】老爷车补追 OR 露台躺平看气球', `昨日停飞则今早出车追拍；已追完则 06:00 在${H_CAPPA}全景露台喝咖啡随手拍升空热气球，之后睡懒觉吃早饭。`, `${H_CAPPA} 露台 / 补追`],
             ['10:30–16:00', '绿线地下城探秘 OR 小镇地毯店躺平', '历史控去代林库尤或凯马克勒地下城（门票各 €13）+ 峡谷漫步；躺平党逛镇上 Galerie Ikman 地毯店（现场询价）、咖啡馆发呆或做泥浴。', '半日包车 / 拼团 / 镇内漫步'],
             ['16:30–18:30', '日落 ATV 四轮越野飙车', '领队带队穿越剑谷、红谷、玫瑰谷，在悬崖看卡帕第二次落日（防尘装备穿戴好！）。', '含酒店接送 · 约 €25–35/辆 (2小时)'],
-            ['19:30–21:30', '南瓜灯洞穴晚餐 · 打包行李', '推荐 Pumpkin Göreme Restaurant & Art Gallery（套餐稳、性价比高）或 Seten；20:30 确认 8 号清晨是否需要第 3 次补追，并确认次日送机时间。', '镇内步行']
+            ['19:30–21:30', '南瓜灯洞穴晚餐 · 打包行李', '推荐 Pumpkin Göreme Restaurant & Art Gallery 或 Seten；20:30 确认 8 号清晨是否需要第 3 次补追，并确认次日送机时间。', '镇内步行']
           ],
           note: `若 6 号首追已成功，今天不用早起赶车，06:00 直接在${H_CAPPA}自家全景露台端咖啡看满天热气球即可！骑 ATV 务必戴墨镜+口罩+穿深色耐脏鞋服防火山灰。`
         },
@@ -1635,7 +1115,6 @@
           legSummary: '午间直飞 IST (14:00抵) → <code>Eminönü</code> 渡轮',
           title: '14:00 落地 IST · 落日渡轮 + 亚洲区慢晚餐',
           meta: ['14:00 IST 落地', `酒店：${H_IST8}`, 'Eminönü 码头步行 5m', '零暴走轻松之夜'],
-          cost: [900, 450, 340, 0, 900, 0],
           brief: [
             ['05:30–09:30', '【第3次】追球兜底 / 露台退房', `若前两晨已拍完，在${H_CAPPA}悠闲吃露台早餐后收拾退房`],
             ['10:00–14:00', '午间直飞 → 14:00 落地 IST', '赴 NAV（35m）或 ASR（70m）乘午间直飞航班，约 14:00 落地 IST'],
@@ -1645,8 +1124,8 @@
           ],
           stops: [
             ['05:30–09:30', '【第3次机会】老爷车终极兜底 / 露台早餐 → 退房', `连续三晨全停飞概率极低；若前两晨已拍满大片，在${H_CAPPA}吃露台早餐后悠闲收拾退房。`, H_CAPPA],
-            ['10:00–14:00', '【航班③】赴 NAV/ASR → 午间直飞约 14:00 落地 IST', '从格雷梅乘预约送机赴 NAV（35–40m）或 ASR（70m），搭午间直飞航班约 14:00 落地伊斯坦布尔机场（IST）。', '送机 + 飞机 1h20m (约 ¥900/两人)'],
-            ['14:00–16:00', `IST 进城 → 入住酒店歇半小时`, `入住${H_IST8}（地址：Hobyar Mah. Fındıkcı Remzi Sk. No:7, Sirkeci）。可选 Havaist HVL-13 到 Eminönü（步行 5m 到店）、M11+M2+T1 到 Sirkeci 或专车直达。办完入住洗把脸休息半小时！`, 'HVL-13 (470 TL) / M11+M2+T1 / 专车'],
+            ['10:00–14:00', '【航班③】赴 NAV/ASR → 午间直飞约 14:00 落地 IST', '从格雷梅乘预约送机赴 NAV（35–40m）或 ASR（70m），搭午间直飞航班约 14:00 落地伊斯坦布尔机场（IST）。', '送机 €10–15/人 + 飞机 1h20m'],
+            ['14:00–16:00', 'IST 进城 → 入住酒店歇半小时', `入住${H_IST8}（地址：Hobyar Mah. Fındıkcı Remzi Sk. No:7, Sirkeci）。可选 Havaist HVL-13 到 Eminönü（步行 5m 到店）、M11+M2+T1 到 Sirkeci 或专车直达。办完入住洗把脸休息半小时！`, 'HVL-13 (470 TL) / M11+M2+T1 / 专车'],
             ['17:00–18:00', '傍晚高光：Eminönü 码头坐船追日落（二选一）', '步行 5 分钟至 Eminönü 码头：① 推荐刷卡坐 65.21 TL Şehir Hatları 市政渡轮去亚洲区 Kadıköy（25m），二楼船尾拿 Simit 喂海鸥拍日落清真寺剪影；② 或坐 1.5–2h 博斯普鲁斯海峡日落游船（大船 ~€10–15 / 小游艇 ~€25–50）。', '步行 5m 到码头 · 渡轮 65.21 TL / 游船'],
             ['18:30–21:00', '亚洲区 Kadıköy 慢逛 + 晚餐 → 夜航回酒店', `下船逛松弛文艺的 Moda 街区，去口碑名店 Çiya Sofrası 吃地道安纳托利亚菜（不想过海也可留在 Karaköy 海边看加拉塔桥日落吃晚餐）。21:00 乘夜航渡轮回 Eminönü，步行 5m 回${H_IST8}休息。`, '亚洲区慢逛 · 21:00 夜航返程']
           ],
@@ -1659,7 +1138,6 @@
           legSummary: '17:45 地铁赴 IST → 19:30 退税 → <strong>23:00 起飞</strong>',
           title: '全天慢逛（上午 1 景 + 海边发呆 + 一站扫货）· 23:00 回国',
           meta: ['全天伊斯坦布尔', `行李寄存：${H_IST8}`, '17:45 必出发赴 IST', '23:00 国际航班'],
-          cost: [0, 450, 300, 750, 0, 0],
           brief: [
             ['09:30–10:15', '自然醒退房寄行李', `在${H_IST8}吃早饭、免费寄存大箱，轻装出门`],
             ['10:30–12:30', '上午只逛 1 景（二选一）', '周二至日 T1 去新皇宫（多尔玛巴赫切宫）；周一选 T5 去巴拉特 + 苏莱曼尼耶清真寺'],
@@ -1676,75 +1154,30 @@
             ['14:45–16:45', '酒店旁一站式伴手礼扫货（开退税单！）', '就在酒店步行 5 分钟圈内集中买完：Hafız Mustafa 1864 / Koska 真空铁盒软糖 → 香料市场拐角 1871 老店 Mehmet Efendi 现磨咖啡粉 → Migros 超市买 Çaykur 红茶、开心果巧克力与玫瑰水。', '步行 5m 商圈 · 保留退税单'],
             ['16:45–17:45', '回酒店取行李 & 分装退税品', `步行 5 分钟回${H_IST8}取大箱，把要退税的物品按「托运 / 手提」分开装好，大厅歇 15 分钟。`, H_IST8],
             ['17:45–19:15', '避晚高峰赴 IST 机场', '23:00 国际航班务必 19:15–19:30 到机场！推荐 Sirkeci 乘 T1→Vezneciler→M2→Gayrettepe→M11 地铁零堵车（75–85 分钟）；若行李多约专车或 Eminönü 坐 Havaist HVL-13，建议提前到 17:15 出发。', 'T1+M2+M11 (<100 TL) 或 17:15 专车/HVL-13'],
-            ['19:30–23:00', 'IST 值机 + 分流退税 + 登机回家', '托运行李内退税品声明 "Tax Free, keep luggage" 先去出发层海关盖章（TK: G3/G4/G5；他航: K25/K26/K27）再托运；手提品过边检后看右手角落海关盖章 → 免税区中央 Global Exchange 领钱！22:00 前走到登机口。', '23:00 国际航班返程（另计）']
+            ['19:30–23:00', 'IST 值机 + 分流退税 + 登机回家', '托运行李内退税品声明 "Tax Free, keep luggage" 先去出发层海关盖章（TK: G3/G4/G5；他航: K25/K26/K27）再托运；手提品过边检后看右手角落海关盖章 → 免税区中央 Global Exchange 领钱！22:00 前走到登机口。', '23:00 国际航班返程']
           ],
           note: '关键红线：① 多尔玛巴赫切宫周一闭馆，遇周一直接去巴拉特彩色老街；② 17:30–19:30 晚高峰极堵，最迟 17:45 必须出发去 IST；③ 退税严格按托运（安检前盖章：TK 在 G3–G5，他航在 K25–K27）与手提（边检后右手角落盖章）分流。'
         }
       ]
     };
 
-    const money = n => '¥' + n.toLocaleString('zh-CN');
-    const labels = ['住宿', '餐饮', '交通', '门票 / 游船', '国内机票', '老爷车追气球'];
-    const baseRows = [
-      ['7 晚含早双人房', plan.staySub, 6050],
-      ['餐饮（8天正餐+小吃咖啡）', '含瓦罐牛肉、海鲜与 Çiya Sofrası', 3650],
-      ['3 段土耳其内陆机票（两人）', plan.flightSub, 2800],
-      ['首日 IST 机场接送', `2号 07:00 落地 → ${H_OLD}（用大巴/地铁可取消）`, 300],
-      ['8天城际接送、地铁大巴与 ATV', '含接送机、包车混线、Çeşme Seyahat、Dolmuş、渡轮', 3600],
-      ['各类景点门票与体验', '地下水宫(~€35)+托普卡帕宫(~€50)+卡帕/切什梅/新皇宫（单买省钱）', 3450],
-      ['老爷车追热气球', '两人一车，含酒店接送（6/7/8号三晨兜底，不含跟拍）', 800],
-      ['eSIM 通讯与境外意外险', '出发前备好（2026 免签省下 $60/人签证费）', 500]
-    ];
-
     let activeCustomDay = '2';
-
-    function getDayCost(idx) {
-      const balloon = document.querySelector('#balloon').checked;
-      const arrival = document.querySelector('#arrival').checked;
-      const cost = [...plan.days[idx].cost];
-      if (idx === 0 && !arrival) cost[2] -= 300;
-      if (idx === plan.balloonDayIdx && !balloon) cost[5] = 0;
-      return cost;
-    }
-
-    function update() {
-      const balloon = document.querySelector('#balloon').checked;
-      const arrival = document.querySelector('#arrival').checked;
-      const vals = baseRows.map(r => r[2]);
-      if (!balloon) vals[6] = 0;
-      if (!arrival) vals[3] = 0;
-      const base = vals.reduce((a, b) => a + b, 0);
-      document.querySelector('#budgetRows').innerHTML = baseRows.map((r, i) => `<tr><td>${r[0]}<br><small style="color:var(--muted)">${i === 3 && !arrival ? '改乘 M11 地铁 / Havaist 进城' : r[1]}</small></td><td>${money(vals[i])}</td></tr>`).join('');
-      document.querySelector('#baseTotal').textContent = money(base);
-      document.querySelector('#grandTotal').textContent = money(base + 2000);
-      document.querySelector('#heroTotal').textContent = money(base + 2000);
-      const idx = plan.days.findIndex(d => d.dayNum === activeCustomDay);
-      if (idx >= 0) {
-        const cost = getDayCost(idx);
-        const costEl = document.querySelector('#customDayCost');
-        const bdEl = document.querySelector('#customDayBreakdown');
-        if (costEl) costEl.textContent = money(cost.reduce((a, b) => a + b, 0));
-        if (bdEl) bdEl.textContent = cost.map((v, k) => v ? `${labels[k]} ${money(v)}` : '').filter(Boolean).join(' · ');
-      }
-    }
 
     function renderCustomDay(dayNum) {
       const idx = plan.days.findIndex(d => d.dayNum === String(dayNum));
-      const safeIdx = idx >= 0 ? idx : 0;
-      const d = plan.days[safeIdx];
+      const d = plan.days[idx >= 0 ? idx : 0];
       activeCustomDay = d.dayNum;
       document.querySelector('#customDayBar').innerHTML = plan.days.map(item => {
         const on = item.dayNum === activeCustomDay;
         return `<button type="button" class="custom-day-btn${on ? ' active' : ''}" role="tab" aria-selected="${on}" data-custom-day="${item.dayNum}"><b>${item.date}</b><small>${item.tag}</small></button>`;
       }).join('');
-      const cost = getDayCost(safeIdx);
       document.querySelector('#customDayContent').innerHTML = `
-        <div class="panel" style="padding:20px 22px;margin-bottom:20px">
+        <div class="panel" style="margin-bottom:18px">
           <div class="custom-block-label">AT A GLANCE · ${d.date}简略版</div>
           <h3 style="margin-bottom:10px">${d.date} · ${d.area}｜${d.title}</h3>
           <div class="custom-meta">${d.meta.map(m => `<span>${m}</span>`).join('')}</div>
           <div class="spot-table-wrap">
-            <table class="guide-table">
+            <table>
               <thead><tr><th class="nowrap">时间</th><th class="nowrap">地点 / 环节</th><th>一句话要点</th></tr></thead>
               <tbody>${d.brief.map(r => `<tr><td class="nowrap"><b>${r[0]}</b></td><td class="nowrap"><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody>
             </table>
@@ -1756,21 +1189,17 @@
               <div class="daynum">${d.date} 详细版 · ${d.city}</div>
               <h3>${d.title}</h3>
             </div>
-            <div class="day-summary-right">
-              <div class="cost"><strong id="customDayCost">${money(cost.reduce((a, b) => a + b, 0))}</strong><small>两人当日预算</small></div>
-              <span class="day-toggle-pill"><span class="toggle-open">展开详细版 ▾</span><span class="toggle-close">收起详细版 ▴</span></span>
-            </div>
+            <span class="day-toggle-pill"><span class="toggle-open">展开详细版 ▾</span><span class="toggle-close">收起详细版 ▴</span></span>
           </summary>
           <div class="day-body">
             <div class="timeline">${d.stops.map(s => `<div class="stop"><div class="time">${s[0]}</div><div><b>${s[1]}</b><p class="detail">${s[2]}</p><span class="leg">${s[3]}</span></div></div>`).join('')}</div>
             <div class="note">${d.note}</div>
-            <div class="dayfoot" id="customDayBreakdown">${cost.map((v, k) => v ? `${labels[k]} ${money(v)}` : '').filter(Boolean).join(' · ')}</div>
           </div>
         </details>`;
     }
 
     document.querySelector('#flightList').innerHTML = plan.flightsHtml;
-    document.querySelector('#stayGrid').innerHTML = plan.stays.map(s => `<div class="panel"><div class="daynum">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><strong>${s[3]}</strong></div>`).join('');
+    document.querySelector('#stayGrid').innerHTML = plan.stays.map(s => `<div class="panel"><div class="daynum">${s[0]}</div><h3 style="margin-top:4px">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
     document.querySelector('#summaryRows').innerHTML = plan.days.map(d => `<tr class="summary-row" data-jump-day="${d.dayNum}"><td class="nowrap"><b>${d.date}</b></td><td>${d.city}</td><td>${d.summary} <span class="summary-hint">详情 →</span></td><td>${d.legSummary}</td><td>${d.stay}</td></tr>`).join('');
 
     document.querySelector('#customDayBar').addEventListener('click', e => {
@@ -1779,7 +1208,6 @@
       renderCustomDay(btn.dataset.customDay);
       try { history.replaceState(null, '', '#custom-' + btn.dataset.customDay) } catch (err) { }
     });
-    document.querySelectorAll('#balloon,#arrival').forEach(el => el.addEventListener('change', update));
 
     const checklist = [
       '确认免签资料：≥6个月护照 + 9号23:00英文返程机票单 + 7晚酒店英文预订单 + 意外险',
@@ -1798,7 +1226,6 @@
       if (scrollTarget) { requestAnimationFrame(() => scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
     }
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { activateTab(btn.dataset.tab, document.querySelector('#mainTabs')); try { history.replaceState(null, '', '#' + btn.dataset.tab) } catch (e) { } }));
-    document.querySelectorAll('[data-tab-link]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = a.dataset.tabLink; activateTab(t, document.querySelector('#mainTabs')); try { history.replaceState(null, '', '#' + t) } catch (err) { } }));
     document.querySelector('#summaryRows').addEventListener('click', e => {
       const row = e.target.closest('[data-jump-day]');
       if (!row) return;
@@ -1808,12 +1235,10 @@
     });
 
     renderCustomDay('2');
-    update();
     (() => {
       const h = location.hash.replace('#', '');
-      if (['custom', 'guides', 'attractions', 'budget', 'stay'].includes(h)) activateTab(h);
+      if (['custom', 'guides', 'costs', 'stay'].includes(h)) activateTab(h);
       else if (/^custom-([2-9])$/.test(h)) { renderCustomDay(h.split('-')[1]); activateTab('custom', document.querySelector('#custom')) }
-      else if (/^day([0-7])$/.test(h)) { renderCustomDay(String(Number(h.slice(3)) + 2)); activateTab('custom', document.querySelector('#custom')) }
       else activateTab('custom');
     })();
   </script>
