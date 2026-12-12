@@ -3,7 +3,9 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f7f4ed">
   <title>土耳其 8 天 7 晚自由行 · 远行手记</title>
   <link rel="icon" type="image/svg+xml" href="assets/travel-mark.svg">
   <style>
@@ -22,14 +24,17 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px
+      scroll-padding-top: 112px;
+      -webkit-text-size-adjust: 100%
     }
 
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font: 15px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif
+      font: 15px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: env(safe-area-inset-bottom)
     }
 
     button,
@@ -50,9 +55,12 @@
     header {
       border-bottom: 1px solid var(--line);
       background: rgba(247, 244, 237, .96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
-      z-index: 10
+      z-index: 20;
+      padding-top: env(safe-area-inset-top)
     }
 
     .nav {
@@ -61,25 +69,117 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 28px;
-      gap: 16px
+      padding: 10px 28px;
+      min-height: 54px;
+      gap: 12px
     }
 
     .brand {
       font-weight: 750;
-      letter-spacing: 2px;
-      text-decoration: none
-    }
-
-    .navlinks {
-      display: flex;
-      gap: 18px;
-      align-items: center
-    }
-
-    .nav a {
+      letter-spacing: 1.5px;
       text-decoration: none;
-      font-size: 13.5px
+      white-space: nowrap
+    }
+
+    .export-wrap {
+      position: relative;
+      flex: 0 0 auto
+    }
+
+    .export-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 15px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+      transition: opacity .15s ease
+    }
+
+    .export-btn:active {
+      opacity: .85
+    }
+
+    .export-btn[disabled] {
+      opacity: .65;
+      cursor: wait
+    }
+
+    .export-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 236px;
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(32, 58, 58, .14);
+      padding: 6px;
+      z-index: 30
+    }
+
+    .export-menu[hidden] {
+      display: none
+    }
+
+    .export-item {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: left;
+      color: var(--ink);
+      display: block;
+      transition: background .15s ease
+    }
+
+    .export-item:hover,
+    .export-item:active {
+      background: #f3f1e7
+    }
+
+    .export-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--green)
+    }
+
+    .export-item small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: rgba(32, 58, 58, .94);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .toast[hidden] {
+      display: none
     }
 
     .wrap {
@@ -273,19 +373,26 @@
       white-space: nowrap
     }
 
+    .m-only-city,
+    .m-only-hint {
+      display: none
+    }
+
     .tabbar {
       position: sticky;
-      top: 52px;
+      top: calc(54px + env(safe-area-inset-top));
       z-index: 9;
       background: rgba(247, 244, 237, .96);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 12px 0;
-      margin: 24px 0 6px;
+      padding: 10px 0;
+      margin: 22px 0 6px;
       display: flex;
-      gap: 10px;
+      gap: 8px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none
     }
 
@@ -583,54 +690,116 @@
       outline-offset: 3px
     }
 
-    @media(max-width:800px) {
+    @media(max-width:768px) {
+      html {
+        scroll-padding-top: 108px
+      }
+
       .nav {
-        padding: 12px 16px
+        padding: 8px 16px;
+        min-height: 52px
+      }
+
+      .brand {
+        font-size: 14.5px;
+        letter-spacing: 1px
       }
 
       .wrap {
-        padding: 0 16px
+        padding: 0 14px
       }
 
       .hero {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 24px 0 16px
+        gap: 14px;
+        padding: 18px 0 12px
+      }
+
+      h1 {
+        font-size: 32px;
+        margin: 8px 0 10px
+      }
+
+      .intro {
+        font-size: 14px;
+        line-height: 1.65
+      }
+
+      .tags {
+        gap: 6px;
+        margin-top: 12px
+      }
+
+      .tag {
+        font-size: 12px;
+        padding: 4px 10px
+      }
+
+      .art {
+        max-height: 132px;
+        border-radius: 12px
+      }
+
+      .art svg {
+        height: 132px;
+        object-fit: cover
+      }
+
+      .sectionhead {
+        margin: 20px 0 12px
+      }
+
+      h2 {
+        font-size: 20px
+      }
+
+      h3 {
+        font-size: 16.5px
       }
 
       .guidegrid,
       .staygrid {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+        gap: 12px
       }
 
       .stop {
         grid-template-columns: 1fr;
-        gap: 4px
+        gap: 3px;
+        padding: 11px 0
       }
 
       .tabbar {
-        top: 49px;
-        padding: 10px 0
+        top: calc(52px + env(safe-area-inset-top));
+        padding: 8px 0;
+        margin: 16px -14px 4px;
+        padding-left: 14px;
+        padding-right: 14px
       }
 
       .tab-btn {
-        padding: 7px 14px;
+        padding: 8px 14px;
+        min-height: 38px;
         font-size: 13px
       }
 
       .panel,
       .day-summary {
-        padding: 16px
+        padding: 14px 15px;
+        border-radius: 12px
       }
 
       .day-body {
-        padding: 0 16px 16px
+        padding: 0 15px 15px
       }
 
       .custom-days-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
-        scrollbar-width: none
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0 -14px 14px;
+        padding: 0 14px 2px
       }
 
       .custom-days-bar::-webkit-scrollbar {
@@ -639,8 +808,171 @@
 
       .custom-day-btn {
         flex: 0 0 auto;
-        min-width: 72px;
+        min-width: 74px;
+        min-height: 46px;
         padding: 7px 12px
+      }
+
+      .custom-meta {
+        gap: 6px
+      }
+
+      .custom-meta span {
+        font-size: 11.5px;
+        padding: 3px 9px
+      }
+
+      .spot-table-wrap table {
+        min-width: 0
+      }
+
+      /* 手机端简略总览自动转为竖排卡片，彻底免横滑 */
+      .summary-table thead {
+        display: none
+      }
+
+      .summary-table tbody {
+        display: grid;
+        gap: 10px
+      }
+
+      .summary-table tr.summary-row {
+        display: block;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 11px 13px;
+        background: #fcfaf4
+      }
+
+      .summary-table tr.summary-row:active {
+        background: #f0ede2
+      }
+
+      .summary-table td {
+        display: block;
+        border: 0;
+        padding: 2px 0;
+        font-size: 13px;
+        line-height: 1.55
+      }
+
+      .summary-table td.m-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px
+      }
+
+      .summary-table td.m-city,
+      .pc-only-hint {
+        display: none
+      }
+
+      .m-only-city,
+      .m-only-hint {
+        display: inline
+      }
+
+      .summary-table td.m-leg,
+      .summary-table td.m-stay {
+        font-size: 12px;
+        color: var(--muted);
+        padding-top: 3px
+      }
+
+      .summary-table td.m-leg::before {
+        content: "交通：";
+        color: var(--green);
+        font-weight: 600
+      }
+
+      .summary-table td.m-stay::before {
+        content: "住宿：";
+        color: var(--orange);
+        font-weight: 600
+      }
+
+      /* 当日简略表手机端紧凑两行排版，免横滑 */
+      .brief-table thead {
+        display: none
+      }
+
+      .brief-table tr {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 8px;
+        padding: 8px 0;
+        border-bottom: 1px dashed var(--line)
+      }
+
+      .brief-table tr:last-child {
+        border-bottom: 0
+      }
+
+      .brief-table td {
+        border: 0;
+        padding: 0;
+        font-size: 13px
+      }
+
+      .brief-table td:nth-child(1) {
+        color: var(--green);
+        font-size: 12.5px
+      }
+
+      .brief-table td:nth-child(2) {
+        white-space: normal !important
+      }
+
+      .brief-table td:nth-child(3) {
+        grid-column: 1 / -1;
+        color: var(--muted);
+        font-size: 12.5px;
+        margin-top: 2px
+      }
+
+      /* 交通与门票表在手机端自适应不挤压 */
+      .info-table th,
+      .info-table td {
+        padding: 8px 6px;
+        font-size: 12px
+      }
+
+      .check {
+        padding: 10px 0;
+        font-size: 14px
+      }
+
+      .check input {
+        width: 18px;
+        height: 18px
+      }
+    }
+
+    @media print {
+      header,
+      .tabbar,
+      .custom-days-bar,
+      .day-toggle-pill,
+      .summary-hint,
+      .toast {
+        display: none !important
+      }
+
+      body {
+        background: #fff
+      }
+
+      .tab-panel,
+      .tab-panel[hidden] {
+        display: block !important
+      }
+
+      body.print-brief [data-panel="guides"],
+      body.print-brief [data-panel="costs"],
+      body.print-brief .day-details {
+        display: none !important
       }
     }
   </style>
@@ -650,9 +982,22 @@
   <header>
     <div class="nav">
       <a class="brand" href="index.html">远行手记 <span style="color:#bc6242">/</span> TÜRKİYE</a>
-      <div class="navlinks"><a href="index.html">旅行清单</a></div>
+      <div class="export-wrap" id="exportWrap">
+        <button type="button" class="export-btn" id="exportToggle" aria-haspopup="menu" aria-expanded="false">导出 PDF ▾</button>
+        <div class="export-menu" id="exportMenu" role="menu" hidden>
+          <button type="button" class="export-item" role="menuitem" data-pdf="brief">
+            <strong>下载简略版 PDF</strong>
+            <small>8天总览 + 每日简略时间表 + 已定酒店与航班</small>
+          </button>
+          <button type="button" class="export-item" role="menuitem" data-pdf="full">
+            <strong>下载完整版 PDF</strong>
+            <small>含每日逐小时详细攻略 + 交通避坑 + 门票参考</small>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <main class="wrap">
     <section class="hero">
@@ -701,9 +1046,9 @@
           <p class="sub">点击任意一天直接跳转下方「当日计划」对应详情。</p>
         </div>
       </div>
-      <div class="panel" style="padding:16px 20px">
+      <div class="panel" style="padding:14px 16px">
         <div class="spot-table-wrap">
-          <table>
+          <table class="summary-table">
             <thead>
               <tr>
                 <th class="nowrap">日期</th>
@@ -757,7 +1102,7 @@
           <div class="panel">
             <span class="badge-warn">破解 Google Maps 4 小时假路线</span>
             <h3>伊兹密尔 ⇄ 阿拉恰特 / 切什梅 &amp; İZBAN</h3>
-            <table>
+            <table class="info-table">
               <thead>
                 <tr>
                   <th>路线</th>
@@ -832,7 +1177,7 @@
           <div class="panel">
             <span class="badge-warn">景点门票（单人）</span>
             <h3>伊斯坦布尔 / 卡帕 / 切什梅门票</h3>
-            <table>
+            <table class="info-table">
               <thead>
                 <tr>
                   <th>景点</th>
@@ -858,7 +1203,7 @@
           <div class="panel">
             <span class="badge-warn">车子（包车 / 接送 / 老爷车 / ATV）</span>
             <h3>专车、老爷车与越野体验</h3>
-            <table>
+            <table class="info-table">
               <thead>
                 <tr>
                   <th>项目</th>
@@ -879,7 +1224,7 @@
           <div class="panel">
             <span class="badge-warn">坐船与渡轮</span>
             <h3>三城坐船价格参考</h3>
-            <table>
+            <table class="info-table">
               <thead>
                 <tr>
                   <th>路线 / 船种</th>
@@ -899,7 +1244,7 @@
           <div class="panel">
             <span class="badge-warn">市内与城际公交</span>
             <h3>交通卡、地铁、大巴与小巴</h3>
-            <table>
+            <table class="info-table">
               <thead>
                 <tr>
                   <th>交通方式</th>
@@ -1183,7 +1528,7 @@
           <h3 style="margin-bottom:10px">${d.date} · ${d.area}｜${d.title}</h3>
           <div class="custom-meta">${d.meta.map(m => `<span>${m}</span>`).join('')}</div>
           <div class="spot-table-wrap">
-            <table>
+            <table class="brief-table">
               <thead><tr><th class="nowrap">时间</th><th class="nowrap">地点 / 环节</th><th>一句话要点</th></tr></thead>
               <tbody>${d.brief.map(r => `<tr><td class="nowrap"><b>${r[0]}</b></td><td class="nowrap"><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody>
             </table>
@@ -1206,12 +1551,14 @@
 
     document.querySelector('#flightList').innerHTML = plan.flightsHtml;
     document.querySelector('#stayGrid').innerHTML = plan.stays.map(s => `<div class="panel"><div class="daynum">${s[0]}</div><h3 style="margin-top:4px">${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-    document.querySelector('#summaryRows').innerHTML = plan.days.map(d => `<tr class="summary-row" data-jump-day="${d.dayNum}"><td class="nowrap"><b>${d.date}</b></td><td>${d.city}</td><td>${d.summary} <span class="summary-hint">详情 →</span></td><td>${d.legSummary}</td><td>${d.stay}</td></tr>`).join('');
+    document.querySelector('#summaryRows').innerHTML = plan.days.map(d => `<tr class="summary-row" data-jump-day="${d.dayNum}"><td class="nowrap m-head"><span><b>${d.date}</b> <span class="m-only-city">· ${d.city}</span></span><span class="summary-hint m-only-hint">详情 →</span></td><td class="m-city">${d.city}</td><td class="m-sum">${d.summary} <span class="summary-hint pc-only-hint">详情 →</span></td><td class="m-leg">${d.legSummary}</td><td class="m-stay">${d.stay}</td></tr>`).join('');
 
     document.querySelector('#customDayBar').addEventListener('click', e => {
       const btn = e.target.closest('[data-custom-day]');
       if (!btn) return;
       renderCustomDay(btn.dataset.customDay);
+      const activeBtn = document.querySelector('#customDayBar .custom-day-btn.active');
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       try { history.replaceState(null, '', '#custom-' + btn.dataset.customDay) } catch (err) { }
     });
 
@@ -1237,7 +1584,245 @@
       if (!row) return;
       renderCustomDay(row.dataset.jumpDay);
       activateTab('custom', document.querySelector('#custom'));
+      const activeBtn = document.querySelector('#customDayBar .custom-day-btn.active');
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       try { history.replaceState(null, '', '#custom-' + row.dataset.jumpDay) } catch (err) { }
+    });
+
+    // PDF 下拉菜单与移动端兼容分块导出
+    const exportToggle = document.querySelector('#exportToggle');
+    const exportMenu = document.querySelector('#exportMenu');
+    const toastEl = document.querySelector('#toast');
+    let toastTimer = null;
+
+    function showToast(msg, ms = 3200) {
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      clearTimeout(toastTimer);
+      if (ms > 0) toastTimer = setTimeout(() => { toastEl.hidden = true }, ms);
+    }
+
+    function setMenuOpen(open) {
+      exportMenu.hidden = !open;
+      exportToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    exportToggle.addEventListener('click', e => {
+      e.stopPropagation();
+      setMenuOpen(exportMenu.hidden);
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#exportWrap')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    });
+
+    function loadScript(urls) {
+      return new Promise((resolve, reject) => {
+        let i = 0;
+        const next = () => {
+          if (i >= urls.length) return reject(new Error('load failed'));
+          const s = document.createElement('script');
+          s.src = urls[i++];
+          s.onload = resolve;
+          s.onerror = () => { s.remove(); next(); };
+          document.head.appendChild(s);
+        };
+        next();
+      });
+    }
+
+    async function ensurePdfLibs() {
+      if (!window.html2canvas) {
+        await loadScript([
+          'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+          'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
+        ]);
+      }
+      if (!window.jspdf) {
+        await loadScript([
+          'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+          'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'
+        ]);
+      }
+    }
+
+    function buildPdfContainer(mode) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:fixed;left:-9999px;top:0;width:760px;background:#fff;color:#203a3a;font:13.5px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0;z-index:-1';
+      const styleBlock = `<style>
+        .pdf-block{background:#fff;padding:14px 16px;margin-bottom:8px;border:1px solid #dedfd5;border-radius:10px}
+        .pdf-h1{font-size:22px;font-weight:700;color:#214c43;margin:0 0 6px}
+        .pdf-sub{font-size:12px;color:#687572;margin:0 0 10px}
+        .pdf-h2{font-size:16px;font-weight:700;color:#214c43;margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid #214c43}
+        .pdf-h3{font-size:14px;font-weight:700;color:#bc6242;margin:10px 0 6px}
+        .pdf-table{width:100%;border-collapse:collapse;font-size:12px}
+        .pdf-table th,.pdf-table td{padding:6px 7px;border-bottom:1px solid #e4e4da;text-align:left;vertical-align:top}
+        .pdf-table th{background:#f5f2e9;color:#214c43;font-weight:700}
+        .pdf-meta{font-size:11.5px;color:#687572;margin:0 0 8px}
+        .pdf-stop{padding:6px 0;border-bottom:1px dashed #dedfd5;font-size:12px}
+        .pdf-stop:last-child{border-bottom:0}
+        .pdf-time{color:#214c43;font-weight:700;margin-right:8px}
+        .pdf-leg{display:inline-block;margin-top:3px;font-size:11px;color:#214c43;background:#ecf0e8;padding:1px 7px;border-radius:4px}
+        .pdf-note{margin-top:8px;padding:8px 10px;background:#f7f4ed;border-left:3px solid #bc6242;font-size:11.5px;color:#414f4c}
+        .pdf-ul{margin:6px 0 0;padding-left:18px;font-size:12px}
+        .pdf-ul li{margin-bottom:4px}
+      </style>`;
+      const label = mode === 'brief' ? '简略版' : '完整版';
+      const blocks = [];
+
+      blocks.push(`<div class="pdf-block">
+        <div class="pdf-h1">土耳其 8 天 7 晚自由行攻略（${label}）</div>
+        <div class="pdf-sub">2号 07:00 抵达伊斯坦布尔 — 9号 23:00 离境回国 · 路线节奏：1+2+3+1（先伊兹密尔后卡帕） · 所有时间均为土耳其当地时间</div>
+        <div class="pdf-h2">一、8 天行程总览</div>
+        <table class="pdf-table">
+          <thead><tr><th style="width:42px">日期</th><th style="width:96px">城市</th><th>核心安排</th><th style="width:140px">航班 / 交通</th><th style="width:150px">当晚住宿</th></tr></thead>
+          <tbody>${plan.days.map(d => `<tr><td><b>${d.date}</b></td><td>${d.city}</td><td>${d.summary}</td><td>${d.legSummary}</td><td>${d.stay}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>`);
+
+      blocks.push(`<div class="pdf-block">
+        <div class="pdf-h2">二、已定四段住宿 &amp; 三段内陆航班</div>
+        <div class="pdf-h3">已定酒店</div>
+        <ul class="pdf-ul">${plan.stays.map(s => `<li><strong>${s[0]}｜${s[1]}</strong>：${s[2]}</li>`).join('')}</ul>
+        <div class="pdf-h3">三段内陆航班与出发死线</div>
+        <ul class="pdf-ul">${plan.flightsHtml}</ul>
+      </div>`);
+
+      plan.days.forEach(d => {
+        const briefHtml = `<table class="pdf-table">
+          <thead><tr><th style="width:86px">时间</th><th style="width:130px">地点 / 环节</th><th>一句话要点</th></tr></thead>
+          <tbody>${d.brief.map(r => `<tr><td><b>${r[0]}</b></td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody>
+        </table>`;
+        if (mode === 'brief') {
+          blocks.push(`<div class="pdf-block">
+            <div class="pdf-h2">${d.date} · ${d.city}｜${d.title}</div>
+            <div class="pdf-meta">${d.meta.join(' · ')}</div>
+            ${briefHtml}
+          </div>`);
+        } else {
+          const detailHtml = d.stops.map(s => `<div class="pdf-stop"><div><span class="pdf-time">${s[0]}</span><strong>${s[1]}</strong></div><div>${s[2]}</div><span class="pdf-leg">${s[3]}</span></div>`).join('');
+          blocks.push(`<div class="pdf-block">
+            <div class="pdf-h2">${d.date} · ${d.city}｜${d.title}</div>
+            <div class="pdf-meta">${d.meta.join(' · ')}</div>
+            ${briefHtml}
+            <div class="pdf-h3">${d.date} 详细实操</div>
+            ${detailHtml}
+            <div class="pdf-note">${d.note}</div>
+          </div>`);
+        }
+      });
+
+      if (mode === 'full') {
+        const guidePanels = [...document.querySelectorAll('#guides .panel')];
+        guidePanels.slice(1).forEach(p => {
+          blocks.push(`<div class="pdf-block"><div class="pdf-h2">交通与避坑 · ${p.querySelector('h3')?.innerText || ''}</div>${p.innerHTML.replace(/<span class="badge-warn"[\s\S]*?<\/span>/, '').replace(/<h3>[\s\S]*?<\/h3>/, '')}</div>`);
+        });
+        const costPanels = [...document.querySelectorAll('#costs .panel')];
+        costPanels.forEach(p => {
+          blocks.push(`<div class="pdf-block"><div class="pdf-h2">门票与交通参考 · ${p.querySelector('h3')?.innerText || ''}</div>${p.innerHTML.replace(/<span class="badge-warn"[\s\S]*?<\/span>/, '').replace(/<h3>[\s\S]*?<\/h3>/, '')}</div>`);
+        });
+        blocks.push(`<div class="pdf-block"><div class="pdf-h2">出发前核对清单</div><ul class="pdf-ul">${checklist.map(c => `<li>☐ ${c}</li>`).join('')}</ul></div>`);
+      }
+
+      wrap.innerHTML = styleBlock + blocks.join('');
+      document.body.appendChild(wrap);
+      return wrap;
+    }
+
+    async function exportPdf(mode) {
+      setMenuOpen(false);
+      const label = mode === 'brief' ? '简略版' : '完整版';
+      const filename = `土耳其8天7晚攻略-${label}.pdf`;
+      exportToggle.disabled = true;
+      exportToggle.textContent = '生成中…';
+      showToast(`正在准备${label} PDF…`, 0);
+
+      let container = null;
+      try {
+        await ensurePdfLibs();
+        container = buildPdfContainer(mode);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 10;
+        const usableW = pageW - margin * 2;
+        const usableH = pageH - margin * 2;
+        let cursorY = margin;
+
+        const blockEls = [...container.querySelectorAll('.pdf-block')];
+        for (let i = 0; i < blockEls.length; i++) {
+          showToast(`正在排版 ${label}（${i + 1}/${blockEls.length}）…`, 0);
+          const canvas = await window.html2canvas(blockEls[i], {
+            scale: 1.6,
+            backgroundColor: '#ffffff',
+            useCORS: true,
+            logging: false
+          });
+          const imgW = usableW;
+          const imgH = (canvas.height * imgW) / canvas.width;
+
+          if (imgH <= usableH) {
+            if (cursorY + imgH > pageH - margin && cursorY > margin) {
+              pdf.addPage();
+              cursorY = margin;
+            }
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', margin, cursorY, imgW, imgH, undefined, 'FAST');
+            cursorY += imgH + 3;
+          } else {
+            // 超长单块按页高平滑切片，防止 iPhone 内存溢出与内容截断
+            const pxPerMm = canvas.width / imgW;
+            const slicePxH = Math.floor(usableH * pxPerMm);
+            let offsetY = 0;
+            while (offsetY < canvas.height) {
+              if (cursorY > margin) {
+                pdf.addPage();
+                cursorY = margin;
+              }
+              const curH = Math.min(slicePxH, canvas.height - offsetY);
+              const slice = document.createElement('canvas');
+              slice.width = canvas.width;
+              slice.height = curH;
+              slice.getContext('2d').drawImage(canvas, 0, offsetY, canvas.width, curH, 0, 0, canvas.width, curH);
+              const drawH = (curH * imgW) / canvas.width;
+              pdf.addImage(slice.toDataURL('image/jpeg', 0.92), 'JPEG', margin, cursorY, imgW, drawH, undefined, 'FAST');
+              offsetY += curH;
+              cursorY += drawH + 3;
+            }
+          }
+        }
+
+        const blob = pdf.output('blob');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        showToast(`已生成：${filename}`, 3500);
+      } catch (err) {
+        // 离线或网络异常时无缝回退系统打印（iPhone 打印页双指放大可存 PDF）
+        document.body.classList.toggle('print-brief', mode === 'brief');
+        showToast('已切换系统打印存 PDF', 2500);
+        setTimeout(() => {
+          window.print();
+          document.body.classList.remove('print-brief');
+        }, 200);
+      } finally {
+        if (container) container.remove();
+        exportToggle.disabled = false;
+        exportToggle.textContent = '导出 PDF ▾';
+      }
+    }
+
+    exportMenu.addEventListener('click', e => {
+      const btn = e.target.closest('[data-pdf]');
+      if (!btn) return;
+      exportPdf(btn.dataset.pdf);
     });
 
     renderCustomDay('2');
