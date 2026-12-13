@@ -1,0 +1,21 @@
+{
+  "description": "草坪保卫战 - 微信小游戏 Demo",
+  "packOptions": {
+    "ignore": [
+      { "type": "file", "value": "index.html" },
+      { "type": "file", "value": "README.md" },
+      { "type": "folder", "value": "test" }
+    ]
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "minified": false,
+    "postcss": false
+  },
+  "compileType": "game",
+  "libVersion": "3.4.0",
+  "appid": "touristappid",
+  "projectname": "lawn-defense"
+}

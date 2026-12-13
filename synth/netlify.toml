@@ -1,0 +1,3 @@
+# 喵波音序实验室 · synth.vancats.me —— 纯静态单站直发
+[build]
+  publish = "."

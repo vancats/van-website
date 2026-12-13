@@ -1,0 +1,3 @@
+# 同时兼容 Cloudflare Pages 与 Netlify；/api/* 在 Netlify 由 netlify.toml 处理，在 CF 由 Pages Functions 处理
+/go/*  /index.html?go=:splat  200
+# /feed.xml 与 /feed.json 由 build-dist.mjs 生成静态文件；不在此改写到 /api，避免 Cloudflare 上遮蔽静态资源

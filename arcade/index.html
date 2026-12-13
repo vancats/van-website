@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>喵星街机厅 · Neon Cat Arcade</title>
+<meta name="description" content="VanCats 的复古未来霓虹街机厅：赛博夜猫跑酷、黑洞引力破壁、量子矩阵破译，三款街机卡带打开即玩。">
+<meta name="theme-color" content="#05040d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305040d'/%3E%3Cpath d='M6 24V9l5 4h10l5-4v15z' fill='none' stroke='%2300f0ff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='18' r='1.6' fill='%23ff2e88'/%3E%3Ccircle cx='20' cy='18' r='1.6' fill='%23ff2e88'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/arcade.css">
+<script defer src="/sdk/van-probe.js" data-site="arcade" onerror="this.onerror=null;this.src='https://vancats.me/sdk/van-probe.js'"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/runner.js"></script>
+<script defer src="js/breaker.js"></script>
+<script defer src="js/grid.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a id="homeBadge" class="badge" href="/" title="返回 VanCats 主站"><span class="badge-arrow">←</span><span class="badge-dot"></span>vancats.me</a>
+  <div class="brand"><b>喵星街机厅</b><i>NEON CAT ARCADE</i></div>
+  <div class="top-actions">
+    <button id="btnSound" class="chip" type="button" aria-pressed="true" title="音效开关（M）">🔊 音效</button>
+    <button id="btnCrt" class="chip" type="button" aria-pressed="true" title="CRT 扫描线开关（C）">📺 CRT</button>
+    <button id="btnFs" class="chip" type="button" title="全屏">⛶</button>
+  </div>
+</header>
+
+<main class="hall">
+  <section class="cabinet" aria-label="街机框体">
+    <div class="marquee"><span>NEON</span> CAT <span>ARCADE</span></div>
+    <nav class="carts" id="carts" aria-label="游戏卡带"></nav>
+    <div class="bezel">
+      <div class="screen crt-on" id="screen">
+        <canvas id="game" width="800" height="480" aria-label="游戏画面"></canvas>
+        <div class="hud" id="hud" hidden>
+          <span class="pill"><em>得分</em><b id="hScore">0</b></span>
+          <span class="pill"><em>最高</em><b id="hBest">0</b></span>
+          <span class="pill"><em>连击</em><b id="hCombo">-</b></span>
+          <span class="pill"><em id="hLifeL">生命</em><b id="hLife">-</b></span>
+          <span class="pill"><em>进度</em><b id="hExtra">-</b></span>
+          <button class="pause" id="btnPause" type="button" title="暂停（P）">❚❚</button>
+        </div>
+        <div class="overlay" id="overlay"></div>
+        <div class="crt" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="deck">
+      <div class="joy" aria-hidden="true"><i></i></div>
+      <div class="pad" id="pad"></div>
+      <div class="btns" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="box">
+      <h2>🏆 高分榜</h2>
+      <div class="tabs" id="boardTabs"></div>
+      <ol class="board" id="board"></ol>
+      <div class="nick"><label for="nick">昵称</label><input id="nick" maxlength="10" placeholder="无名猫" autocomplete="off"></div>
+      <button class="btn ghost wide" id="btnShareBest" type="button">🖼 生成战绩卡片</button>
+    </section>
+    <section class="box">
+      <h2>📊 生涯统计</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section class="box lawn">
+      <h2>🌱 隐藏关卡</h2>
+      <p>来自 VanCats 小游戏矩阵：经典塔防《草坪保卫战》，保卫你的草坪！</p>
+      <a class="btn wide" id="lawnLink" href="/lawn-defense/" target="_blank" rel="noopener">体验《草坪保卫战》 →</a>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">© VanCats · <a id="footHome" href="/">vancats.me</a> · 全部高分仅保存在你的浏览器本地</footer>
+
+<div class="modal" id="shareModal" hidden>
+  <div class="modal-card">
+    <h3>战绩卡片</h3>
+    <img id="shareImg" alt="战绩卡片预览">
+    <div class="modal-actions">
+      <a class="btn" id="shareDl" href="#" download="neon-cat-arcade.png">⬇ 下载 PNG</a>
+      <button class="btn ghost" id="shareClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+<noscript><p style="text-align:center;color:#fff;padding:40px">需要启用 JavaScript 才能游玩街机游戏。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,58 @@
+# 仓库根统一部署（主站 + 全部子站挂载在 vancats.me/<slug>/）
+# 注意：travel/ pbz/ 目录内各自的 netlify.toml 保持不变，继续用于独立站点。
+[build]
+  command = "node build-dist.mjs"
+  publish = "dist"
+  functions = "hub/netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["sdk/**", "hub/bot/**"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# 短链回退：交给主站前端按 slug 解析
+[[redirects]]
+  from = "/go/*"
+  to = "/index.html?go=:splat"
+  status = 200
+
+# 订阅源：dist 内已有静态 feed（静态优先，不加 force）；hub 单目录部署时回落到函数
+[[redirects]]
+  from = "/feed.xml"
+  to = "/.netlify/functions/api/feed.xml"
+  status = 200
+
+[[redirects]]
+  from = "/feed.json"
+  to = "/.netlify/functions/api/feed.json"
+  status = 200
+
+[[headers]]
+  for = "/feed.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+
+[[headers]]
+  for = "/feed.json"
+  [headers.values]
+    Content-Type = "application/feed+json; charset=utf-8"
+
+[[headers]]
+  for = "/sdk/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

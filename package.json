@@ -1,0 +1,15 @@
+{
+  "name": "van-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VanCats 平台：主站 + 子站矩阵，双云（Cloudflare Pages / Netlify）统一打包",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node hub/server.mjs",
+    "build": "node build-dist.mjs",
+    "test": "node sdk/test-telemetry.mjs && node hub/bot/test-bot.mjs",
+    "deploy:cf": "bash deploy/deploy-cloudflare.sh",
+    "deploy:netlify": "bash deploy/deploy-netlify.sh"
+  }
+}

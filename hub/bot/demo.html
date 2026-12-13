@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="obsidian">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VanBot 独立演示 · 可执行 AI 智能体</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111113'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23e8c26a'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./vanbot.css">
+  <style>
+    body { margin: 0; background: #070708; color: #ededed; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; }
+    html[data-theme='light'] body { background: #fafafa; color: #111; }
+    main { max-width: 1280px; margin: 0 auto; padding: 28px 24px; }
+    h1 { font-size: 22px; margin: 0 0 4px; } p { color: #8b8b93; margin: 0 0 20px; font-size: 14px; }
+  </style>
+  <script defer src="/sdk/van-probe.js" data-site="hub"></script>
+</head>
+<body>
+  <main>
+    <h1>⚡ VanBot 指挥中心（独立演示页）</h1>
+    <p>无需任何 API Key 即可使用本地智能引擎。按 ⌘/Ctrl + J 呼出抽屉驾驶舱。主站通过 #vanbot-page-root 与 #vanbot-drawer-root 挂载同一组件。</p>
+    <div id="vanbot-page-root"></div>
+  </main>
+  <div id="vanbot-drawer-root"></div>
+  <script type="module" src="./vanbot.js"></script>
+</body>
+</html>

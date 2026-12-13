@@ -1,0 +1,27 @@
+# Cloudflare Workers + Static Assets 统一部署配置
+# 执行：node build-dist.mjs && npx wrangler deploy
+name = "vancats-me"
+main = "worker.mjs"
+compatibility_date = "2026-12-13"
+compatibility_flags = ["nodejs_compat"]
+
+routes = [
+  { pattern = "vancats.me", custom_domain = true },
+  { pattern = "www.vancats.me", custom_domain = true },
+  { pattern = "arcade.vancats.me", custom_domain = true },
+  { pattern = "pixel.vancats.me", custom_domain = true },
+  { pattern = "synth.vancats.me", custom_domain = true },
+  { pattern = "oracle.vancats.me", custom_domain = true },
+  { pattern = "lawn.vancats.me", custom_domain = true }
+]
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true

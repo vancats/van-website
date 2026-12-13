@@ -1,0 +1,18 @@
+{
+  "_说明": "vancats.me DNS 规划模板（仅供参考，非可直接导入的格式）。<...> 处替换为各平台实际分配的值。",
+  "domain": "vancats.me",
+  "modes": {
+    "all-in-one": "单仓库一站式：仅主站绑定 vancats.me，其余子站通过 vancats.me/<slug>/ 访问，无需额外 DNS。",
+    "split-subdomains": "独立子域名 CNAME 分流：各子站单独绑定 <slug>.vancats.me。"
+  },
+  "records": [
+    { "host": "@",       "type": "CNAME", "target": "vancats-me.pages.dev", "platform": "Cloudflare Pages", "note": "主站 + Pages Functions /api/*（apex 在 Cloudflare DNS 下自动 CNAME flattening）", "proxied": true },
+    { "host": "www",     "type": "CNAME", "target": "vancats-me.pages.dev", "platform": "Cloudflare Pages", "note": "建议再配置 www → apex 的 301 重定向", "proxied": true },
+    { "host": "travel",  "type": "CNAME", "target": "<netlify-travel-site>.netlify.app", "platform": "Netlify", "dir": "travel", "note": "保持现有生产流水线，不改动" },
+    { "host": "pbz",     "type": "CNAME", "target": "<netlify-pbz-site>.netlify.app", "platform": "Netlify", "dir": "pbz", "note": "保持现有生产流水线，不改动" },
+    { "host": "arcade",  "type": "CNAME", "target": "<cf-pages-arcade>.pages.dev 或 <netlify-arcade>.netlify.app", "platform": "Cloudflare Pages 或 Netlify", "dir": "arcade" },
+    { "host": "pixel",   "type": "CNAME", "target": "<cf-pages-pixel>.pages.dev 或 <netlify-pixel>.netlify.app", "platform": "Cloudflare Pages 或 Netlify", "dir": "pixel" },
+    { "host": "synth",   "type": "CNAME", "target": "<cf-pages-synth>.pages.dev 或 <netlify-synth>.netlify.app", "platform": "Cloudflare Pages 或 Netlify", "dir": "synth" },
+    { "host": "oracle",  "type": "CNAME", "target": "<cf-pages-oracle>.pages.dev 或 <netlify-oracle>.netlify.app", "platform": "Cloudflare Pages 或 Netlify", "dir": "oracle" }
+  ]
+}

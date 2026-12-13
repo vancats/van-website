@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>喵波音序实验室 · MeowSynth & Lo-Fi Studio | VanCats</title>
+  <meta name="description" content="纯 WebAudio 合成的 16 步音序器、环境白噪音混音台与霓虹频谱可视化，零采样零依赖。">
+  <meta name="theme-color" content="#0b0818">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="/sdk/van-probe.js" data-site="synth" onerror="this.onerror=null;this.src='https://vancats.me/sdk/van-probe.js'"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">🐾 喵波音序实验室 <small>MeowSynth & Lo-Fi Studio</small></a>
+    <a class="home" href="https://vancats.me" target="_top">← 返回 VanCats 主站</a>
+  </header>
+
+  <main>
+    <section class="stage glass">
+      <canvas id="viz" aria-label="实时频谱与粒子声波画布"></canvas>
+      <div class="transport">
+        <button id="play" class="btn primary" aria-pressed="false">▶ 播放</button>
+        <label class="ctl">BPM <output id="bpmOut">100</output>
+          <input id="bpm" type="range" min="60" max="160" value="100"></label>
+        <label class="ctl">Swing <output id="swingOut">0%</output>
+          <input id="swing" type="range" min="0" max="60" value="0"></label>
+        <label class="ctl">音色
+          <select id="inst"></select></label>
+        <label class="ctl">音序器音量
+          <input id="seqVol" type="range" min="0" max="100" value="80"></label>
+      </div>
+      <div class="actions">
+        <button id="random" class="btn">🎲 随机灵感编曲</button>
+        <button id="clear" class="btn ghost">🧹 清空</button>
+        <button id="share" class="btn">🔗 生成分享链接</button>
+        <button id="rec" class="btn rec">⏺ 录制导出</button>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2>🎚️ 精选曲风预设</h2>
+      <div id="presets" class="chips"></div>
+    </section>
+
+    <section class="glass">
+      <h2>🧮 16 步多轨音序器 <small>点击/拖动绘制 · 旋律采用 A 小调五声音阶，怎么点都好听</small></h2>
+      <div class="grid-wrap"><div id="grid" class="grid"></div></div>
+    </section>
+
+    <div class="two-col">
+      <section class="glass">
+        <h2>🌧️ 环境白噪音混音台 <small>实时程序化合成</small></h2>
+        <div id="mixer" class="mixer"></div>
+      </section>
+      <section class="glass">
+        <h2>🎹 迷你合成器琴键 <small>电脑键盘 A–K 弹奏</small></h2>
+        <div id="keys" class="keys"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>纯 WebAudio API 合成 · 零采样零依赖 · <a href="https://vancats.me" target="_top">vancats.me</a></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

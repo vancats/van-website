@@ -1,0 +1,6 @@
+# Cloudflare Pages 单目录模式（在 hub/ 下执行 wrangler）：静态资源即当前目录，Functions 取自 hub/functions
+# 如需完整子站挂载，请改用仓库根的 wrangler.toml + build-dist.mjs
+name = "vancats-me-hub"
+pages_build_output_dir = "."
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赛博玄学与时空胶囊 · Cyber Oracle &amp; Time Capsule</title>
+<meta name="description" content="极客老黄历、赛博塔罗、量子决策转盘与端到端加密时空胶囊。">
+<meta name="theme-color" content="#07060f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="/sdk/van-probe.js" data-site="oracle" onerror="this.onerror=null;this.src='https://vancats.me/sdk/van-probe.js'"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<header class="top glass">
+  <a class="back" href="https://vancats.me" target="_top">← 返回 vancats.me</a>
+  <span class="logo">CYBER<b>ORACLE</b></span>
+  <nav>
+    <a href="#almanac">黄历</a><a href="#tarot">塔罗</a><a href="#decide">决策</a><a href="#capsule">胶囊</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>赛博玄学与时空胶囊</h1>
+    <p>Cyber Oracle &amp; Time Capsule —— 用确定性随机数算命，用 AES-GCM 封存未来。</p>
+  </section>
+
+  <!-- 1 老黄历 -->
+  <section id="almanac" class="card glass">
+    <h2><span>01</span>极客今日老黄历</h2>
+    <p class="sub" id="alm-date"></p>
+    <div class="alm-grid">
+      <div class="yi"><h3>宜</h3><ul id="alm-yi"></ul></div>
+      <div class="ji"><h3>忌</h3><ul id="alm-ji"></ul></div>
+    </div>
+    <div class="alm-meta">
+      <div><small>幸运语言</small><b id="alm-lang"></b></div>
+      <div><small>幸运终端配色</small><b id="alm-theme"></b><span class="swatches" id="alm-sw"></span></div>
+      <div><small>座位朝向</small><b id="alm-seat"></b></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="alm-shake">🔮 摇一摇 · 求专属签</button>
+      <button class="btn ghost" id="alm-today">回到今日公签</button>
+      <span class="hint" id="alm-tip">手机可直接摇动设备</span>
+    </div>
+  </section>
+
+  <!-- 2 塔罗 -->
+  <section id="tarot" class="card glass">
+    <h2><span>02</span>全息赛博灵感塔罗</h2>
+    <p class="sub">22 张极客大阿卡纳。心中默念问题，抽取过去 / 现在 / 未来三牌阵。</p>
+    <div class="spread" id="spread"></div>
+    <div class="row">
+      <button class="btn" id="tarot-draw">✦ 洗牌并抽三张</button>
+      <button class="btn ghost" id="tarot-export" disabled>导出签文图</button>
+    </div>
+    <div class="reading" id="reading"></div>
+  </section>
+
+  <!-- 3 决策 -->
+  <section id="decide" class="card glass">
+    <h2><span>03</span>量子决策引擎</h2>
+    <div class="decide-grid">
+      <div>
+        <div class="wheel-wrap">
+          <i class="pointer"></i>
+          <canvas id="wheel" width="600" height="600" aria-label="决策转盘"></canvas>
+        </div>
+        <p class="result" id="wheel-result">转动命运之轮</p>
+      </div>
+      <div>
+        <div class="row">
+          <select id="tpl" aria-label="预置模板">
+            <option value="">— 预置模板 —</option>
+            <option>中午吃什么</option><option>先写哪个需求</option><option>去哪旅行</option>
+          </select>
+          <button class="btn" id="spin">⟳ 转！</button>
+        </div>
+        <form class="row" id="opt-form">
+          <input id="opt-input" maxlength="16" placeholder="添加自定义选项" aria-label="新选项">
+          <button class="btn ghost">添加</button>
+        </form>
+        <ul class="opts" id="opts"></ul>
+        <h3 class="coin-h">量子硬币</h3>
+        <div class="coin-stage"><div class="coin" id="coin"><div class="face h">正</div><div class="face t">反</div></div></div>
+        <div class="row"><button class="btn ghost" id="flip">抛硬币</button><span class="result sm" id="coin-result"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 胶囊 -->
+  <section id="capsule" class="card glass">
+    <h2><span>04</span>端到端加密时空胶囊</h2>
+    <p class="sub">AES-GCM-256 + PBKDF2（SHA-256 · 200,000 次迭代）。密文只存在链接里，服务器一无所知。</p>
+    <div id="cap-open" class="cap-open" hidden></div>
+    <form id="cap-form" class="cap-form">
+      <textarea id="cap-msg" required maxlength="4000" placeholder="写给未来的信……"></textarea>
+      <div class="row">
+        <label>解锁时间 <input type="datetime-local" id="cap-time" required></label>
+        <label>暗语 <input type="password" id="cap-pass" required minlength="4" autocomplete="new-password"></label>
+        <label>提示（可选，明文） <input id="cap-hint" maxlength="60"></label>
+      </div>
+      <button class="btn">🔒 封存胶囊</button>
+    </form>
+    <div id="cap-out" class="cap-out" hidden>
+      <input id="cap-url" readonly aria-label="分享链接">
+      <button class="btn ghost" id="cap-copy">复制链接</button>
+    </div>
+    <h3>胶囊舱</h3>
+    <ul class="pod" id="pod"></ul>
+  </section>
+</main>
+<footer>© vancats · 纯属娱乐，Bug 不由塔罗负责</footer>
+<canvas id="export" width="1080" height="1440" hidden></canvas>
+</body>
+</html>
