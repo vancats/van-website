@@ -645,6 +645,28 @@
       margin-bottom: 8px
     }
 
+    .pill-book,
+    .pill-gate {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .pill-book {
+      background: #fbefe2;
+      color: var(--orange);
+      border: 1px solid #e7c5a6
+    }
+
+    .pill-gate {
+      background: #ecf0e8;
+      color: var(--green);
+      border: 1px solid #cdd6c7
+    }
+
     .staygrid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1173,6 +1195,52 @@
             <div class="eyebrow">TICKETS &amp; TRANSPORT</div>
             <h2>门票、包车、坐船与交通参考</h2>
             <p class="sub">仅记录后续可能用到的门票、车子、坐船和公共交通单价参考（不含吃住与机票），实际以现场为准。</p>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:18px">
+          <span class="badge-warn">按时间轴排序 · 预约 vs 现场买</span>
+          <h3>全程可能涉及的门票与预约清单（2号—9号）</h3>
+          <p class="sub" style="margin-bottom:10px">纯景点门票均非强制预约；真正需提前约的是接送机、老爷车与体验项目。淡季（11–3月）景点现场直接买即可，旺季（4–10月）建议网上买免排队票。</p>
+          <div class="spot-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th class="nowrap">时间点</th>
+                  <th>景点 / 项目</th>
+                  <th class="nowrap">购票方式</th>
+                  <th class="nowrap">参考费用</th>
+                  <th>实操提醒</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="nowrap"><b>2号 08:30</b></td><td><strong>IST 接机专车</strong>（可选）</td><td><span class="pill-book">建议预约</span></td><td class="nowrap">¥250–300 / 车</td><td>红眼落地省搬箱；省钱可改 HVL-13 (470 TL)</td></tr>
+                <tr><td class="nowrap"><b>2号 08:00</b></td><td><strong>Istanbulkart 公交卡</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">空卡 165 TL</td><td>机场机器买并充值，两人可共用一张</td></tr>
+                <tr><td class="nowrap"><b>2号 11:15</b></td><td><strong>圣索菲亚大教堂</strong>（入内备选）</td><td><span class="pill-gate">现场买</span></td><td class="nowrap">€25 / 人</td><td>定版外围免费打卡；临时想进二楼可现场买</td></tr>
+                <tr><td class="nowrap"><b>2号 13:25</b></td><td><strong>托普卡帕宫</strong>（主角）</td><td><span class="pill-gate">淡季现场</span></td><td class="nowrap">€49–54 / 人</td><td>旺季建议线上免排队；25岁以下 <strong>ISIC 学生票 400 TL</strong>（仅现场核验）；<strong>周二闭馆</strong></td></tr>
+                <tr><td class="nowrap"><b>2号 晚</b></td><td><strong>地下水宫</strong>（夜场备选）</td><td><span class="pill-gate">淡季现场</span></td><td class="nowrap">日 ~1,950 TL<br>夜 ~3,000 TL</td><td>旺季场地小限流建议提前买；通票不可用</td></tr>
+                <tr><td class="nowrap"><b>3号 13:30</b></td><td><strong>İzmirim Kart 公交卡</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">空卡 200 TL</td><td>ADB 机场连廊站台买；出 İZBAN 必拍 <code>Para İade</code> 退费机</td></tr>
+                <tr><td class="nowrap"><b>3号 傍晚</b></td><td><strong>伊兹密尔海湾渡轮</strong>（可选）</td><td><span class="pill-gate">现场刷卡</span></td><td class="nowrap">35 TL / 人</td><td>去 Bostanlı 日落台阶吹风（5号上午也可补坐）</td></tr>
+                <tr><td class="nowrap"><b>4号 08:40</b></td><td><strong>切什梅往返大巴</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">370 TL / 人/程</td><td><strong>只收现金</strong>；去程坐右侧看海、回程坐左侧看日落</td></tr>
+                <tr><td class="nowrap"><b>4号 13:15</b></td><td><strong>Dolmuş 小巴</strong>（岛内）</td><td><span class="pill-gate">现场上车</span></td><td class="nowrap">35–85 TL / 人</td><td>路边招手，<strong>只收里拉零钱现金</strong></td></tr>
+                <tr><td class="nowrap"><b>4号 15:45</b></td><td><strong>切什梅城堡</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">€6 / 人</td><td>门口直接买，基本不排队</td></tr>
+                <tr><td class="nowrap"><b>5号 18:35</b></td><td><strong>ASR → 格雷梅接机</strong></td><td><span class="pill-book">提前预约</span></td><td class="nowrap">拼车 €10–15/人<br>专车 €60–90/车</td><td>提前把航班号发给格迪克洞穴酒店安排</td></tr>
+                <tr><td class="nowrap"><b>6号 05:00</b></td><td><strong>老爷车追热气球</strong>（7号兜底）</td><td><span class="pill-book">提前预约</span></td><td class="nowrap">€50–120 / 车</td><td>本地代理/WhatsApp 谈价，确认停飞可顺延或退款</td></tr>
+                <tr><td class="nowrap"><b>6号 10:30</b></td><td><strong>卡帕北线/红线包车</strong></td><td><span class="pill-book">建议预约</span></td><td class="nowrap">€80–120 / 车</td><td>5h 私人包车最省心；也可自行坐镇上现金公交</td></tr>
+                <tr><td class="nowrap"><b>6号 10:30</b></td><td><strong>格雷梅露天博物馆</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">€20 / 人</td><td>黑暗教堂另 €6–7，<strong>仅园区内现场单独购买</strong></td></tr>
+                <tr><td class="nowrap"><b>6号 12:30</b></td><td><strong>帕夏贝 &amp; Zelve 联票</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">€12 / 人</td><td>现场直接买</td></tr>
+                <tr><td class="nowrap"><b>6号 14:30</b></td><td><strong>乌奇希萨尔城堡</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">约 250–300 TL</td><td>现场直接买（旁有免费小城堡可钻洞）</td></tr>
+                <tr><td class="nowrap"><b>6号 17:00</b></td><td><strong>格雷梅日落观景台</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">30 TL / 人</td><td><strong>只可刷卡</strong>，提前 1h 到防排队、穿羽绒服</td></tr>
+                <tr><td class="nowrap"><b>7号 上午</b></td><td><strong>地下城</strong>（可选）</td><td><span class="pill-gate">现场买</span></td><td class="nowrap">€13 / 人</td><td>代林库尤 / 凯马克勒二选一；别报绿线大团</td></tr>
+                <tr><td class="nowrap"><b>7号 16:30</b></td><td><strong>玫瑰谷骑马 / ATV 越野</strong></td><td><span class="pill-book">建议预约</span></td><td class="nowrap">€25–35 / 匹(辆)</td><td>提前 1 天约好日落场次（含接送）；嫌灰大选骑马</td></tr>
+                <tr><td class="nowrap"><b>8号 08:15</b></td><td><strong>格雷梅 → ASR 送机</strong></td><td><span class="pill-book">提前预约</span></td><td class="nowrap">拼车 €10–15/人<br>专车 €60–90/车</td><td>ASR 无自助值机！拼车 08:15–08:30 走、专车 08:45 走</td></tr>
+                <tr><td class="nowrap"><b>8号 13:45</b></td><td><strong>IST 接机专车</strong>（可选）</td><td><span class="pill-book">建议预约</span></td><td class="nowrap">¥250–300 / 车</td><td>直达 Orientbank 省折腾；也可 HVL-13 / M11+M2+T1</td></tr>
+                <tr><td class="nowrap"><b>8号 17:15</b></td><td><strong>皮埃尔·洛蒂山缆车</strong></td><td><span class="pill-gate">现场刷卡</span></td><td class="nowrap">标准单次票价</td><td>站台直接刷 <code>Istanbulkart</code></td></tr>
+                <tr><td class="nowrap"><b>9号 10:30</b></td><td><strong>独立大街 T2 叮叮车</strong></td><td><span class="pill-gate">现场刷卡</span></td><td class="nowrap">35–40 TL / 人</td><td>直接刷 <code>Istanbulkart</code>（起终点停 5m 好拍）</td></tr>
+                <tr><td class="nowrap"><b>9号 11:30</b></td><td><strong>加拉塔石塔</strong>（登塔备选）</td><td><span class="pill-gate">现场买</span></td><td class="nowrap">€30 / 人</td><td>定版已选高空咖啡馆平替，省掉 €30</td></tr>
+                <tr><td class="nowrap"><b>9号 12:30</b></td><td><strong>博斯普鲁斯短线游船</strong></td><td><span class="pill-gate">现场买</span></td><td class="nowrap">约 300 TL / €10–15</td><td><code>Eminönü</code> 码头现场买（多收现金），约每小时一班</td></tr>
+                <tr><td class="nowrap"><b>9号 14:30</b></td><td><strong>跨欧亚市政渡轮</strong></td><td><span class="pill-gate">现场刷卡</span></td><td class="nowrap">65.21 TL / 人</td><td><code>Eminönü ⇄ Kadıköy</code>，16:10 前务必返程</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
         <div class="guidegrid">
