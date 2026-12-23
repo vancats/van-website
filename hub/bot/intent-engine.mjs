@@ -17,6 +17,7 @@ export const THEMES = [
 ];
 
 export const APPS = [
+  { id: 'cleanbar', name: 'Van CleanBar', aliases: ['cleanbar', 'clean bar', '菜单栏', '顶部栏', '隐藏图标', '胶囊'], repo: 'https://github.com/vancats/van-cleanbar', desc: '原生 macOS 顶部菜单栏图标与保护覆盖实时活动隐藏工具', install: 'curl -fsSL https://raw.githubusercontent.com/vancats/van-cleanbar/main/scripts/install.sh | bash' },
   { id: 'quickbar', name: 'Van QuickBar', aliases: ['quickbar', 'quick bar', '启动器', 'alfred'], repo: 'https://github.com/vancats/van-quick-bar', desc: '原生 Swift 启动器：应用启动、Spotlight 检索、搜索与多源翻译', install: 'curl -fsSL https://raw.githubusercontent.com/vancats/van-quick-bar/main/install.sh | bash' },
   { id: 'rightclick', name: 'Van RightClick', aliases: ['rightclick', 'right click', '右键'], repo: 'https://github.com/vancats/van-rightclick', desc: 'Finder 右键增强：新建文件、彻底删除、打开方式、剪切与拷贝路径', install: 'curl -fsSL https://raw.githubusercontent.com/vancats/van-rightclick/main/scripts/install.sh | bash' },
   { id: 'shortcut', name: 'Van Shortcut Launcher', aliases: ['shortcut', 'launcher', '快捷键', 'thor'], repo: 'https://github.com/vancats/van-shortcut-launcher', desc: '为任意应用绑定全局快捷键，一键启动 / 呼出 / 隐藏', install: 'curl -fsSL https://raw.githubusercontent.com/vancats/van-shortcut-launcher/main/install.sh | bash' },

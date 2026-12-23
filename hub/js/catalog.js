@@ -40,7 +40,14 @@ export const SITES = [
 
 export const APPS = [
   {
-    id: 'quickbar', name: 'Van QuickBar', app: 'QuickBar.app', version: '1.0.10', bundleId: 'me.vancats.quickbar',
+    id: 'cleanbar', name: 'Van CleanBar', app: 'CleanBar.app', version: '0.1.4', bundleId: 'me.vancats.cleanbar',
+    desc: '原生 macOS 顶部菜单栏图标与保护覆盖实时活动隐藏工具（纯 Swift / AppKit）。',
+    highlights: ['自由隐藏菜单栏任意图标与系统保护覆盖', '隐藏顶部蓝色胶囊实时活动并防唤醒反弹', 'LaunchAgent 开机自启 + latest.json 自动更新'],
+    repo: 'https://github.com/vancats/van-cleanbar',
+    install: 'curl -fsSL https://raw.githubusercontent.com/vancats/van-cleanbar/main/scripts/install.sh | bash',
+  },
+  {
+    id: 'quickbar', name: 'Van QuickBar', app: 'QuickBar.app', version: '1.0.12', bundleId: 'me.vancats.quickbar',
     desc: '原生 Swift 启动器：应用启动、Spotlight 文件检索、Google 搜索与多源实时翻译。',
     highlights: ['应用 → 文件 → Google 统一排序', '有道 / OpenAI 兼容模型翻译', '免辅助功能权限，9 个 Swift 文件'],
     repo: 'https://github.com/vancats/van-quick-bar',
@@ -61,7 +68,7 @@ export const APPS = [
     install: 'curl -fsSL https://raw.githubusercontent.com/vancats/van-shortcut-launcher/main/install.sh | bash',
   },
   {
-    id: 'snapflow', name: 'Van SnapFlow', app: 'SnapFlow.app', version: '0.1.9', bundleId: 'me.vancats.snapflow',
+    id: 'snapflow', name: 'Van SnapFlow', app: 'SnapFlow.app', version: '0.1.12', bundleId: 'me.vancats.snapflow',
     desc: '窗口分屏 + AltTab 风格实时缩略图切窗（Swift / AppKit / ScreenCaptureKit）。',
     highlights: ['15 项分屏与调度快捷键', '双模式实时缩略图切窗', '固定签名，更新无需重新授权'],
     repo: 'https://github.com/vancats/van-snapflow',
