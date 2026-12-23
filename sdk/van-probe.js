@@ -10,10 +10,7 @@
   var RING = 400, ONLINE_MS = 60000, BEAT_MS = 15000, FLUSH_MS = 5000, BUCKETS = 30;
   var SITES = ['hub', 'travel', 'pbz', 'arcade', 'pixel', 'synth', 'oracle', 'lawn-defense'];
   var WINDOWS = { '15m': 9e5, '1h': 36e5, '6h': 216e5, '24h': 864e5, '7d': 6048e5 };
-  // 与 telemetry-core.mjs 保持一致的种子参数
-  var SEED_RATE = { hub: 3, travel: 1.6, pbz: 1, arcade: 2.2, pixel: 1.3, synth: 0.9, oracle: 1.1, 'lawn-defense': 0.7 };
-  var SEED_EVENT = { arcade: 'arcade_highscore', pixel: 'pixel_artwork_saved', synth: 'synth_beat_created', oracle: 'oracle_interaction', hub: 'hub_nav' };
-  var SEED_VITALS = { ttfb: 180, fcp: 1100, lcp: 1900, cls: 0.03 };
+  var SIM_EVENT = { arcade: 'arcade_highscore', pixel: 'pixel_artwork_saved', synth: 'synth_beat_created', oracle: 'oracle_interaction', hub: 'hub_nav' };
 
   var cfg = { site: null, endpoint: null, heartbeat: true, network: true };
   var started = false, sid = null, listeners = [], bc = null, seen = {}, seenN = 0;
@@ -227,27 +224,14 @@
     return function () { var i = listeners.indexOf(fn); if (i > -1) listeners.splice(i, 1); };
   }
 
-  // ---------- 本地聚合（与 /api/telemetry 同构） ----------
-  function hash01(str) {
-    var h = 2166136261;
-    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13;
-    return ((h >>> 0) % 100000) / 100000;
-  }
-  function seedBucket(site, start, bucketMs, frac) {
-    var hour = new Date(start).getUTCHours();
-    var diurnal = 1 + 0.4 * Math.sin(((hour - 8) / 24) * 2 * Math.PI);
-    var noise = 0.8 + 0.4 * hash01(site + ':' + start);
-    var pv = Math.round((SEED_RATE[site] || 0.5) * diurnal * noise * (bucketMs / 6e4) * frac);
-    return { pv: pv, errors: pv && hash01(site + 'e' + start) < 0.12 ? 1 : 0, custom: Math.round(pv * 0.15) };
-  }
+  // ---------- 本地聚合（与 /api/telemetry 同构，纯真实采集，无假种子） ----------
   function mean(a) { if (!a.length) return null; var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s / a.length; }
 
   function getLocalSnapshot(opts) {
     opts = opts || {};
     var t = now(), span = typeof opts.window === 'number' && opts.window > 0 ? Math.min(opts.window, WINDOWS['7d']) : WINDOWS[opts.window] || WINDOWS['1h'];
     var bucketMs = span / BUCKETS, since = t - span, first = Math.floor(t / bucketMs) * bucketMs - (BUCKETS - 1) * bucketMs;
-    var seedOn = opts.seed !== false, events = lsGet().filter(function (e) { return e && e.ts >= since; });
+    var events = lsGet().filter(function (e) { return e && e.ts >= since; });
     var only = opts.site ? String(opts.site).toLowerCase() : null, names = SITES.slice();
     events.forEach(function (e) { if (e.site && names.indexOf(e.site) < 0) names.push(e.site); });
     if (only) names = [only];
@@ -255,19 +239,9 @@
     for (i = 0; i < BUCKETS; i++) timeline.push({ t: first + i * bucketMs, pv: 0, errors: 0, customEvents: 0, seed: 0 });
     function bucketOf(ts) { return timeline[Math.min(BUCKETS - 1, Math.max(0, Math.floor((ts - first) / bucketMs)))]; }
     names.forEach(function (n) {
-      var s = bySite[n] = { pv: 0, uv: 0, online: 0, errors: 0, customEvents: 0, vitals: { ttfb: null, fcp: null, lcp: null, cls: null }, status: 'unknown', latencyMs: null, lastSeen: null, topEvents: [], _uv: {}, _ev: {}, _vit: { ttfb: [], fcp: [], lcp: [], cls: [] } };
-      if (!seedOn) return;
-      var ssum = 0;
-      timeline.forEach(function (b, k) {
-        var g = seedBucket(n, b.t, bucketMs, k === BUCKETS - 1 ? Math.min(1, (t - b.t) / bucketMs) : 1);
-        s.pv += g.pv; s.errors += g.errors; s.customEvents += g.custom; ssum += g.custom;
-        b.pv += g.pv; b.errors += g.errors; b.customEvents += g.custom; b.seed += g.pv;
-      });
-      s.uv = Math.round(s.pv * 0.4);
-      if (ssum) s._ev[SEED_EVENT[n] || 'custom'] = ssum;
-      for (var v in SEED_VITALS) s._vit[v].push(SEED_VITALS[v] * (0.85 + 0.3 * hash01(n + v)));
+      bySite[n] = { pv: 0, uv: 0, online: 0, errors: 0, customEvents: 0, vitals: { ttfb: null, fcp: null, lcp: null, cls: null }, status: 'unknown', latencyMs: null, lastSeen: null, topEvents: [], _uv: {}, _ev: {}, _vit: { ttfb: [], fcp: [], lcp: [], cls: [] } };
     });
-    var recent = [], beats = {};
+    var recent = [], beats = {}, probes = {};
     events.forEach(function (e) {
       var s = bySite[e.site]; if (!s) return;
       s.lastSeen = Math.max(s.lastSeen || 0, e.ts);
@@ -275,6 +249,7 @@
       else if (e.type === 'error') { s.errors++; bucketOf(e.ts).errors++; }
       else if (e.type === 'custom') { s.customEvents++; bucketOf(e.ts).customEvents++; s._ev[e.name] = (s._ev[e.name] || 0) + 1; }
       else if (e.type === 'vitals' && e.vitals) for (var k in e.vitals) if (s._vit[k]) s._vit[k].push(e.vitals[k]);
+      else if (e.type === 'probe') probes[e.site] = { ok: e.ok !== false, latencyMs: e.latencyMs };
       if (e.type === 'leave') delete beats[e.site + '|' + e.sid]; else if (e.type !== 'probe') beats[e.site + '|' + e.sid] = e.ts;
       if (e.type === 'pageview' || e.type === 'error' || e.type === 'custom') recent.push(e);
     });
@@ -287,7 +262,9 @@
       s.uv += Object.keys(s._uv).length;
       ['ttfb', 'fcp', 'lcp'].forEach(function (k) { var m = mean(s._vit[k]); s.vitals[k] = m == null ? null : Math.round(m); });
       var c = mean(s._vit.cls); s.vitals.cls = c == null ? null : Math.round(c * 1000) / 1000;
-      if (seedOn || s.lastSeen) { s.status = 'up'; if (seedOn) s.latencyMs = Math.round(60 + 140 * hash01(n + 'lat')); }
+      var p = probes[n];
+      if (p) { s.latencyMs = p.latencyMs == null ? null : Math.round(p.latencyMs); s.status = !p.ok ? 'down' : p.latencyMs > 1500 ? 'degraded' : 'up'; }
+      else if (s.lastSeen) { s.status = 'up'; }
       s.topEvents = Object.keys(s._ev).map(function (k) { return { name: k, count: s._ev[k] }; }).sort(function (a, b) { return b.count - a.count; }).slice(0, 5);
       if (s.vitals.lcp != null) lcps.push(s.vitals.lcp);
       totals.pv += s.pv; totals.uv += s.uv; totals.online += s.online; totals.errors += s.errors; totals.customEvents += s.customEvents;
@@ -304,7 +281,7 @@
     return {
       totals: totals, bySite: bySite,
       recentEvents: recent.slice(-50).reverse().map(function (e) { return { ts: e.ts, type: e.type, site: e.site, name: e.name, message: e.message, path: e.path, sim: e.sim || undefined }; }),
-      alerts: alerts, timeline: timeline, seeded: seedOn, generatedAt: t, source: 'local'
+      alerts: alerts, timeline: timeline, seeded: false, generatedAt: t, source: 'local'
     };
   }
 
@@ -323,7 +300,7 @@
       var site = mode === 'errors' || mode === 'slow' ? target : SITES[Math.floor(Math.random() * SITES.length)];
       if (mode === 'spike' || mode === 'chaos' || i % 4 === 0) {
         mk('pageview', site, { ref: 'https://news.ycombinator.com/' });
-        mk('custom', site, { name: SEED_EVENT[site] || 'sim_event', payload: { score: Math.floor(Math.random() * 9999) } });
+        mk('custom', site, { name: SIM_EVENT[site] || 'sim_event', payload: { score: Math.floor(Math.random() * 9999) } });
       }
       if (mode === 'errors' || mode === 'chaos') mk('error', site, { message: ['TypeError: x is undefined', 'ReferenceError: foo is not defined', 'Unhandled rejection: 503'][i % 3], stack: 'at sim (演练)' });
       if (mode === 'slow' || mode === 'chaos') mk('vitals', site, { vitals: { ttfb: 900, fcp: 3200, lcp: 5200 + Math.random() * 1500, cls: 0.31 } });

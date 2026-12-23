@@ -84,7 +84,7 @@ export function normalizeEvent(raw, now = Date.now()) {
 }
 
 // ---------- 存储与聚合 ----------
-export function createTelemetryStore(initialSeed = true) {
+export function createTelemetryStore(initialSeed = false) {
   const events = [];                 // 环形缓冲
   const sessions = new Map();        // `${site}|${sid}` → lastTs（在线判定）
   const probes = new Map();          // site → { latencyMs, ok, status, ts }
@@ -248,6 +248,7 @@ export const DEFAULT_PROBE_TARGETS = [
   { slug: 'pixel', name: '像素猫宇宙工坊', url: 'https://pixel.vancats.me' },
   { slug: 'synth', name: '喵波音序实验室', url: 'https://synth.vancats.me' },
   { slug: 'oracle', name: '赛博玄学与时空胶囊', url: 'https://oracle.vancats.me' },
+  { slug: 'lawn-defense', name: '草坪保卫战', url: 'https://lawn.vancats.me' },
   { slug: 'github', name: 'GitHub 仓库主页', url: 'https://github.com/vancats' },
 ];
 export function localTargets(base = 'http://127.0.0.1:4321') {

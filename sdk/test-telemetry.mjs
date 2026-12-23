@@ -22,6 +22,15 @@ const checkShape = (s) => {
 };
 
 console.log('telemetry-core.mjs');
+await t('默认零种子：无访问时为真实 0，无伪造数据', () => {
+  const st = createTelemetryStore();
+  const s = st.getSummary();
+  checkShape(s);
+  assert.equal(s.seeded, false);
+  assert.deepEqual(s.totals, { pv: 0, uv: 0, online: 0, errors: 0, customEvents: 0, avgLcpMs: 0 });
+  assert.ok(Object.values(s.bySite).every((x) => x.pv === 0 && x.status === 'unknown' && x.latencyMs === null));
+});
+
 await t('ingest：单条/批量/非法/过量', () => {
   const st = createTelemetryStore(false);
   assert.deepEqual(st.ingest({ type: 'pageview', site: 'arcade', sid: 'a' }), { accepted: 1, rejected: 0 });
@@ -189,11 +198,13 @@ await t('自动初始化 + PV + track + 本地快照同构', () => {
   P.reportError(new Error('boom'), { where: 'test' });
   const s = P.getLocalSnapshot({ window: '15m' });
   checkShape(s);
-  assert.ok(s.bySite.arcade.pv >= 1 && s.bySite.arcade.uv >= 1 && s.bySite.arcade.online === 1);
+  assert.equal(s.seeded, false, '默认零种子，无伪造流量');
+  assert.equal(s.bySite.arcade.pv, 1);
+  assert.equal(s.bySite.arcade.uv, 1);
+  assert.equal(s.bySite.arcade.online, 1);
+  assert.equal(s.bySite.hub.pv, 0, '未访问站点保持诚实的 0');
   assert.ok(s.bySite.arcade.topEvents.some((e) => e.name === 'arcade_highscore'));
   assert.ok(s.recentEvents.some((e) => e.type === 'error' && e.message === 'boom'));
-  assert.equal(s.seeded, true);
-  assert.equal(P.getLocalSnapshot({ seed: false }).bySite.hub.pv, 0);
   const stored = JSON.parse(shared.get('vancats_telemetry_v1'));
   assert.ok(stored.some((e) => e.type === 'pageview' && e.vw === 1280 && e.ref === 'https://google.com/'));
 });

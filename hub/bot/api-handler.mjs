@@ -1,6 +1,6 @@
 // VanCats 统一后端 API：Web Fetch 标准 Request -> Response。
 // 同时供 Cloudflare Pages Functions、Netlify Functions v2 与本地 Node server.mjs 使用。
-import { detectIntent, roast, flavor, systemPrompt, HELP_TEXT, SITES, APPS, LABS, THEMES, TOOLS, PERSONAS } from './intent-engine.mjs';
+import { detectIntent, flavor, systemPrompt, buildDigestMarkdown, HELP_TEXT, SITES, APPS, LABS, THEMES, TOOLS, PERSONAS } from './intent-engine.mjs';
 import * as bundledTelemetryCore from '../../sdk/telemetry-core.mjs';
 import { SEED_NOTES, TIMELINE, APPS as CATALOG_APPS } from '../js/catalog.js';
 export { systemPrompt };
@@ -16,14 +16,13 @@ const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(dat
 const STARTED = Date.now();
 
 // ---------------- 遥测核心：优先复用 sdk/telemetry-core.mjs，失败则内置兜底 ----------------
-// 静态导入：保证 Cloudflare/Netlify 的 esbuild 把真实核心打进 Serverless 包
 async function loadCore(injected) {
   const m = injected || bundledTelemetryCore;
   return m?.createTelemetryStore ? m : null;
 }
 
 const SEED_SITES = SITES.map((s) => s.slug);
-function createFallbackStore(seed = true) {
+function createFallbackStore(seed = false) {
   const events = [];
   const rnd = (a, b) => Math.round(a + Math.random() * (b - a));
   if (seed) {
@@ -43,27 +42,31 @@ function createFallbackStore(seed = true) {
     },
     getSummary({ site } = {}) {
       const by = {}; const now = Date.now(); const sessions = new Set(); const online = new Set();
+      for (const sSlug of (site ? [site] : SEED_SITES)) {
+        by[sSlug] = { pv: 0, uv: 0, online: 0, errors: 0, customEvents: 0, vitals: { ttfb: null, fcp: null, lcp: null, cls: null }, status: 'unknown', latencyMs: null, lastSeen: null, topEvents: {}, _u: new Set(), _o: new Set() };
+      }
       for (const e of events) {
         if (site && e.site !== site) continue;
-        const s = by[e.site] ||= { pv: 0, uv: 0, online: 0, errors: 0, customEvents: 0, vitals: { ttfb: null, fcp: null, lcp: null, cls: null }, status: 'up', latencyMs: null, lastSeen: 0, topEvents: {}, _u: new Set(), _o: new Set() };
-        if (e.type === 'pageview') { s.pv++; s._u.add(e.sessionId); sessions.add(e.sessionId); }
+        const s = by[e.site] ||= { pv: 0, uv: 0, online: 0, errors: 0, customEvents: 0, vitals: { ttfb: null, fcp: null, lcp: null, cls: null }, status: 'unknown', latencyMs: null, lastSeen: null, topEvents: {}, _u: new Set(), _o: new Set() };
+        if (e.type === 'pageview') { s.pv++; s._u.add(e.sessionId || e.sid || 'anon'); sessions.add(e.sessionId || e.sid || 'anon'); }
         if (e.type === 'error') s.errors++;
         if (e.type === 'custom' || e.name) { s.customEvents++; const n = e.name || e.type; s.topEvents[n] = (s.topEvents[n] || 0) + 1; }
-        if (e.type === 'vitals' && e.metrics) Object.assign(s.vitals, Object.fromEntries(Object.entries(e.metrics).filter(([, v]) => typeof v === 'number')));
-        if (now - e.ts < 120e3) { s._o.add(e.sessionId); online.add(e.sessionId); }
-        s.lastSeen = Math.max(s.lastSeen, e.ts);
+        const vit = e.vitals || e.metrics;
+        if (e.type === 'vitals' && vit) Object.assign(s.vitals, Object.fromEntries(Object.entries(vit).filter(([, v]) => typeof v === 'number')));
+        if (now - e.ts < 120e3) { s._o.add(e.sessionId || e.sid || 'anon'); online.add(e.sessionId || e.sid || 'anon'); }
+        s.lastSeen = Math.max(s.lastSeen || 0, e.ts);
       }
       const bySite = {}; let lcpSum = 0; let lcpN = 0;
       for (const [k, s] of Object.entries(by)) {
         const { _u, _o, ...rest } = s; rest.uv = _u.size; rest.online = _o.size;
         rest.topEvents = Object.entries(rest.topEvents).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([name, count]) => ({ name, count }));
         if (rest.vitals.lcp) { lcpSum += rest.vitals.lcp; lcpN++; }
-        rest.status = rest.errors > 5 ? 'degraded' : 'up';
+        if (rest.lastSeen) rest.status = rest.errors > 5 ? 'degraded' : 'up';
         bySite[k] = rest;
       }
-      const totals = Object.values(bySite).reduce((t, s) => ({ pv: t.pv + s.pv, uv: t.uv, online: t.online, errors: t.errors + s.errors, customEvents: t.customEvents + s.customEvents, avgLcpMs: t.avgLcpMs }), { pv: 0, uv: sessions.size, online: online.size, errors: 0, customEvents: 0, avgLcpMs: lcpN ? Math.round(lcpSum / lcpN) : null });
+      const totals = Object.values(bySite).reduce((t, s) => ({ pv: t.pv + s.pv, uv: t.uv, online: t.online, errors: t.errors + s.errors, customEvents: t.customEvents + s.customEvents, avgLcpMs: t.avgLcpMs }), { pv: 0, uv: sessions.size, online: online.size, errors: 0, customEvents: 0, avgLcpMs: lcpN ? Math.round(lcpSum / lcpN) : 0 });
       const alerts = Object.entries(bySite).filter(([, s]) => s.errors > 5 || (s.vitals.lcp || 0) > 4000).map(([k, s]) => ({ site: k, level: 'warn', message: s.errors > 5 ? `${k} 错误数 ${s.errors} 超过阈值` : `${k} LCP ${Math.round(s.vitals.lcp)}ms 过慢` }));
-      return { totals, bySite, recentEvents: events.slice(-30).reverse(), alerts, timeline: [], source: 'fallback' };
+      return { totals, bySite, recentEvents: events.slice(-30).reverse(), alerts, timeline: [], seeded: !!seed, source: 'fallback' };
     },
     simulate({ mode = 'spike', count = 25 } = {}) {
       const n = Math.min(500, Math.max(1, Number(count) || 25)); const list = [];
@@ -100,23 +103,51 @@ const slimRepo = (r) => ({ name: r.name, full_name: r.full_name, html_url: r.htm
 // ---------------- 留言板 ----------------
 export const escapeHtml = (s) => String(s).replace(/[&<>"'`/]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;', '/': '&#47;' }[c]));
 
-// ---------------- LLM 代理（OpenAI 兼容 / Gemini 均走 OpenAI 兼容协议） ----------------
+// ---------------- LLM 代理（OpenAI 兼容：OpenAI / DeepSeek / OpenRouter / 本地网关 / Gemini） ----------------
 const PROVIDERS = {
   openai: { base: 'https://api.openai.com/v1', model: 'gpt-4o-mini', env: 'OPENAI_API_KEY' },
+  deepseek: { base: 'https://api.deepseek.com/v1', model: 'deepseek-chat', env: 'DEEPSEEK_API_KEY' },
+  openrouter: { base: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', env: 'OPENROUTER_API_KEY' },
+  custom: { base: 'http://127.0.0.1:11434/v1', model: 'llama3.2', env: 'CUSTOM_LLM_API_KEY' },
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.5-flash', env: 'GEMINI_API_KEY' }
 };
-const TOOL_SCHEMAS = TOOLS.filter((x) => x.name !== 'help').map((x) => ({ type: 'function', function: { name: x.name, description: x.desc, parameters: { type: 'object', properties: { slug: { type: 'string', description: `子站 slug：${SITES.map((s) => s.slug).join('/')}` }, mode: { type: 'string' }, title: { type: 'string' }, content: { type: 'string' }, text: { type: 'string' }, minutes: { type: 'number' }, kind: { type: 'string', enum: ['todo', 'focus'] }, target: { type: 'string' }, metric: { type: 'string', enum: ['latency', 'errors'] }, threshold: { type: 'number' }, site: { type: 'string' }, theme: { type: 'string', enum: THEMES.map((t) => t.id) }, app: { type: 'string', enum: [...APPS.map((a) => a.id), ...LABS.map((a) => a.id), 'all'] }, view: { type: 'string', enum: ['topology', 'digest', 'vault', 'poster', 'rss', 'scratch', 'nomad', 'audit'] }, count: { type: 'number' } } } } }));
+const TOOL_SCHEMAS = TOOLS.filter((x) => x.name !== 'help').map((x) => ({
+  type: 'function',
+  function: {
+    name: x.name,
+    description: x.desc,
+    parameters: {
+      type: 'object',
+      properties: {
+        slug: { type: 'string', description: `子站 slug：${SITES.map((s) => s.slug).join('/')}` },
+        mode: { type: 'string', enum: ['split', 'tab'] },
+        title: { type: 'string' },
+        content: { type: 'string' },
+        text: { type: 'string' },
+        target: { type: 'string' },
+        site: { type: 'string' },
+        theme: { type: 'string', enum: THEMES.map((t) => t.id) },
+        app: { type: 'string', enum: [...APPS.map((a) => a.id), ...LABS.map((a) => a.id), 'all'] }
+      }
+    }
+  }
+}));
 
+const ALLOWED_LLM_URL = /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$))/i;
 function resolveLlm(body, env) {
-  const provider = PROVIDERS[body?.provider] ? body.provider : (env.OPENAI_API_KEY ? 'openai' : env.GEMINI_API_KEY ? 'gemini' : (body?.provider || 'openai'));
+  const provider = PROVIDERS[body?.provider]
+    ? body.provider
+    : (env.OPENAI_API_KEY ? 'openai' : env.DEEPSEEK_API_KEY ? 'deepseek' : env.OPENROUTER_API_KEY ? 'openrouter' : env.GEMINI_API_KEY ? 'gemini' : (body?.provider || 'openai'));
   const conf = PROVIDERS[provider] || PROVIDERS.openai;
-  const apiKey = (typeof body?.apiKey === 'string' && body.apiKey.trim()) || env[conf.env];
+  const customBase = typeof body?.baseUrl === 'string' && ALLOWED_LLM_URL.test(body.baseUrl.trim()) ? body.baseUrl.trim() : null;
+  const base = (customBase || conf.base).replace(/\/+$/, '');
+  const isLocalGateway = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(base);
+  const apiKey = (typeof body?.apiKey === 'string' && body.apiKey.trim()) || env[conf.env] || (isLocalGateway ? 'local' : '');
   if (!apiKey) return null;
-  const base = (typeof body?.baseUrl === 'string' && /^https:\/\//.test(body.baseUrl) ? body.baseUrl : conf.base).replace(/\/+$/, '');
   return { provider, apiKey, base, model: (typeof body?.model === 'string' && body.model.trim()) || env[`${provider.toUpperCase()}_MODEL`] || conf.model };
 }
 
-// ---------------- 订阅源：RSS 2.0 + JSON Feed 1.1（build-dist 也用它生成静态 feed） ----------------
+// ---------------- 订阅源：RSS 2.0 + JSON Feed 1.1 ----------------
 const xmlEsc = (s) => String(s ?? '').replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
 const feedDate = (d) => new Date(/^\d{4}-\d{2}$/.test(d) ? `${d}-01T00:00:00Z` : `${d}T00:00:00Z`);
 export function feedItems(origin = 'https://vancats.me') {
@@ -138,10 +169,11 @@ export function buildJsonFeed(origin = 'https://vancats.me') {
 // ---------------- 安全头与 SEO 体检：仅白名单站点 + 可信同源，防 SSRF ----------------
 const AUDIT_TRUSTED_HOST = /^(localhost|127\.0\.0\.1|\[::1\]|vancats\.me|[a-z0-9-]+\.vancats\.me|[a-z0-9-]+\.pages\.dev|[a-z0-9-]+\.netlify\.app)$/i;
 export function auditUrls(target, origin) {
-  if (!SITES.some((s) => s.slug === target)) return null;
+  const site = SITES.find((s) => s.slug === target);
+  if (!site) return null;
   const urls = [];
   try { const o = new URL(origin); if (/^https?:$/.test(o.protocol) && AUDIT_TRUSTED_HOST.test(o.hostname)) urls.push(new URL(target === 'hub' ? '/' : `/${target}/`, o.origin).href); } catch { /* origin 不可信则只探测线上 */ }
-  const online = target === 'hub' ? 'https://vancats.me/' : target === 'lawn-defense' ? 'https://vancats.me/lawn-defense/' : `https://${target}.vancats.me/`;
+  const online = `${site.onlineUrl.replace(/\/+$/, '')}/`;
   if (!urls.includes(online)) urls.push(online);
   return urls;
 }
@@ -169,25 +201,26 @@ export function analyzeAudit(target, url, res, html, latencyMs) {
 export function createApiHandler(options = {}) {
   const env = options.env || (typeof process !== 'undefined' ? process.env : {}) || {};
   const fetchImpl = options.fetch || ((...a) => fetch(...a));
-  let store = null; let probeFn = null;
-  const guestbook = [{ id: 'seed-1', name: 'VanBot', message: '欢迎来到 VanCats 赛博留言板，别客气，留下你的足迹。', ts: STARTED }];
+  let store = null; let probeFn = null; let lastProbe = null;
+  const guestbook = [{ id: 'seed-1', name: 'VanBot', message: '欢迎来到 VanCats 留言板，留下你的足迹。', ts: STARTED }];
   let ghCache = null;
 
   async function getStore() {
     if (store) return store;
     const core = await loadCore(options.telemetryCore);
-    try { if (core) { store = core.createTelemetryStore(true); probeFn = core.probeSites; } } catch { store = null; }
-    if (!store) store = createFallbackStore(true);
+    try { if (core) { store = core.createTelemetryStore(false); probeFn = core.probeSites; } } catch { store = null; }
+    if (!store) store = createFallbackStore(false);
     if (!probeFn) probeFn = fallbackProbe;
     return store;
   }
-  const summary = async (q = {}) => { const s = await getStore(); try { return await s.getSummary(q); } catch { return createFallbackStore(true).getSummary(q); } };
+  const summary = async (q = {}) => { const s = await getStore(); try { return await s.getSummary(q); } catch { return createFallbackStore(false).getSummary(q); } };
 
   function probeTargets(origin, scope) {
     const local = origin ? SITES.map((s) => ({ slug: s.slug, name: s.name, url: `${origin}/${s.slug === 'hub' ? '' : s.slug + '/'}` })) : [];
     const remote = [
       { slug: 'travel-live', name: '土耳其旅行站（线上）', url: 'https://travel.vancats.me' },
       { slug: 'pbz-live', name: '影之刃零图鉴（线上）', url: 'https://pbz.vancats.me' },
+      { slug: 'lawn-live', name: '草坪保卫战（线上）', url: 'https://lawn.vancats.me' },
       { slug: 'github', name: 'GitHub', url: 'https://github.com/vancats' }
     ];
     return scope === 'local' ? local : scope === 'remote' ? remote : [...local, ...remote];
@@ -200,7 +233,8 @@ export function createApiHandler(options = {}) {
     results = Array.isArray(results) ? results : (results?.results || []);
     try { await store.ingestProbe?.(results); } catch { /* 写回延迟失败不影响拨测结果 */ }
     const up = results.filter((r) => r.ok).length;
-    return { checkedAt: new Date().toISOString(), up, total: results.length, avgLatencyMs: results.length ? Math.round(results.reduce((a, r) => a + (r.latencyMs || 0), 0) / results.length) : null, results };
+    lastProbe = { checkedAt: new Date().toISOString(), up, total: results.length, avgLatencyMs: results.length ? Math.round(results.reduce((a, r) => a + (r.latencyMs || 0), 0) / results.length) : null, results };
+    return lastProbe;
   }
 
   async function getGithub() {
@@ -226,7 +260,6 @@ export function createApiHandler(options = {}) {
     for (const u of urls) {
       const t0 = Date.now(); const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 5000);
       try {
-        // redirect: manual + 逐跳校验，防止白名单站点被 30x 引到内网地址
         let r = null, cur = u;
         for (let hop = 0; hop < 4; hop++) {
           r = await fetchImpl(cur, { method: 'GET', signal: ctl.signal, redirect: 'manual', headers: { 'user-agent': 'vancats-audit' } });
@@ -246,14 +279,16 @@ export function createApiHandler(options = {}) {
     return last;
   }
 
-  // 服务端可直接完成的工具：返回 result 数据；其余交给前端 VanHubBridge 执行
+  // 服务端可直接完成的工具
   async function serverExecute(intent, ctx) {
     const { tool, args } = intent;
     switch (tool) {
       case 'probe_sites': return runProbe(ctx.origin, ctx.probeScope);
       case 'analyze_telemetry': return summary(args.site ? { site: args.site } : {});
-      case 'trigger_chaos_drill': { const s = await getStore(); const before = (await summary()).totals; const r = await s.simulate({ mode: args.mode, count: args.count }); const after = (await summary()).totals; return { ...r, before, after }; }
-      case 'roast_my_stack': return { text: roast(await summary(), ctx.persona) };
+      case 'generate_digest': {
+        const [snap, probe] = await Promise.all([summary(), lastProbe ? Promise.resolve(lastProbe) : runProbe(ctx.origin, ctx.probeScope)]);
+        return { markdown: buildDigestMarkdown(snap, probe), summary: snap.totals, probe: { up: probe.up, total: probe.total, avgLatencyMs: probe.avgLatencyMs } };
+      }
       case 'github_repos': return getGithub();
       case 'get_app_install': return { apps: args.app && args.app !== 'all' ? [...APPS, ...LABS].filter((a) => a.id === args.app) : APPS };
       case 'diagnose_errors': { const s = await summary(); return { errors: (s.recentEvents || []).filter((e) => e.type === 'error').slice(0, 10), totalErrors: s.totals?.errors || 0 }; }
@@ -270,20 +305,17 @@ export function createApiHandler(options = {}) {
     const site = SITES.find((s) => s.slug === a.slug)?.name || a.slug;
     switch (intent.tool) {
       case 'probe_sites': return `${ok} 拨测 ${result.total} 个目标，${result.up} 个在线，平均延迟 ${result.avgLatencyMs}ms。`;
-      case 'analyze_telemetry': { const t = result.totals || {}; return `${ok} 全站 PV ${t.pv}、UV ${t.uv}、在线 ${t.online}、错误 ${t.errors}，平均 LCP ${t.avgLcpMs ?? '-'}ms，告警 ${(result.alerts || []).length} 条。`; }
-      case 'trigger_chaos_drill': return `${ok} 已注入 ${result.generated} 条${a.mode === 'errors' ? '异常' : '流量'}事件，PV ${result.before?.pv} → ${result.after?.pv}，错误 ${result.before?.errors} → ${result.after?.errors}。`;
-      case 'roast_my_stack': return result.text;
+      case 'analyze_telemetry': { const t = result.totals || {}; return `${ok} 真实遥测：PV ${t.pv}、UV ${t.uv}、在线 ${t.online}、错误 ${t.errors}，平均 LCP ${t.avgLcpMs || '-'}ms，告警 ${(result.alerts || []).length} 条。`; }
+      case 'generate_digest': return result.markdown || `${ok} 运维简报已生成。`;
       case 'github_repos': return `${ok} 拉取到 ${result.repos.length} 个仓库（来源：${result.source}）。最近更新：${result.repos.slice(0, 3).map((r) => r.name).join('、')}。`;
-      case 'open_subsite': return `${ok} 正在${a.mode === 'tab' ? '新标签' : '分屏沙盒'}打开「${site}」。`;
-      case 'create_garden_note': return `${ok} 笔记《${a.title}》已写入数字花园。`;
-      case 'manage_todo_focus': return a.kind === 'focus' ? `${ok} 番茄钟 ${a.minutes} 分钟启动，专注。` : `${ok} 待办「${a.text}」已加入清单。`;
+      case 'open_subsite': return `${ok} 正在${a.mode === 'tab' ? '新标签' : '抽屉预览'}打开「${site}」。`;
+      case 'create_garden_note': return `${ok} 笔记《${a.title}》已写入笔记库。`;
+      case 'manage_todo': return `${ok} 待办「${a.text}」已加入清单。`;
       case 'create_shortlink': return `${ok} 短链 /go/${a.slug} → ${a.target} 已创建。`;
-      case 'configure_alert': return `${ok} 告警规则：${a.site === '*' ? '全站' : a.site} ${a.metric === 'errors' ? '错误数' : '延迟'} > ${a.threshold}${a.metric === 'errors' ? '' : 'ms'} 时通过 ${a.channel} 通知。`;
-      case 'switch_theme': return `${ok} 主题切换为「${THEMES.find((t) => t.id === a.theme)?.name || a.theme}」。`;
-      case 'get_app_install': return `${ok} 安装命令已备好：\n${result.apps.map((x) => `${x.name}: ${x.install}`).join('\n')}`;
-      case 'diagnose_errors': return result.errors.length ? `${ok} 服务端记录到 ${result.totalErrors} 个错误，最近一条：${result.errors[0].message || result.errors[0].type}。` : `${ok} 服务端暂无错误记录，前端将补充本地堆栈分析。`;
+      case 'switch_theme': return `${ok} 主题已切换为「${THEMES.find((t) => t.id === a.theme)?.name || a.theme}」。`;
+      case 'get_app_install': return `${ok} 安装命令：\n${result.apps.map((x) => `${x.name}: ${x.install}`).join('\n')}`;
+      case 'diagnose_errors': return result.errors.length ? `${ok} 服务端记录到 ${result.totalErrors} 个错误，最近一条：${result.errors[0].message || result.errors[0].type}。` : `${ok} 服务端暂无错误记录。`;
       case 'audit_site': return `${ok} 「${result.target}」安全与 SEO 体检得分 ${result.score}/100（HTTP ${result.status}，${result.latencyMs}ms），待优化 ${(result.recommendations || []).length} 项。`;
-      case 'open_hub_view': return `${ok} 正在切换到「${a.label || a.view}」工作台。`;
       case 'help': return `可用指令：\n${HELP_TEXT}`;
       default: return ok;
     }
@@ -294,15 +326,16 @@ export function createApiHandler(options = {}) {
     try { body = await request.json(); } catch { return json({ error: '请求体必须是 JSON' }, 400); }
     const message = typeof body.message === 'string' ? body.message.slice(0, 4000) : '';
     if (!message.trim()) return json({ error: 'message 不能为空' }, 400);
-    const persona = PERSONAS[body.persona] ? body.persona : 'vanbot';
+    const persona = PERSONAS[body.persona] ? body.persona : 'assistant';
     const intent = detectIntent(message);
     const snap = await summary();
+    const probeCtx = body.probeSnapshot || lastProbe;
     const metricsSnapshot = { totals: snap.totals, alerts: (snap.alerts || []).slice(0, 5) };
     const llm = resolveLlm(body, env);
 
     if (llm) {
       const history = (Array.isArray(body.history) ? body.history : []).slice(-10).filter((m) => m && ['user', 'assistant'].includes(m.role) && typeof m.content === 'string').map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
-      const messages = [{ role: 'system', content: systemPrompt(persona, snap) }, ...history, { role: 'user', content: message }];
+      const messages = [{ role: 'system', content: systemPrompt(persona, snap, probeCtx) }, ...history, { role: 'user', content: message }];
       const actions = intent.tool && intent.tool !== 'help' ? [{ tool: intent.tool, args: intent.args, via: 'local-nlu' }] : [];
       try {
         const r = await fetchImpl(`${llm.base}/chat/completions`, {
@@ -311,7 +344,6 @@ export function createApiHandler(options = {}) {
         });
         if (!r.ok) throw new Error(`${llm.provider} ${r.status}: ${(await r.text()).slice(0, 200)}`);
         if (body.stream && r.body) {
-          // 透传 SSE；本地识别出的动作放到响应头，前端据此执行
           return new Response(r.body, { status: 200, headers: { ...JSON_HEADERS, 'content-type': 'text/event-stream; charset=utf-8', 'x-vanbot-actions': encodeURIComponent(JSON.stringify(actions)), 'access-control-expose-headers': 'x-vanbot-actions' } });
         }
         const data = await r.json();
@@ -319,7 +351,6 @@ export function createApiHandler(options = {}) {
         const llmActions = (msg.tool_calls || []).map((c) => { let args = {}; try { args = JSON.parse(c.function?.arguments || '{}'); } catch { /* 忽略 */ } return { tool: c.function?.name, args, via: 'llm' }; }).filter((x) => TOOLS.some((t) => t.name === x.tool));
         return json({ reply: msg.content || localReply(intent, null, persona), actions: llmActions.length ? llmActions : actions, metricsSnapshot, persona, mode: 'llm', provider: llm.provider, model: llm.model, intent });
       } catch (e) {
-        // 大模型失败自动降级本地引擎
         ctx.llmError = String(e?.message || e);
       }
     }
@@ -341,7 +372,7 @@ export function createApiHandler(options = {}) {
     try {
       if (route === '/' || route === '/health') {
         const s = await getStore();
-        return json({ ok: true, service: 'vancats-api', version: '1.0.0', telemetryCore: s.fallback ? 'fallback' : 'sdk', llm: Object.fromEntries(Object.entries(PROVIDERS).map(([k, v]) => [k, Boolean(env[v.env])])), uptimeSec: Math.round((Date.now() - STARTED) / 1000), time: new Date().toISOString(), routes: ['/api/health', '/api/telemetry', '/api/telemetry/simulate', '/api/probe', '/api/chat', '/api/github', '/api/guestbook', '/api/feed.xml', '/api/feed.json', '/api/audit'] });
+        return json({ ok: true, service: 'vancats-api', version: '2.0.0', telemetryCore: s.fallback ? 'fallback' : 'sdk', llm: Object.fromEntries(Object.entries(PROVIDERS).map(([k, v]) => [k, Boolean(env[v.env])])), uptimeSec: Math.round((Date.now() - STARTED) / 1000), time: new Date().toISOString(), routes: ['/api/health', '/api/telemetry', '/api/telemetry/simulate', '/api/probe', '/api/chat', '/api/github', '/api/guestbook', '/api/feed.xml', '/api/feed.json', '/api/audit'] });
       }
       if (route === '/telemetry' && method === 'GET') return json(await summary({ site: url.searchParams.get('site') || undefined, window: url.searchParams.get('window') || undefined }));
       if (route === '/telemetry' && method === 'POST') {
@@ -381,7 +412,6 @@ export function createApiHandler(options = {}) {
   };
 }
 
-// 默认单例（Cloudflare / Netlify 冷启动复用同一实例）
 let singleton = null;
 export default function handleRequest(request, env) {
   if (!singleton) singleton = createApiHandler({ env: { ...(typeof process !== 'undefined' ? process.env : {}), ...(env || {}) } });
