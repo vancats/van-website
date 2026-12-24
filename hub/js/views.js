@@ -1,24 +1,27 @@
-// VanCats 主站 5 大核心视图：home / monitor / notes / tools / bot
-import { SITES, APPS, LABS, siteUrl } from './catalog.js';
+// VanCats 主站公开视图：home / play / notes / tools（私人管理后台见 admin-view.js）
+import { SITES, APPS, LABS, MINI_GAMES, siteUrl } from './catalog.js';
 import {
   esc, md, readingMinutes, fmtTime, ago, copyText, downloadFile,
   b64encode, b64decode, digest, uuid, slugify,
   deriveVaultKey, sealVaultBox, openVaultBox,
-  findHexColors, FX_FALLBACK, convertFx, runSiteAudit,
+  qrSvg, FX_FALLBACK, convertFx,
   toggleAmbient, ambientOn,
 } from './tools.js';
+import { mountOrbitalGame, mountChromaGame } from './games.js';
+import { renderAdmin, evRow } from './admin-view.js';
 
+export { evRow };
+
+// 公开顶栏 4 项核心导航（公私分层：admin 与 bot 不占公共展示位）
 export const VIEWS = [
   { id: 'home', name: '概览' },
-  { id: 'monitor', name: '监控' },
-  { id: 'notes', name: '笔记' },
+  { id: 'play', name: '游乐场' },
+  { id: 'notes', name: '文章' },
   { id: 'tools', name: '工具' },
-  { id: 'bot', name: 'VanBot' },
 ];
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const siteName = (slug) => (slug === 'hub' ? '主站 Hub' : SITES.find((s) => s.slug === slug)?.name || slug);
 
 let viewCleanups = [];
 export function cleanupView() {
@@ -26,107 +29,265 @@ export function cleanupView() {
 }
 const onCleanup = (fn) => viewCleanups.push(fn);
 
-export function evRow(e) {
-  const detail = e.type === 'error'
-    ? (e.message || '运行时异常')
-    : e.type === 'vitals'
-      ? Object.entries(e.metrics || {}).map(([k, v]) => `${k.toUpperCase()} ${k === 'cls' ? Number(v).toFixed(3) : Math.round(v) + 'ms'}`).join(' · ')
-      : e.name || e.path || e.type || 'event';
-  const cls = e.type === 'error' ? 'pill err' : 'tag';
-  return `<li><time>${fmtTime(e.ts || Date.now())}</time><span class="${cls}">${esc(e.site || 'hub')}</span><span>${esc(detail)}</span></li>`;
+// =====================================================================
+// macOS 原生套件交互式 Mockup 预览
+// =====================================================================
+function renderMacMockup(appId, hiddenCleanbar) {
+  if (appId === 'cleanbar') {
+    return `
+      <div class="mac-screen">
+        <div class="mac-menubar">
+          <span class="mac-apple"></span>
+          <span class="mac-menu-bold">Finder</span>
+          <span>文件</span><span>编辑</span><span>显示</span>
+          <div class="mac-tray">
+            ${hiddenCleanbar ? '' : '<span class="tray-ic">☁</span><span class="tray-ic">🎧</span><span class="tray-ic">⚡</span>'}
+            <button type="button" class="tray-toggle" id="mock-cleanbar-btn" title="点击演示隐藏/展开">${hiddenCleanbar ? '⟨ 展开图标' : 'CleanBar ⟩'}</button>
+            <span class="tray-capsule ${hiddenCleanbar ? 'muted-cap' : ''}">${hiddenCleanbar ? '已隐藏保护胶囊' : '● 实时活动'}</span>
+            <span>21:40</span>
+          </div>
+        </div>
+        <div class="mac-stage-body">
+          <p class="muted" style="font-size:12.5px;margin:0">点击右上角 <code>CleanBar</code> 按钮，体验菜单栏图标与蓝色保护胶囊一键收纳。</p>
+        </div>
+      </div>`;
+  }
+  if (appId === 'quickbar') {
+    return `
+      <div class="mac-screen">
+        <div class="qb-box">
+          <div class="qb-input"><span class="qb-mag">⌘</span><span>trans 效率工具</span><kbd>⌥ Space</kbd></div>
+          <div class="qb-row on"><span>🚀</span><strong>QuickBar.app</strong><small>应用 · Enter 启动</small></div>
+          <div class="qb-row"><span>📄</span><strong>latest.json 方案.md</strong><small>Spotlight 文件 · ⌘Enter 打开目录</small></div>
+          <div class="qb-row"><span>🌐</span><strong>efficiency tool → 效率工具</strong><small>多源实时翻译 · ⌘C 复制</small></div>
+        </div>
+      </div>`;
+  }
+  if (appId === 'snapflow') {
+    return `
+      <div class="mac-screen">
+        <div class="sf-grid">
+          <div class="sf-win sf-left"><span>VS Code</span><small>⌃⌥ ← 左半屏</small></div>
+          <div class="sf-right-col">
+            <div class="sf-win"><span>Safari</span><small>⌃⌥ U 右上</small></div>
+            <div class="sf-win"><span>Terminal</span><small>⌃⌥ J 右下</small></div>
+          </div>
+        </div>
+        <div class="sf-dock">
+          <span class="tag">⌥ Tab 实时缩略图切窗</span>
+          <span class="tag">15 项分屏热键</span>
+        </div>
+      </div>`;
+  }
+  if (appId === 'rightclick') {
+    return `
+      <div class="mac-screen">
+        <div class="rc-menu">
+          <div class="rc-item on"><span>✦ 新建空白文件</span><small>md / json / py / sh ▸</small></div>
+          <div class="rc-item"><span>⌘ 用 VS Code / Cursor 打开</span><small>自定义应用</small></div>
+          <div class="rc-sep"></div>
+          <div class="rc-item"><span>✂ 剪切项目</span><small>⌘X 风格</small></div>
+          <div class="rc-item"><span>⧉ 拷贝完整路径</span><small>/Users/…</small></div>
+          <div class="rc-item danger"><span>⌫ 彻底删除</span><small>跳过废纸篓</small></div>
+        </div>
+      </div>`;
+  }
+  return `
+    <div class="mac-screen">
+      <div class="sc-grid">
+        <div class="sc-key"><kbd>⌥ 1</kbd><span>Terminal</span></div>
+        <div class="sc-key"><kbd>⌥ 2</kbd><span>Cursor</span></div>
+        <div class="sc-key"><kbd>⌥ 3</kbd><span>Chrome</span></div>
+        <div class="sc-key"><kbd>⌥ 4</kbd><span>WeChat</span></div>
+      </div>
+      <div class="sf-dock"><span class="tag">Carbon 全局热键 · 免辅助功能权限</span></div>
+    </div>`;
 }
 
 // =====================================================================
-// 1. HOME — 极简个人门户与作品启动台
+// 1. HOME — 极简个人门户、macOS 五大套件 C 位、代表作 Bento 矩阵
 // =====================================================================
 function renderHome(el, ctx) {
   const { state, ui } = ctx;
-  const probeResults = state.probe?.results || [];
-  const siteProbes = SITES.map((s) => probeResults.find((r) => r.slug === s.slug)).filter(Boolean);
-  const onlineN = siteProbes.filter((r) => r.ok).length;
-  const lats = siteProbes.filter((r) => r.ok && typeof r.latencyMs === 'number').map((r) => r.latencyMs);
-  const avgMs = lats.length ? Math.round(lats.reduce((a, b) => a + b, 0) / lats.length) : null;
+  const pub = ctx.publicStatus;
+  const onlineN = pub?.up ?? 0;
+  const totalN = pub?.total ?? 0;
+  const avgMs = pub?.avgLatencyMs ?? null;
+  const pillDot = !pub ? '' : onlineN === totalN ? 'ok' : onlineN > 0 ? 'warn' : 'err';
+  const pillText = !pub
+    ? '全站服务状态检查中…'
+    : `${onlineN}/${totalN} 线上服务正常${avgMs != null ? ` · ${avgMs}ms` : ''}`;
 
-  const pillDot = !siteProbes.length ? '' : onlineN === SITES.length ? 'ok' : onlineN > 0 ? 'warn' : 'err';
-  const pillText = !siteProbes.length
-    ? '正在探测站点状态…'
-    : `${onlineN}/${SITES.length} 站点在线${avgMs != null ? ` · 平均 ${avgMs}ms` : ''}`;
+  const activeApp = APPS.find((a) => a.id === ui.activeApp) || APPS[0];
+  ui.activeApp = activeApp.id;
 
-  const categories = ['全部', '网站', '游戏', '创作'];
+  const categories = ['全部', '精选', '游戏', '创作', '网站'];
   const curCat = categories.includes(ui.siteFilter) ? ui.siteFilter : '全部';
-  const filteredSites = curCat === '全部' ? SITES : SITES.filter((s) => s.tag === curCat);
+  const filteredSites = curCat === '全部'
+    ? SITES
+    : curCat === '精选'
+      ? SITES.filter((s) => s.featured)
+      : SITES.filter((s) => s.tag === curCat);
 
-  const ghRepos = (ctx.github?.repos || []).slice(0, 6);
+  const publicNotes = (ctx.cloud.notes || []).filter((n) => n.is_public !== 0).slice(0, 4);
+  const ghRepos = (ctx.github?.repos || []).slice(0, 5);
   const ghMeta = ctx.github ? `${ctx.github.source}` : '正在加载 GitHub 动态…';
+  const siteProbeMap = new Map((pub?.sites || []).map((s) => [s.slug.replace(/-live$/, ''), s]));
 
   el.innerHTML = `
     <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-body">
+        <div class="hero-eyebrow"><span class="tag">Swift / Web / Edge</span><span class="muted">vancats.me</span></div>
         <h1>VanCats</h1>
-        <p>独立开发者与工具作者 — 个人站点矩阵、原生 macOS 工具与开源实验。</p>
+        <p>独立开发者与效率工具作者 — 专注<strong>纯 Swift 零依赖 macOS 套件</strong>、交互式 Web 创作实验与边缘实用工具。</p>
+        <div class="hero-cta">
+          <button class="btn primary" type="button" data-go="play">进入游乐场</button>
+          <button class="btn" type="button" id="hero-drop">跨设备速传</button>
+          <a class="btn ghost" href="#macos-suite">浏览 macOS 套件 ↓</a>
+        </div>
       </div>
       <div class="hero-meta">
-        <button class="status-pill" type="button" id="home-health" title="点击进入实时监控">
+        <button class="status-pill" type="button" id="home-health" title="站点可用性状态">
           <span class="dot ${pillDot}"></span>
           <span>${esc(pillText)}</span>
         </button>
         <div class="hero-actions">
           <button class="btn sm" type="button" data-palette>搜索 <kbd>⌘K</kbd></button>
-          <button class="btn sm primary" type="button" data-bot>✦ VanBot</button>
+          <button class="btn sm" type="button" data-bot>✦ VanBot</button>
         </div>
+      </div>
+    </section>
+
+    <section class="sec" id="macos-suite">
+      <div class="sec-head">
+        <div>
+          <h2>macOS 原生效率套件 <span class="muted num">${APPS.length} Apps</span></h2>
+          <p class="sec-sub">纯 Swift / AppKit 编写 · 零第三方依赖 · 统一 <code>latest.json</code> 自动更新</p>
+        </div>
+        <span class="tag">Apple Silicon & Intel</span>
+      </div>
+
+      <div class="mac-spotlight panel">
+        <div class="mac-tabs" role="tablist" aria-label="macOS 套件预览">
+          ${APPS.map((a) => `<button type="button" role="tab" aria-selected="${a.id === activeApp.id}" class="mac-tab${a.id === activeApp.id ? ' on' : ''}" data-app-tab="${esc(a.id)}">
+            <strong>${esc(a.name)}</strong>
+            <small>v${esc(a.version)} · ${esc(a.badge)}</small>
+          </button>`).join('')}
+        </div>
+
+        <div class="mac-stage">
+          <div class="mac-info">
+            <div class="row">
+              <span class="pill ok">v${esc(activeApp.version)}</span>
+              <span class="tag">${esc(activeApp.app)}</span>
+              <span class="muted mono" style="font-size:11.5px">${esc(activeApp.bundleId)}</span>
+            </div>
+            <h3>${esc(activeApp.name)} — ${esc(activeApp.tagline)}</h3>
+            <p class="app-desc">${esc(activeApp.desc)}</p>
+            <ul class="mac-bullets">${activeApp.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+            <div class="cmd-line">
+              <code>${esc(activeApp.install)}</code>
+              <button class="btn sm primary" type="button" data-copy="${esc(activeApp.install)}">复制安装命令</button>
+            </div>
+            <div class="row">
+              <a class="btn sm" href="${esc(activeApp.repo)}" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+              <button class="btn sm ghost" type="button" data-copy="${esc(`${location.origin}/app/${activeApp.id}`)}">复制分享链接</button>
+            </div>
+          </div>
+          <div class="mac-visual" id="mac-visual-box">
+            ${renderMacMockup(activeApp.id, ui.cleanbarHidden)}
+          </div>
+        </div>
+      </div>
+
+      <div class="mac-all-grid">
+        ${APPS.map((a) => `<article class="app-card${a.id === activeApp.id ? ' is-current' : ''}">
+          <div class="app-head">
+            <div>
+              <h3>${esc(a.name)}</h3>
+              <span class="muted" style="font-size:12px">${esc(a.tagline)}</span>
+            </div>
+            <span class="tag">v${esc(a.version)}</span>
+          </div>
+          <p class="app-desc">${esc(a.desc)}</p>
+          <div class="cmd-line">
+            <code>${esc(a.install)}</code>
+            <button class="btn sm" type="button" data-copy="${esc(a.install)}">复制</button>
+          </div>
+          <div class="row-between">
+            <button class="btn sm ghost" type="button" data-app-tab="${esc(a.id)}">交互预览</button>
+            <a class="btn sm ghost" href="${esc(a.repo)}" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>`).join('')}
       </div>
     </section>
 
     <section class="sec">
       <div class="sec-head">
-        <h2>我的网站 <span class="muted num">${SITES.length}</span></h2>
+        <div>
+          <h2>代表作与站点矩阵 <span class="muted num">${SITES.length}</span></h2>
+          <p class="sec-sub">独立子域名部署，支持即时抽屉分屏预览</p>
+        </div>
         <div class="filter-bar" role="tablist" aria-label="站点分类">
           ${categories.map((c) => `<button type="button" class="chip${c === curCat ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
         </div>
       </div>
-      <div class="grid-3">
+
+      <div class="bento-grid">
         ${filteredSites.map((s) => {
-          const p = probeResults.find((r) => r.slug === s.slug);
+          const p = siteProbeMap.get(s.slug) || siteProbeMap.get(s.subdomain);
           const dotCls = !p ? '' : p.ok ? 'ok' : 'err';
-          const lat = !p ? '—' : p.ok && p.latencyMs != null ? `${p.latencyMs}ms` : '离线';
+          const lat = !p ? s.host : p.ok && p.latencyMs != null ? `${p.latencyMs}ms` : '离线';
           const url = siteUrl(s, state.urlMode);
-          return `<article class="site-card">
+          const spanCls = s.featured && curCat === '全部' ? ' bento-feat' : '';
+          return `<article class="site-card${spanCls}" data-kind="${esc(s.slug)}">
             <div class="site-head">
-              <div class="site-name"><span class="dot ${dotCls}"></span><span>${esc(s.name)}</span></div>
+              <div class="site-name"><span class="dot ${dotCls}"></span><span>${esc(s.name)}</span><span class="tag">${esc(s.tag)}</span></div>
               <span class="latency">${esc(lat)}</span>
             </div>
             <div class="site-host">${esc(s.subdomain)}.vancats.me</div>
             <p class="site-desc">${esc(s.desc)}</p>
             <div class="site-actions">
-              <button class="btn sm" type="button" data-split="${esc(s.slug)}">预览</button>
-              <a class="btn sm ghost" href="${esc(url)}" target="_blank" rel="noopener">访问 ↗</a>
+              <button class="btn sm" type="button" data-split="${esc(s.slug)}">分屏预览</button>
+              <a class="btn sm ghost" href="${esc(url)}" target="_blank" rel="noopener">独立访问 ↗</a>
             </div>
           </article>`;
         }).join('')}
       </div>
     </section>
 
-    <section class="sec">
-      <div class="sec-head">
-        <h2>macOS 工具 <span class="muted num">${APPS.length}</span></h2>
-        <span class="muted">原生 Swift · 零依赖</span>
-      </div>
-      <div class="grid-2">
-        ${APPS.map((a) => `<article class="app-card">
-          <div class="app-head">
-            <h3>${esc(a.name)}</h3>
-            <div class="row">
-              <span class="tag">v${esc(a.version)}</span>
-              <a class="btn sm ghost" href="${esc(a.repo)}" target="_blank" rel="noopener">GitHub ↗</a>
+    <section class="sec grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>游乐场 · 即开即玩</h2>
+          <button class="btn sm ghost" type="button" data-go="play">全部游戏 →</button>
+        </div>
+        <div class="vault-list">
+          ${MINI_GAMES.map((g) => `<div class="alert-row">
+            <div>
+              <strong>${esc(g.name)}</strong> <span class="tag">${esc(g.tag)}</span>
+              <p class="muted" style="margin:3px 0 0;font-size:12.5px">${esc(g.desc)}</p>
             </div>
-          </div>
-          <p class="app-desc">${esc(a.desc)}</p>
-          <ul class="app-highlights">${a.highlights.map((h) => `<li class="tag">${esc(h)}</li>`).join('')}</ul>
-          <div class="cmd-line">
-            <code>${esc(a.install)}</code>
-            <button class="btn sm" type="button" data-copy="${esc(a.install)}">复制</button>
-          </div>
-        </article>`).join('')}
+            <button class="btn sm primary" type="button" data-play-game="${esc(g.id)}">开始</button>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>精选文章</h2>
+          <button class="btn sm ghost" type="button" data-go="notes">全部文章 →</button>
+        </div>
+        <div class="vault-list">
+          ${publicNotes.map((n) => `<div class="alert-row" style="cursor:pointer" data-open-note="${esc(n.slug || n.id)}">
+            <div style="min-width:0;flex:1">
+              <strong style="font-size:13.5px">${esc(n.title)}</strong>
+              <div class="muted" style="font-size:12px;margin-top:2px">${esc(n.date || '')} · 约 ${readingMinutes(n.body)} 分钟</div>
+            </div>
+            <span class="tag">${esc((n.tags || [])[0] || '文章')}</span>
+          </div>`).join('') || '<div class="muted">暂无公开文章</div>'}
+        </div>
       </div>
     </section>
 
@@ -163,517 +324,195 @@ function renderHome(el, ctx) {
     </section>
   `;
 
-  $('#home-health', el).onclick = () => ctx.act.navigateView('monitor');
+  $('#home-health', el).onclick = () => ctx.refreshPublicStatus(true);
+  $('#hero-drop', el).onclick = () => { ui.toolTab = 'drop'; ctx.act.navigateView('tools'); };
+  $$('[data-app-tab]', el).forEach((b) => {
+    b.onclick = () => {
+      ui.activeApp = b.dataset.appTab;
+      renderHome(el, ctx);
+    };
+  });
+  $('#mock-cleanbar-btn', el)?.addEventListener('click', () => {
+    ui.cleanbarHidden = !ui.cleanbarHidden;
+    const box = $('#mac-visual-box', el);
+    if (box) {
+      box.innerHTML = renderMacMockup('cleanbar', ui.cleanbarHidden);
+      $('#mock-cleanbar-btn', box)?.addEventListener('click', () => {
+        ui.cleanbarHidden = !ui.cleanbarHidden;
+        renderHome(el, ctx);
+      });
+    }
+  });
   $$('[data-cat]', el).forEach((b) => {
     b.onclick = () => { ui.siteFilter = b.dataset.cat; renderHome(el, ctx); };
+  });
+  $$('[data-play-game]', el).forEach((b) => {
+    b.onclick = () => { ui.gameTab = b.dataset.playGame; ctx.act.navigateView('play'); };
+  });
+  $$('[data-open-note]', el).forEach((row) => {
+    row.onclick = () => { ui.noteSlug = row.dataset.openNote; ctx.act.navigateView('notes'); };
   });
 }
 
 // =====================================================================
-// 2. MONITOR — 实时监控与站点体检
+// 2. PLAY — 游乐场（引力猫轨道 + 色彩直觉 + 云端 D1 排行榜）
 // =====================================================================
-function renderMonitor(el, ctx) {
-  const { state, ui } = ctx;
-  const snap = ctx.lastSnapshot || { totals: { pv: 0, uv: 0, online: 0, errors: 0 }, bySite: {}, recentEvents: [] };
-  const probeResults = state.probe?.results || [];
-  const targets = [{ slug: 'hub', name: '主站 Hub', host: 'vancats.me' }, ...SITES.map((s) => ({ slug: s.slug, name: s.name, host: `${s.subdomain}.vancats.me` }))];
-  const onlineN = probeResults.filter((r) => r.ok).length;
-  const lats = probeResults.filter((r) => r.ok && typeof r.latencyMs === 'number').map((r) => r.latencyMs);
-  const avgMs = lats.length ? Math.round(lats.reduce((a, b) => a + b, 0) / lats.length) : null;
-  const errors = ctx.collectErrors();
-  const events = (snap.recentEvents || []).slice(0, 30);
-
-  // 聚合真实 Core Web Vitals
-  const vitalsVals = { ttfb: [], fcp: [], lcp: [], cls: [] };
-  for (const s of Object.values(snap.bySite || {})) {
-    const v = s?.vitals || {};
-    for (const k of Object.keys(vitalsVals)) if (typeof v[k] === 'number' && Number.isFinite(v[k])) vitalsVals[k].push(v[k]);
-  }
-  const avgVital = (k) => {
-    const arr = vitalsVals[k]; if (!arr.length) return '—';
-    const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
-    return k === 'cls' ? avg.toFixed(3) : `${Math.round(avg)}ms`;
-  };
-
-  const audits = ui.audits || {};
-  const probeSnippet = (slug) => `<script defer src="https://vancats.me/sdk/van-probe.js" data-site="${esc(slug || 'my-site')}"></script>`;
+function renderPlay(el, ctx) {
+  const { ui } = ctx;
+  const tab = MINI_GAMES.some((g) => g.id === ui.gameTab) ? ui.gameTab : 'orbital';
 
   el.innerHTML = `
     <div class="view-head">
       <div>
-        <h1>实时监控</h1>
-        <p class="lead">真实站点拨测、安全头与 SEO 体检、Core Web Vitals 与前端异常追踪。</p>
+        <h1>VanCats 游乐场</h1>
+        <p class="lead">零依赖原创交互小游戏，成绩实时写入 Cloudflare D1 全球排行榜。</p>
       </div>
-      <div class="row">
-        <button class="btn sm primary" type="button" id="mon-probe">重新拨测</button>
-        <button class="btn sm" type="button" id="mon-refresh">刷新遥测</button>
-      </div>
-    </div>
-
-    <div class="kpi-strip">
-      <div class="kpi-item">
-        <span class="kpi-label">在线站点</span>
-        <span class="kpi-val">${probeResults.length ? `${onlineN}/${probeResults.length}` : '—'}</span>
-        <span class="kpi-sub">${state.probe?.at ? `更新于 ${ago(state.probe.at)}` : '尚未拨测'}</span>
-      </div>
-      <div class="kpi-item">
-        <span class="kpi-label">平均延迟</span>
-        <span class="kpi-val">${avgMs != null ? `${avgMs} ms` : '—'}</span>
-        <span class="kpi-sub">来源 /api/probe</span>
-      </div>
-      <div class="kpi-item">
-        <span class="kpi-label">真实累计 PV</span>
-        <span class="kpi-val">${snap.totals?.pv ?? 0}</span>
-        <span class="kpi-sub">UV ${snap.totals?.uv ?? 0} · 在线 ${snap.totals?.online ?? 0}</span>
-      </div>
-      <div class="kpi-item">
-        <span class="kpi-label">前端异常</span>
-        <span class="kpi-val">${errors.length}</span>
-        <span class="kpi-sub">${errors.length ? `最近 ${ago(errors[0].ts)}` : '运行正常'}</span>
+      <div class="seg-tabs" style="margin:0" role="tablist">
+        ${MINI_GAMES.map((g) => `<button type="button" class="seg-tab${g.id === tab ? ' on' : ''}" data-gtab="${esc(g.id)}">${esc(g.name)}</button>`).join('')}
       </div>
     </div>
 
-    <section class="sec">
-      <div class="sec-head">
-        <h2>站点可用性与安全体检</h2>
-        <span class="muted">点击「体检」实时检查安全头、SEO 与探针挂载</span>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr><th>站点</th><th>状态</th><th>HTTP</th><th>延迟</th><th>探针活跃</th><th>操作</th></tr>
-          </thead>
-          <tbody>
-            ${targets.map((t) => {
-              const p = probeResults.find((r) => r.slug === t.slug);
-              const s = snap.bySite?.[t.slug];
-              const pill = !p ? '<span class="pill">待测</span>' : p.ok ? '<span class="pill ok">在线</span>' : '<span class="pill err">离线</span>';
-              const a = audits[t.slug];
-              const auditRow = a ? `<tr><td colspan="6" style="padding:0">${renderAuditInline(a)}</td></tr>` : '';
-              return `<tr>
-                <td><strong>${esc(t.name)}</strong> <span class="muted mono" style="font-size:11.5px">${esc(t.host)}</span></td>
-                <td>${pill}</td>
-                <td class="mono">${p?.status || '—'}</td>
-                <td class="mono">${p?.ok && p.latencyMs != null ? `${p.latencyMs} ms` : '—'}</td>
-                <td class="muted">${s?.lastSeen ? esc(ago(s.lastSeen)) : '—'}</td>
-                <td>
-                  <div class="row">
-                    <button class="btn sm" type="button" data-audit="${esc(t.slug)}">${a === 'loading' ? '体检中…' : '一键体检'}</button>
-                    ${t.slug !== 'hub' ? `<button class="btn sm ghost" type="button" data-split="${esc(t.slug)}">预览</button>` : ''}
-                  </div>
-                </td>
-              </tr>${auditRow}`;
-            }).join('')}
-          </tbody>
-        </table>
+    <div id="game-stage"></div>
+
+    <section class="sec" style="margin-top:32px">
+      <div class="sec-head"><h2>更多独立游戏子站</h2><span class="muted">全屏畅玩</span></div>
+      <div class="grid-2">
+        ${SITES.filter((s) => s.tag === '游戏').map((s) => `<div class="site-card">
+          <div class="site-head">
+            <div class="site-name"><span>${esc(s.name)}</span></div>
+            <span class="tag">${esc(s.subdomain)}.vancats.me</span>
+          </div>
+          <p class="site-desc">${esc(s.desc)}</p>
+          <div class="site-actions">
+            <button class="btn sm" type="button" data-split="${esc(s.slug)}">分屏试玩</button>
+            <a class="btn sm ghost" href="${esc(siteUrl(s, ctx.state.urlMode))}" target="_blank" rel="noopener">独立打开 ↗</a>
+          </div>
+        </div>`).join('')}
       </div>
     </section>
-
-    <section class="sec grid-2">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>访问事件流 & Core Web Vitals</h2>
-          <span class="muted mono" style="font-size:11.5px">TTFB ${avgVital('ttfb')} · FCP ${avgVital('fcp')} · LCP ${avgVital('lcp')} · CLS ${avgVital('cls')}</span>
-        </div>
-        ${events.length
-          ? `<ul class="log-list" id="event-stream">${events.map(evRow).join('')}</ul>`
-          : '<div class="empty-state">暂无真实访问事件，浏览任意子站后自动采集。</div>'}
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <h2>前端异常雷达</h2>
-          <span class="muted num">${errors.length} 条</span>
-        </div>
-        ${errors.length
-          ? `<ul class="log-list">${errors.slice(0, 15).map((e) => {
-              const prompt = `请帮我诊断这个前端报错并给出修复思路：\n站点：${e.site || 'hub'}\n错误：${e.message || '未知错误'}\n堆栈：${(e.stack || '').slice(0, 400)}`;
-              return `<li style="justify-content:space-between;align-items:center">
-                <div style="min-width:0;flex:1">
-                  <div class="row"><time>${fmtTime(e.ts)}</time><span class="pill err">${esc(e.site || 'hub')}</span></div>
-                  <div class="mono" style="font-size:12px;margin-top:3px;word-break:break-word">${esc(e.message || '未知异常')}</div>
-                </div>
-                <button class="btn sm" type="button" data-ask="${esc(prompt)}">VanBot 诊断</button>
-              </li>`;
-            }).join('')}</ul>`
-          : '<div class="empty-state">当前无前端异常记录。</div>'}
-      </div>
-    </section>
-
-    <details class="panel">
-      <summary style="cursor:pointer;font-weight:550;font-size:13.5px">告警规则与探针接入（${state.alertRules.length} 条规则）</summary>
-      <div style="margin-top:16px" class="grid-2">
-        <div>
-          <h3 style="margin-bottom:10px">阈值告警与 Webhook</h3>
-          <div>
-            ${state.alertRules.map((r) => `<div class="alert-row">
-              <span><strong>${esc(r.site === '*' ? '全站' : siteName(r.site))}</strong> · ${r.metric === 'errors' ? '错误数' : '延迟'} &gt; ${r.threshold}${r.metric === 'errors' ? '' : 'ms'} <span class="tag">${esc(r.channel)}</span></span>
-              <div class="row">
-                <button class="btn sm ghost" type="button" data-test-rule="${esc(r.id)}">测试</button>
-                <button class="btn sm danger" type="button" data-del-rule="${esc(r.id)}">删除</button>
-              </div>
-            </div>`).join('') || '<p class="muted">暂无告警规则</p>'}
-          </div>
-          <form id="rule-form" class="form-grid" style="margin-top:12px">
-            <div class="field">
-              <label>站点</label>
-              <select name="site">
-                <option value="*">全部站点</option>
-                <option value="hub">主站 Hub</option>
-                ${SITES.map((s) => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="field">
-              <label>指标</label>
-              <select name="metric"><option value="latency">延迟 (ms)</option><option value="errors">错误数</option></select>
-            </div>
-            <div class="field">
-              <label>阈值</label>
-              <input name="threshold" type="number" min="1" value="1500" required>
-            </div>
-            <div class="field">
-              <label>通知渠道</label>
-              <select name="channel"><option value="feishu">飞书</option><option value="telegram">Telegram</option><option value="discord">Discord</option></select>
-            </div>
-            <div class="field" style="grid-column:1/-1">
-              <label>Webhook URL（可选，支持 https://）</label>
-              <input name="webhook" type="url" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/...">
-            </div>
-            <div style="grid-column:1/-1"><button class="btn sm primary" type="submit">添加规则</button></div>
-          </form>
-        </div>
-
-        <div>
-          <h3 style="margin-bottom:10px">一行式探针接入（van-probe.js）</h3>
-          <div class="field" style="margin-bottom:10px">
-            <label>站点标识 (data-site)</label>
-            <input id="probe-slug" value="my-site" placeholder="例如 blog">
-          </div>
-          <div class="cmd-line">
-            <code id="probe-code">${esc(probeSnippet('my-site'))}</code>
-            <button class="btn sm" type="button" id="probe-copy">复制</button>
-          </div>
-          <p class="muted" style="font-size:12px;margin-top:10px">自动采集 PV、Core Web Vitals（TTFB/FCP/LCP/CLS）与未捕获异常，零依赖、不阻塞渲染。</p>
-        </div>
-      </div>
-    </details>
   `;
 
-  $('#mon-probe', el).onclick = () => ctx.act.probeAllSites();
-  $('#mon-refresh', el).onclick = () => ctx.refreshTelemetry().then(() => ctx.act.notify('遥测已刷新', 'ok'));
-
-  $$('[data-audit]', el).forEach((b) => {
-    b.onclick = async () => {
-      const slug = b.dataset.audit;
-      ui.audits ||= {};
-      if (ui.audits[slug] && ui.audits[slug] !== 'loading') { delete ui.audits[slug]; renderMonitor(el, ctx); return; }
-      ui.audits[slug] = 'loading'; renderMonitor(el, ctx);
-      ui.audits[slug] = await runSiteAudit(slug);
-      if (el.isConnected) renderMonitor(el, ctx);
-    };
-  });
-
-  $('#rule-form', el).onsubmit = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    ctx.act.addAlertRule({
-      site: fd.get('site'), metric: fd.get('metric'), threshold: Number(fd.get('threshold')),
-      channel: fd.get('channel'), webhook: String(fd.get('webhook') || '').trim(),
-    });
-  };
-  $$('[data-del-rule]', el).forEach((b) => {
-    b.onclick = () => { state.alertRules = state.alertRules.filter((r) => r.id !== b.dataset.delRule); ctx.save(); renderMonitor(el, ctx); };
-  });
-  $$('[data-test-rule]', el).forEach((b) => {
+  $$('[data-gtab]', el).forEach((b) => {
     b.onclick = () => {
-      const r = state.alertRules.find((x) => x.id === b.dataset.testRule);
-      if (r) ctx.fireAlert(r, { site: r.site === '*' ? 'hub' : r.site, metric: r.metric, value: r.threshold + 1, threshold: r.threshold, ts: Date.now() }, true);
+      cleanupView();
+      ui.gameTab = b.dataset.gtab;
+      renderPlay(el, ctx);
     };
   });
 
-  const slugIn = $('#probe-slug', el), codeEl = $('#probe-code', el);
-  slugIn.oninput = () => { codeEl.textContent = probeSnippet(slugify(slugIn.value) || 'my-site'); };
-  $('#probe-copy', el).onclick = () => copyText(codeEl.textContent).then(() => ctx.act.notify('接入代码已复制', 'ok'));
-}
-
-function renderAuditInline(a) {
-  if (a === 'loading') return '<div class="audit-bar"><span class="muted">正在调用 /api/audit 执行实时体检…</span></div>';
-  if (a.error) return `<div class="audit-bar"><span class="pill err">体检失败</span><span class="muted">${esc(a.error)}</span></div>`;
-  const tone = a.score >= 80 ? 'ok' : a.score >= 50 ? 'warn' : 'err';
-  const checks = [...(a.headers || []), ...(a.seo || [])];
-  const recs = (a.recommendations || []).map((r) => (typeof r === 'string' ? r : r.message || '')).filter(Boolean);
-  return `<div class="audit-bar">
-    <span class="pill ${tone} audit-score">${a.score} / 100</span>
-    <div class="audit-checks">
-      ${checks.map((c) => `<span class="pill ${c.ok ? 'ok' : 'err'}">${c.ok ? '✓' : '✗'} ${esc(c.k)}</span>`).join('')}
-    </div>
-    ${recs.length ? `<div class="muted" style="width:100%;font-size:12px">建议：${esc(recs.join('；'))}</div>` : ''}
-  </div>`;
+  const stage = $('#game-stage', el);
+  const opts = { onToast: ctx.act.notify, onCleanup };
+  if (tab === 'orbital') mountOrbitalGame(stage, opts);
+  else mountChromaGame(stage, opts);
 }
 
 // =====================================================================
-// 3. NOTES — 文章笔记 + 今日待办 + 短链 /go + RSS
+// 3. NOTES — 公开文章阅读器（数字花园 + /p/<slug> 分享）
 // =====================================================================
-function buildOpsDigest(ctx) {
-  const { state } = ctx;
-  const snap = ctx.lastSnapshot || { totals: { pv: 0, uv: 0, errors: 0 } };
-  const probes = state.probe?.results || [];
-  const online = probes.filter((r) => r.ok).length;
-  const todos = state.todos || [];
-  const done = todos.filter((t) => t.done).length;
-  const today = new Date().toISOString().slice(0, 10);
-  return {
-    title: `运维简报 · ${today}`,
-    tags: ['运维', '简报'],
-    body: [
-      `## 站点拨测`,
-      probes.length
-        ? probes.map((r) => `- ${r.ok ? '在线' : '离线'} **${r.name || siteName(r.slug)}**${r.latencyMs != null ? ` · ${r.latencyMs}ms` : ''}`).join('\n')
-        : '- 尚未执行拨测',
-      ``,
-      `## 实时遥测`,
-      `- 在线站点：${probes.length ? `${online}/${probes.length}` : '未测'}`,
-      `- 真实 PV：${snap.totals?.pv ?? 0} · UV：${snap.totals?.uv ?? 0} · 异常：${ctx.collectErrors().length}`,
-      ``,
-      `## 今日待办（${done}/${todos.length}）`,
-      ...(todos.length ? todos.map((t) => `- [${t.done ? 'x' : ' '}] ${t.text}`) : ['- 暂无待办']),
-    ].join('\n'),
-  };
-}
-
 function renderNotes(el, ctx) {
   const { ui } = ctx;
-  const tab = ['notes', 'todos', 'links'].includes(ui.notesTab) ? ui.notesTab : 'notes';
+  const notes = (ctx.cloud.notes || []).filter((n) => n.is_public !== 0);
+  const q = (ui.noteQ || '').trim().toLowerCase();
+  const tag = ui.noteTag || '';
+  const allTags = [...new Set(notes.flatMap((n) => n.tags || []))];
+  const filtered = notes.filter((n) => {
+    if (tag && !(n.tags || []).includes(tag)) return false;
+    if (!q) return true;
+    return (n.title + ' ' + n.body + ' ' + (n.tags || []).join(' ')).toLowerCase().includes(q);
+  });
+  const active = filtered.find((n) => n.slug === ui.noteSlug || n.id === ui.noteSlug) || filtered[0] || null;
+  if (active) ui.noteSlug = active.slug || active.id;
   const rssUrl = `${location.origin}/feed.xml`;
 
   el.innerHTML = `
     <div class="view-head">
       <div>
-        <h1>笔记与工作流</h1>
-        <p class="lead">Markdown 知识库、今日待办与短链路由中心。</p>
+        <h1>文章与数字花园</h1>
+        <p class="lead">macOS Swift 工具开发复盘、架构思考与工程笔记。</p>
       </div>
       <div class="row">
-        <div class="seg-tabs" style="margin:0">
-          <button type="button" class="seg-tab${tab === 'notes' ? ' on' : ''}" data-ntab="notes">文章笔记</button>
-          <button type="button" class="seg-tab${tab === 'todos' ? ' on' : ''}" data-ntab="todos">今日待办</button>
-          <button type="button" class="seg-tab${tab === 'links' ? ' on' : ''}" data-ntab="links">短链 /go</button>
-        </div>
-        <button class="btn sm ghost" type="button" data-copy="${esc(rssUrl)}" title="复制 RSS 订阅地址">复制 /feed.xml</button>
+        <button class="btn sm ghost" type="button" data-copy="${esc(rssUrl)}">复制 /feed.xml</button>
+        <button class="btn sm" type="button" data-go="admin">站长写作入口</button>
       </div>
     </div>
-    <div id="notes-body"></div>
-  `;
 
-  $$('[data-ntab]', el).forEach((b) => {
-    b.onclick = () => { ui.notesTab = b.dataset.ntab; ui.editingNote = false; renderNotes(el, ctx); };
-  });
-
-  const body = $('#notes-body', el);
-  if (tab === 'notes') renderNotesPane(body, ctx);
-  else if (tab === 'todos') renderTodosPane(body, ctx);
-  else renderLinksPane(body, ctx);
-}
-
-function renderNotesPane(root, ctx) {
-  const { state, ui } = ctx;
-  const q = (ui.noteQ || '').trim().toLowerCase();
-  const tag = ui.noteTag || '';
-  const allTags = [...new Set(state.notes.flatMap((n) => n.tags || []))];
-  const filtered = state.notes.filter((n) => {
-    if (tag && !(n.tags || []).includes(tag)) return false;
-    if (!q) return true;
-    return (n.title + ' ' + n.body + ' ' + (n.tags || []).join(' ')).toLowerCase().includes(q);
-  });
-  const active = filtered.find((n) => n.id === ui.noteId) || filtered[0] || null;
-  if (active) ui.noteId = active.id;
-
-  root.innerHTML = `
     <div class="notes-layout">
       <aside class="notes-list">
-        <input id="note-q" type="search" value="${esc(ui.noteQ || '')}" placeholder="搜索笔记…" aria-label="搜索笔记" style="margin-bottom:6px">
-        <div class="row" style="margin-bottom:6px">
-          <button class="btn sm primary" type="button" id="note-new" style="flex:1">+ 新建笔记</button>
-          <button class="btn sm" type="button" id="note-digest" title="根据当前真实监控数据生成简报">运维简报</button>
-        </div>
+        <input id="note-q" type="search" value="${esc(ui.noteQ || '')}" placeholder="搜索文章…" aria-label="搜索文章" style="margin-bottom:6px">
         ${allTags.length ? `<div class="filter-bar" style="margin-bottom:6px">
           <button type="button" class="chip${!tag ? ' on' : ''}" data-ntag="">全部</button>
           ${allTags.map((t) => `<button type="button" class="chip${t === tag ? ' on' : ''}" data-ntag="${esc(t)}">${esc(t)}</button>`).join('')}
         </div>` : ''}
-        ${filtered.map((n) => `<button type="button" class="note-item${active?.id === n.id && !ui.creatingNote ? ' on' : ''}" data-nid="${esc(n.id)}">
+        ${filtered.map((n) => `<button type="button" class="note-item${active?.id === n.id ? ' on' : ''}" data-nid="${esc(n.slug || n.id)}">
           <strong>${esc(n.title)}</strong>
-          <small>${esc(n.date || '')} · ${readingMinutes(n.body)} 分钟</small>
-        </button>`).join('') || '<div class="muted" style="padding:16px;text-align:center;font-size:12.5px">无匹配笔记</div>'}
+          <small>${esc(n.date || '')} · 约 ${readingMinutes(n.body)} 分钟</small>
+        </button>`).join('') || '<div class="muted" style="padding:16px;text-align:center;font-size:12.5px">无匹配文章</div>'}
       </aside>
 
       <div class="note-editor">
-        ${ui.editingNote || ui.creatingNote ? `
-          <div class="field"><label>标题</label><input id="ne-title" value="${esc(ui.creatingNote ? '' : active?.title || '')}" placeholder="输入文章标题"></div>
-          <div class="field"><label>标签（逗号分隔）</label><input id="ne-tags" value="${esc(ui.creatingNote ? '' : (active?.tags || []).join(', '))}" placeholder="架构, Swift, 笔记"></div>
-          <div class="field"><label>正文（Markdown）</label><textarea id="ne-body" rows="16" placeholder="支持标题、代码块、列表、粗体与链接…">${esc(ui.creatingNote ? '' : active?.body || '')}</textarea></div>
-          <div class="row">
-            <button class="btn sm primary" type="button" id="ne-save">保存</button>
-            <button class="btn sm ghost" type="button" id="ne-cancel">取消</button>
-          </div>
-        ` : active ? `
+        ${active ? `
           <div class="row-between">
             <div>
-              <h2 style="font-size:20px">${esc(active.title)}</h2>
+              <h2 style="font-size:21px">${esc(active.title)}</h2>
               <div class="row" style="margin-top:6px">
-                <span class="muted" style="font-size:12px">${esc(active.date || '')} · 约 ${readingMinutes(active.body)} 分钟</span>
+                <span class="muted" style="font-size:12px">${esc(active.date || '')} · 约 ${readingMinutes(active.body)} 分钟阅读</span>
                 ${(active.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}
               </div>
             </div>
             <div class="row">
-              <button class="btn sm" type="button" id="ne-edit">编辑</button>
-              <button class="btn sm ghost" type="button" id="ne-export">导出 .md</button>
-              <button class="btn sm danger" type="button" id="ne-del">删除</button>
+              <button class="btn sm" type="button" id="note-share">复制分享链接</button>
+              <button class="btn sm ghost" type="button" id="note-exp">导出 .md</button>
             </div>
           </div>
           <hr class="divider" style="margin:4px 0">
           <article class="md">${md(active.body)}</article>
-        ` : '<div class="empty-state">选择左侧笔记，或点击「新建笔记」开始写作。</div>'}
+        ` : '<div class="empty-state">暂无公开文章。</div>'}
       </div>
     </div>
   `;
 
-  const qInput = $('#note-q', root);
-  qInput.oninput = () => { ui.noteQ = qInput.value; renderNotesPane(root, ctx); const i = $('#note-q', root); i?.focus(); i?.setSelectionRange(i.value.length, i.value.length); };
-  $$('[data-ntag]', root).forEach((b) => { b.onclick = () => { ui.noteTag = b.dataset.ntag; renderNotesPane(root, ctx); }; });
-  $$('[data-nid]', root).forEach((b) => { b.onclick = () => { ui.noteId = b.dataset.nid; ui.editingNote = false; ui.creatingNote = false; renderNotesPane(root, ctx); }; });
-
-  $('#note-new', root).onclick = () => { ui.creatingNote = true; ui.editingNote = false; renderNotesPane(root, ctx); };
-  $('#note-digest', root).onclick = () => {
-    const d = buildOpsDigest(ctx);
-    const n = ctx.act.addNote({ title: d.title, content: d.body, tags: d.tags });
-    ui.noteId = n.id; ui.creatingNote = false; ui.editingNote = false;
-    renderNotesPane(root, ctx);
+  const qInput = $('#note-q', el);
+  qInput.oninput = () => {
+    ui.noteQ = qInput.value;
+    renderNotes(el, ctx);
+    const i = $('#note-q', el);
+    i?.focus();
+    i?.setSelectionRange(i.value.length, i.value.length);
   };
-
-  if (ui.editingNote || ui.creatingNote) {
-    $('#ne-save', root).onclick = () => {
-      const title = $('#ne-title', root).value.trim() || '未命名笔记';
-      const tags = $('#ne-tags', root).value.split(/[,，]/).map((x) => x.trim()).filter(Boolean).slice(0, 6);
-      const body = $('#ne-body', root).value;
-      if (ui.creatingNote) {
-        const n = ctx.act.addNote({ title, content: body, tags });
-        ui.noteId = n.id;
-      } else if (active) {
-        active.title = title; active.tags = tags; active.body = body;
-        ctx.save(); ctx.act.notify('笔记已保存', 'ok');
-      }
-      ui.creatingNote = false; ui.editingNote = false;
-      renderNotesPane(root, ctx);
+  $$('[data-ntag]', el).forEach((b) => { b.onclick = () => { ui.noteTag = b.dataset.ntag; renderNotes(el, ctx); }; });
+  $$('[data-nid]', el).forEach((b) => {
+    b.onclick = () => {
+      ui.noteSlug = b.dataset.nid;
+      if (location.pathname.startsWith('/p/')) history.replaceState(null, '', `/p/${b.dataset.nid}`);
+      renderNotes(el, ctx);
     };
-    $('#ne-cancel', root).onclick = () => { ui.creatingNote = false; ui.editingNote = false; renderNotesPane(root, ctx); };
-  } else if (active) {
-    $('#ne-edit', root).onclick = () => { ui.editingNote = true; renderNotesPane(root, ctx); };
-    $('#ne-export', root).onclick = () => downloadFile(`${slugify(active.title) || active.id}.md`, `# ${active.title}\n\n${active.body}\n`, 'text/markdown;charset=utf-8');
-    $('#ne-del', root).onclick = () => {
-      if (!confirm(`确定删除笔记「${active.title}」？`)) return;
-      state.notes = state.notes.filter((n) => n.id !== active.id);
-      ctx.save(); ui.noteId = state.notes[0]?.id || null;
-      ctx.act.notify('已删除笔记'); renderNotesPane(root, ctx);
-    };
+  });
+  if (active) {
+    $('#note-share', el).onclick = () => copyText(`${location.origin}/p/${active.slug || active.id}`).then(() => ctx.act.notify('分享链接已复制（含 OG 卡片信息）', 'ok'));
+    $('#note-exp', el).onclick = () => downloadFile(`${slugify(active.title) || active.id}.md`, `# ${active.title}\n\n${active.body}\n`, 'text/markdown;charset=utf-8');
   }
 }
 
-function renderTodosPane(root, ctx) {
-  const { state } = ctx;
-  const doneN = state.todos.filter((t) => t.done).length;
-  root.innerHTML = `
-    <div class="panel" style="max-width:680px">
-      <div class="panel-head">
-        <h2>今日待办 <span class="muted num">${doneN}/${state.todos.length}</span></h2>
-        ${doneN ? '<button class="btn sm ghost" type="button" id="todo-clear">清空已完成</button>' : ''}
-      </div>
-      <form id="todo-form" class="row" style="margin-bottom:14px">
-        <input id="todo-in" placeholder="输入待办事项，回车新增…" style="flex:1" maxlength="120" required>
-        <button class="btn primary" type="submit">添加</button>
-      </form>
-      ${state.todos.length ? `<div class="vault-list">
-        ${state.todos.map((t) => `<div class="alert-row">
-          <label class="row" style="flex:1;cursor:pointer;min-width:0">
-            <input type="checkbox" data-tid="${esc(t.id)}" ${t.done ? 'checked' : ''} style="width:16px;height:16px;min-height:0">
-            <span style="${t.done ? 'text-decoration:line-through;color:var(--subtle)' : ''}">${esc(t.text)}</span>
-          </label>
-          <button class="btn sm ghost danger" type="button" data-tdel="${esc(t.id)}">删除</button>
-        </div>`).join('')}
-      </div>` : '<div class="empty-state">待办已清空。</div>'}
-    </div>
-  `;
-
-  $('#todo-form', root).onsubmit = (e) => {
-    e.preventDefault();
-    const inp = $('#todo-in', root);
-    if (ctx.act.addTodo(inp.value)) { inp.value = ''; renderTodosPane(root, ctx); }
-  };
-  $$('[data-tid]', root).forEach((cb) => { cb.onchange = () => { ctx.act.toggleTodo(cb.dataset.tid); renderTodosPane(root, ctx); }; });
-  $$('[data-tdel]', root).forEach((b) => { b.onclick = () => { state.todos = state.todos.filter((t) => t.id !== b.dataset.tdel); ctx.save(); renderTodosPane(root, ctx); }; });
-  $('#todo-clear', root)?.addEventListener('click', () => { state.todos = state.todos.filter((t) => !t.done); ctx.save(); renderTodosPane(root, ctx); });
-}
-
-function renderLinksPane(root, ctx) {
-  const { state } = ctx;
-  const origin = location.origin;
-  root.innerHTML = `
-    <div class="panel" style="margin-bottom:16px">
-      <div class="panel-head"><h2>新增短链</h2><span class="muted">通过 <code>/go/&lt;slug&gt;</code> 自动跳转</span></div>
-      <form id="link-form" class="form-grid">
-        <div class="field"><label>短链代号 (slug)</label><input name="slug" placeholder="例如 github" required maxlength="40"></div>
-        <div class="field"><label>目标地址（URL 或子站代号）</label><input name="target" placeholder="https://github.com/vancats" required></div>
-        <div style="grid-column:1/-1"><button class="btn sm primary" type="submit">创建短链</button></div>
-      </form>
-    </div>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead><tr><th>短链</th><th>目标地址</th><th>点击</th><th>操作</th></tr></thead>
-        <tbody>
-          ${state.shortlinks.map((l) => `<tr>
-            <td class="mono">/go/${esc(l.slug)}</td>
-            <td class="mono muted" style="max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.target)}</td>
-            <td class="num">${l.clicks || 0}</td>
-            <td>
-              <div class="row">
-                <button class="btn sm" type="button" data-copy="${esc(`${origin}/go/${l.slug}`)}">复制</button>
-                <button class="btn sm ghost" type="button" data-lgo="${esc(l.slug)}">跳转 ↗</button>
-                <button class="btn sm danger" type="button" data-ldel="${esc(l.slug)}">删除</button>
-              </div>
-            </td>
-          </tr>`).join('') || '<tr><td colspan="4" class="muted" style="text-align:center">暂无短链</td></tr>'}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  $('#link-form', root).onsubmit = (e) => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    if (ctx.act.createShortlink({ slug: fd.get('slug'), target: fd.get('target') })) renderLinksPane(root, ctx);
-  };
-  $$('[data-lgo]', root).forEach((b) => { b.onclick = () => ctx.followShortlink(b.dataset.lgo, true); });
-  $$('[data-ldel]', root).forEach((b) => { b.onclick = () => { state.shortlinks = state.shortlinks.filter((l) => l.slug !== b.dataset.ldel); ctx.save(); renderLinksPane(root, ctx); }; });
-}
-
 // =====================================================================
-// 4. TOOLS — 5 个高频实用工具 + 全量数据备份
+// 4. TOOLS — 跨设备实用工具箱
 // =====================================================================
 const TOOL_TABS = [
+  { id: 'drop', name: '跨设备速传' },
   { id: 'dev', name: '开发编解码' },
   { id: 'vault', name: '加密保险箱' },
-  { id: 'clip', name: '随手剪贴板' },
   { id: 'nomad', name: '时区与汇率' },
   { id: 'pomo', name: '极简番茄钟' },
 ];
 
 function renderTools(el, ctx) {
   const { ui } = ctx;
-  const tab = TOOL_TABS.some((t) => t.id === ui.toolTab) ? ui.toolTab : 'dev';
+  const tab = TOOL_TABS.some((t) => t.id === ui.toolTab) ? ui.toolTab : 'drop';
 
   el.innerHTML = `
     <div class="view-head">
       <div>
         <h1>实用工具箱</h1>
-        <p class="lead">打开即用的本地工具集，零上报、零外部依赖。</p>
+        <p class="lead">跨设备云端速传（D1）+ 零上报本地开发与生活实用工具。</p>
       </div>
     </div>
 
@@ -686,8 +525,8 @@ function renderTools(el, ctx) {
     <div class="panel" style="margin-top:28px">
       <div class="row-between">
         <div>
-          <h3>数据快照与恢复</h3>
-          <p class="muted" style="margin:2px 0 0;font-size:12.5px">导出或恢复全部笔记、待办、短链、告警规则与主题偏好（JSON）。</p>
+          <h3>本地偏好与快照备份</h3>
+          <p class="muted" style="margin:2px 0 0;font-size:12.5px">导出或恢复浏览器本地工具偏好与数据（JSON）。</p>
         </div>
         <div class="row">
           <button class="btn sm" type="button" id="snap-export">导出 JSON</button>
@@ -704,14 +543,160 @@ function renderTools(el, ctx) {
   $('#snap-import', el).onchange = (e) => { if (e.target.files?.[0]) ctx.importBackup(e.target.files[0]); e.target.value = ''; };
 
   const stage = $('#tool-stage', el);
-  if (tab === 'dev') renderToolDev(stage, ctx);
+  if (tab === 'drop') renderToolDrop(stage, ctx);
+  else if (tab === 'dev') renderToolDev(stage, ctx);
   else if (tab === 'vault') renderToolVault(stage, ctx);
-  else if (tab === 'clip') renderToolClip(stage, ctx);
   else if (tab === 'nomad') renderToolNomad(stage, ctx);
   else renderToolPomo(stage, ctx);
 }
 
-// 4.1 开发编解码
+// 4.0 跨设备云端速传 (Cloud Drop)
+function renderToolDrop(root, ctx) {
+  const { ui } = ctx;
+  const presetCode = ui.dropCode || '';
+
+  root.innerHTML = `
+    <div class="grid-2">
+      <form class="panel" id="drop-send-form">
+        <div class="panel-head">
+          <h2>发送到云端</h2>
+          <span class="tag">D1 跨设备</span>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>标题备注（可选）</label>
+          <input name="title" placeholder="例如：服务器配置片段 / 临时链接" maxlength="80">
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>文本 / 代码 / 链接</label>
+          <textarea name="content" rows="6" placeholder="在 Mac 上粘贴，手机扫码或凭 6 位取件码立即提取…" required maxlength="60000"></textarea>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px">
+          <div class="field">
+            <label>有效期</label>
+            <select name="ttl">
+              <option value="10">10 分钟</option>
+              <option value="60" selected>1 小时</option>
+              <option value="1440">24 小时</option>
+            </select>
+          </div>
+          <label class="row" style="align-self:end;min-height:36px;cursor:pointer">
+            <input type="checkbox" name="burn" style="width:16px;height:16px;min-height:0">
+            <span>阅后即焚（提取一次后立即销毁）</span>
+          </label>
+        </div>
+        <button class="btn primary" type="submit" id="drop-send-btn">生成取件码与二维码</button>
+        <div id="drop-created" style="margin-top:14px" hidden></div>
+      </form>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>凭取件码提取</h2>
+          <span class="muted" style="font-size:12px">支持 /d/CODE 直链</span>
+        </div>
+        <form id="drop-recv-form" class="row" style="margin-bottom:12px">
+          <input id="drop-code-in" class="mono" value="${esc(presetCode)}" placeholder="输入 6 位取件码（如 K7M9P2）" maxlength="12" style="flex:1;text-transform:uppercase" required>
+          <button class="btn primary" type="submit">提取</button>
+        </form>
+        <div id="drop-recv-box">
+          <div class="empty-state">输入取件码，或在手机上打开分享的 <code>/d/取件码</code> 链接即可跨设备提取。</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const createdBox = $('#drop-created', root);
+  const recvBox = $('#drop-recv-box', root);
+
+  $('#drop-send-form', root).onsubmit = async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const btn = $('#drop-send-btn', root);
+    btn.disabled = true;
+    btn.textContent = '上传中…';
+    try {
+      const r = await fetch('/api/drop', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          title: fd.get('title'),
+          content: fd.get('content'),
+          ttlMinutes: Number(fd.get('ttl')),
+          burnAfterRead: Boolean(fd.get('burn')),
+        }),
+      });
+      const j = await r.json();
+      if (!r.ok || !j.code) throw new Error(j.error || '发送失败');
+      const shareUrl = `${location.origin}/d/${j.code}`;
+      createdBox.hidden = false;
+      createdBox.innerHTML = `
+        <div class="drop-result">
+          <div class="drop-qr">${qrSvg(shareUrl)}</div>
+          <div style="min-width:0;flex:1">
+            <div class="muted" style="font-size:12px">取件码${j.burnAfterRead ? ' · 🔥 阅后即焚' : ''}</div>
+            <div class="drop-code mono">${esc(j.code)}</div>
+            <div class="row" style="margin-top:8px">
+              <button type="button" class="btn sm primary" data-copy="${esc(j.code)}">复制取件码</button>
+              <button type="button" class="btn sm" data-copy="${esc(shareUrl)}">复制链接</button>
+            </div>
+          </div>
+        </div>`;
+      ctx.act.notify(`速传已创建：${j.code}`, 'ok');
+    } catch (err) {
+      ctx.act.notify(err.message, 'warn');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '生成取件码与二维码';
+    }
+  };
+
+  async function lookupCode(rawCode, claim = false) {
+    const code = String(rawCode || '').trim().toUpperCase();
+    if (!code) return;
+    ui.dropCode = code;
+    recvBox.innerHTML = '<div class="empty-state">正在从云端提取…</div>';
+    try {
+      const url = claim ? `/api/drop/${encodeURIComponent(code)}/claim` : `/api/drop/${encodeURIComponent(code)}`;
+      const r = await fetch(url, { method: claim ? 'POST' : 'GET', cache: 'no-store' });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || '取件码无效或已过期');
+      if (j.locked && j.burnAfterRead) {
+        recvBox.innerHTML = `
+          <div class="alert-row" style="flex-direction:column;align-items:stretch;gap:10px">
+            <div class="row-between">
+              <strong>${esc(j.title || '阅后即焚速传')}</strong>
+              <span class="pill warn">🔥 阅后即焚</span>
+            </div>
+            <p class="muted" style="margin:0;font-size:12.5px">该内容开启了「阅后即焚」，点击下方按钮提取后将立即从云端永久删除。</p>
+            <button type="button" class="btn primary" id="drop-claim-btn">立即提取并销毁</button>
+          </div>`;
+        $('#drop-claim-btn', recvBox).onclick = () => lookupCode(code, true);
+        return;
+      }
+      recvBox.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="row-between">
+            <strong>${esc(j.title || `取件码 ${j.code}`)}</strong>
+            <span class="tag">${j.burnAfterRead ? '已从云端销毁' : `已读 ${j.views} 次`}</span>
+          </div>
+          <pre class="out-box" style="max-height:240px;overflow:auto">${esc(j.content)}</pre>
+          <div class="row">
+            <button type="button" class="btn sm primary" id="drop-copy-content">复制全部内容</button>
+          </div>
+        </div>`;
+      $('#drop-copy-content', recvBox).onclick = () => copyText(j.content).then(() => ctx.act.notify('内容已复制', 'ok'));
+    } catch (err) {
+      recvBox.innerHTML = `<div class="empty-state">${esc(err.message)}</div>`;
+    }
+  }
+
+  $('#drop-recv-form', root).onsubmit = (e) => {
+    e.preventDefault();
+    lookupCode($('#drop-code-in', root).value);
+  };
+  if (presetCode) lookupCode(presetCode, false);
+}
+
+// 4.1 开发编解码 + 二维码生成
 function renderToolDev(root, ctx) {
   root.innerHTML = `
     <div class="grid-2">
@@ -766,10 +751,20 @@ function renderToolDev(root, ctx) {
           </div>
         </div>
       </div>
+
+      <div class="panel" style="grid-column:1/-1">
+        <div class="panel-head"><h2>本地二维码生成（SVG）</h2><button class="btn sm ghost" type="button" id="qr-dl">下载 SVG</button></div>
+        <div class="row" style="align-items:center;gap:20px">
+          <div class="field" style="flex:1;min-width:220px">
+            <label>任意链接或短文本</label>
+            <input id="qr-in" value="https://vancats.me" placeholder="https://vancats.me">
+          </div>
+          <div id="qr-preview" style="width:108px;height:108px;border-radius:8px;overflow:hidden;background:#fff;padding:4px;flex-shrink:0"></div>
+        </div>
+      </div>
     </div>
   `;
 
-  // JSON
   const jIn = $('#json-in', root), jSt = $('#json-st', root);
   const runJson = (spaces) => {
     try { jIn.value = JSON.stringify(JSON.parse(jIn.value), null, spaces); jSt.textContent = '✓ 有效 JSON'; }
@@ -779,7 +774,6 @@ function renderToolDev(root, ctx) {
   $('#json-min', root).onclick = () => runJson(0);
   $('#json-copy', root).onclick = () => copyText(jIn.value).then(() => ctx.act.notify('已复制', 'ok'));
 
-  // Timestamp
   const tsNum = $('#ts-num', root), tsStr = $('#ts-str', root), tsOut = $('#ts-out', root);
   const fromNum = () => {
     const v = Number(tsNum.value.trim());
@@ -796,7 +790,6 @@ function renderToolDev(root, ctx) {
   tsStr.oninput = fromStr;
   $('#ts-now', root).onclick = () => { tsNum.value = String(Math.floor(Date.now() / 1000)); fromNum(); };
 
-  // Base64 / URL
   const eIn = $('#enc-in', root), eOut = $('#enc-out', root);
   $$('[data-enc]', root).forEach((b) => {
     b.onclick = () => {
@@ -811,15 +804,28 @@ function renderToolDev(root, ctx) {
   });
   $('#enc-copy', root).onclick = () => copyText(eOut.textContent).then(() => ctx.act.notify('已复制', 'ok'));
 
-  // SHA-256 & UUID
   const hIn = $('#hash-in', root), hOut = $('#hash-out', root);
   hIn.oninput = async () => { hOut.textContent = hIn.value ? await digest('SHA-256', hIn.value) : '—'; };
   const uEl = $('#uuid-val', root);
   $('#uuid-gen', root).onclick = () => { uEl.textContent = uuid(); };
   $('#uuid-copy', root).onclick = () => copyText(uEl.textContent).then(() => ctx.act.notify('UUID 已复制', 'ok'));
+
+  const qrIn = $('#qr-in', root), qrPrev = $('#qr-preview', root);
+  let lastSvg = '';
+  const drawQr = () => {
+    try {
+      lastSvg = qrSvg(qrIn.value || 'https://vancats.me');
+      qrPrev.innerHTML = lastSvg;
+    } catch (e) {
+      qrPrev.innerHTML = `<div style="color:#111;font-size:11px;padding:8px">${esc(e.message)}</div>`;
+    }
+  };
+  qrIn.oninput = drawQr;
+  drawQr();
+  $('#qr-dl', root).onclick = () => { if (lastSvg) downloadFile('vancats-qrcode.svg', lastSvg, 'image/svg+xml'); };
 }
 
-// 4.2 加密保险箱（PBKDF2-SHA256 150k + AES-GCM-256）
+// 4.2 加密保险箱
 const VAULT_KEY = 'vanhub_vault_v1';
 const VAULT_CATS = ['API Key', 'SSH', '恢复码', '密码', '其他'];
 let vaultMem = { key: null, salt: null, items: [] };
@@ -946,101 +952,7 @@ function renderToolVault(root, ctx) {
   });
 }
 
-// 4.3 随手剪贴板（跨标签 storage 同步 + 色卡 + 图片转 Base64）
-const CLIP_KEY = 'vanhub_scratch_v1';
-const loadClips = () => { try { return JSON.parse(localStorage.getItem(CLIP_KEY) || '[]'); } catch { return []; } };
-const saveClips = (list) => { try { localStorage.setItem(CLIP_KEY, JSON.stringify(list.slice(0, 120))); return true; } catch { return false; } };
-function imageToBase64(file) {
-  return new Promise((ok, fail) => {
-    if (!file?.type?.startsWith('image/')) return fail(new Error('仅支持图片文件'));
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => {
-      const k = Math.min(1, 520 / Math.max(img.width, img.height));
-      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      ok(c.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', 0.82));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); fail(new Error('图片读取失败')); };
-    img.src = url;
-  });
-}
-
-function renderToolClip(root, ctx) {
-  const paint = () => {
-    const cards = loadClips().sort((a, b) => (b.pinned - a.pinned) || (b.ts - a.ts));
-    const grid = $('#clip-grid', root);
-    if (!grid) return;
-    grid.innerHTML = cards.map((c) => {
-      const colors = c.text ? findHexColors(c.text) : [];
-      return `<div class="panel" data-cid="${esc(c.id)}" style="padding:14px;display:flex;flex-direction:column;gap:10px">
-        ${c.img ? `<img src="${esc(c.img)}" alt="暂存图片" style="max-width:100%;max-height:180px;object-fit:contain;border-radius:6px">` : `<pre class="out-box" style="max-height:160px;overflow:auto">${esc(c.text)}</pre>`}
-        ${colors.length ? `<div class="row">${colors.map((h) => `<button type="button" class="btn sm" data-hex="${h}" style="gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:${h};border:1px solid var(--line-strong)"></span>${h}</button>`).join('')}</div>` : ''}
-        <div class="row-between" style="margin-top:auto">
-          <span class="subtle mono" style="font-size:11.5px">${fmtTime(c.ts)}</span>
-          <div class="row">
-            <button class="btn sm ghost" type="button" data-cpin>${c.pinned ? '已置顶' : '置顶'}</button>
-            <button class="btn sm" type="button" data-ccopy>复制</button>
-            <button class="btn sm ghost danger" type="button" data-cdel>删除</button>
-          </div>
-        </div>
-      </div>`;
-    }).join('') || '<div class="empty-state" style="grid-column:1/-1">剪贴板为空，粘贴文本、色值或拖入图片即可暂存。</div>';
-
-    $$('[data-cid]', grid).forEach((card) => {
-      const id = card.dataset.cid, c = cards.find((x) => x.id === id);
-      $('[data-cpin]', card).onclick = () => { saveClips(loadClips().map((x) => (x.id === id ? { ...x, pinned: !x.pinned } : x))); paint(); };
-      $('[data-cdel]', card).onclick = () => { saveClips(loadClips().filter((x) => x.id !== id)); paint(); };
-      $('[data-ccopy]', card).onclick = () => copyText(c.text || c.img).then(() => ctx.act.notify('已复制', 'ok'));
-      $$('[data-hex]', card).forEach((b) => { b.onclick = () => copyText(b.dataset.hex).then(() => ctx.act.notify(`已复制 ${b.dataset.hex}`, 'ok')); });
-    });
-  };
-
-  root.innerHTML = `
-    <div class="panel" id="clip-drop" style="margin-bottom:16px">
-      <textarea id="clip-in" rows="3" placeholder="随手贴文本、代码或 #RRGGBB 色值（⌘/Ctrl+Enter 保存，或直接拖拽图片到此）"></textarea>
-      <div class="row-between" style="margin-top:10px">
-        <div class="row">
-          <button class="btn sm primary" type="button" id="clip-add">保存</button>
-          <label class="btn sm" style="cursor:pointer">选择图片<input id="clip-file" type="file" accept="image/*" hidden multiple></label>
-        </div>
-        <button class="btn sm ghost danger" type="button" id="clip-clear">清空未置顶</button>
-      </div>
-    </div>
-    <div class="clip-grid" id="clip-grid"></div>
-  `;
-
-  const ta = $('#clip-in', root), drop = $('#clip-drop', root);
-  const addCard = (item) => {
-    const cur = loadClips();
-    cur.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), pinned: false, ts: Date.now(), ...item });
-    if (saveClips(cur)) paint(); else ctx.act.notify('本地存储已满', 'warn');
-  };
-  const submitText = () => { const t = ta.value.trim(); if (!t) return; addCard({ text: t.slice(0, 20000) }); ta.value = ''; };
-  const handleFiles = async (files) => {
-    for (const f of [...files].slice(0, 4)) {
-      try { addCard({ img: await imageToBase64(f), text: '' }); } catch (e) { ctx.act.notify(e.message, 'warn'); }
-    }
-  };
-
-  $('#clip-add', root).onclick = submitText;
-  ta.onkeydown = (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submitText(); } };
-  $('#clip-file', root).onchange = (e) => { handleFiles(e.target.files); e.target.value = ''; };
-  $('#clip-clear', root).onclick = () => { saveClips(loadClips().filter((x) => x.pinned)); paint(); };
-  drop.ondragover = (e) => { e.preventDefault(); };
-  drop.ondrop = (e) => {
-    e.preventDefault();
-    if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
-    else { const t = e.dataTransfer.getData('text'); if (t) addCard({ text: t }); }
-  };
-
-  const sync = (e) => { if (e.key === CLIP_KEY) paint(); };
-  window.addEventListener('storage', sync);
-  onCleanup(() => window.removeEventListener('storage', sync));
-  paint();
-}
-
-// 4.4 时区与汇率
+// 4.3 时区与汇率
 const CITIES = [
   { name: '北京', tz: 'Asia/Shanghai' },
   { name: '伊斯坦布尔', tz: 'Europe/Istanbul' },
@@ -1134,7 +1046,7 @@ function renderToolNomad(root) {
   $('#fx-ref', root).onclick = () => { $('#fx-src', root).textContent = '刷新中…'; loadFx(true).then((v) => root.isConnected && apply(v)); };
 }
 
-// 4.5 极简番茄钟
+// 4.4 极简番茄钟
 function renderToolPomo(root, ctx) {
   const { state, pomo } = ctx;
   const mins = state.pomodoro.minutes || 25;
@@ -1184,9 +1096,10 @@ function renderToolPomo(root, ctx) {
 // =====================================================================
 const RENDERERS = {
   home: renderHome,
-  monitor: renderMonitor,
+  play: renderPlay,
   notes: renderNotes,
   tools: renderTools,
+  admin: renderAdmin,
 };
 
 export function renderView(id, el, ctx) {

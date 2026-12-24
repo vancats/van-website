@@ -24,9 +24,10 @@ export const APPS = [
   { id: 'snapflow', name: 'Van SnapFlow', aliases: ['snapflow', 'snap', '分屏工具', '窗口', 'alttab'], repo: 'https://github.com/vancats/van-snapflow', desc: '窗口分屏 + AltTab 风格缩略图窗口切换', install: 'curl -fsSL https://raw.githubusercontent.com/vancats/van-snapflow/main/scripts/install.sh | bash' }
 ];
 
-// 本地联调工程（无公开仓库，repo 为空）
+// 本地实验项目
 export const LABS = [
-  { id: 'todo-demo', name: 'Todo 全栈三层架构工程', aliases: ['todo-demo', 'todo 全栈', 'spring boot', 'springboot', '三层架构'], repo: '', desc: 'Vite TypeScript + Java 21 Spring Boot 3.4 + MySQL 联调工程', install: 'cd Common/todo-demo/backend && DB_USER=root DB_PASSWORD=*** mvn spring-boot:run   # 前端：cd ../frontend && npm run dev' }
+  { id: 'pixel-canvas-mcp', name: 'Pixel Canvas MCP', aliases: ['pixel-canvas', 'mcp'], repo: '', desc: '基于 MCP SDK v2 的 AI 协作 16×16 像素画板', install: 'pnpm install && pnpm run build && node dist/src/server.js' },
+  { id: 'learn-agent', name: 'Learn Agent', aliases: ['learn-agent', 'agent'], repo: 'https://github.com/vancats/learn-agent', desc: '从零手写 Agent Loop、工具注册表与死循环检测', install: 'pnpm install && pnpm dev' }
 ];
 
 export const TOOLS = [

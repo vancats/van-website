@@ -1,6 +1,6 @@
-// VanCats 主站主程序：状态、路由、VanHubBridge 契约、⌘K 命令面板、分屏预览、真实遥测与拨测。
-import { SITES, APPS, LABS, THEMES, SEED_NOTES, siteUrl, isLocalEnv } from './catalog.js';
-import { esc, uid, slugify, copyText, webhookPayload, beep } from './tools.js';
+// VanCats 主站主程序：状态、公私分层路由、VanHubBridge 契约、⌘K 命令面板、分屏预览、云端同步与监控。
+import { SITES, APPS, LABS, MINI_GAMES, THEMES, SEED_NOTES, siteUrl, isLocalEnv } from './catalog.js';
+import { esc, slugify, copyText, webhookPayload, beep } from './tools.js';
 import { VIEWS, renderView, cleanupView, evRow } from './views.js';
 
 const KEY = 'vanhub_state_v1';
@@ -13,40 +13,21 @@ function normalizeTheme(val) {
 }
 
 const defaults = () => ({
-  v: 2,
+  v: 3,
   theme: normalizeTheme(null),
   urlMode: 'auto',
-  notes: SEED_NOTES.map((n) => ({ ...n })),
-  todos: [
-    { id: 't1', text: '检查 7 座子站探针与响应延迟', done: false },
-    { id: 't2', text: '整理本周技术复盘笔记', done: false },
-  ],
-  shortlinks: SITES.map((s) => ({ slug: s.subdomain || s.slug, target: siteUrl(s, 'online'), clicks: 0, ts: Date.now() })),
-  alertRules: [
-    { id: 'r1', site: '*', metric: 'latency', threshold: 1500, channel: 'feishu', webhook: '' },
-    { id: 'r2', site: '*', metric: 'errors', threshold: 5, channel: 'discord', webhook: '' },
-  ],
   alertLog: [],
   errors: [],
   probe: null,
   pomodoro: { done: 0, minutes: 25 },
+  alertRules: [],
 });
 
 function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!raw || typeof raw !== 'object') return defaults();
-    const base = defaults();
-    const merged = { ...base, ...raw, theme: normalizeTheme(raw.theme) };
-    // 更新旧版 lawn-defense 短链目标到独立子域名
-    if (Array.isArray(merged.shortlinks)) {
-      merged.shortlinks = merged.shortlinks.map((l) => (
-        l.slug === 'lawn' && l.target === 'https://vancats.me/lawn-defense/'
-          ? { ...l, target: 'https://lawn.vancats.me' }
-          : l
-      ));
-    }
-    return merged;
+    return { ...defaults(), ...raw, theme: normalizeTheme(raw.theme) };
   } catch {
     return defaults();
   }
@@ -84,20 +65,26 @@ function applyTheme(id) {
   }
 }
 
-// ---------- 路由与历史别名兼容 ----------
+// ---------- 路由与清洁路径兼容 ----------
+const ALL_VIEW_IDS = new Set([...VIEWS.map((v) => v.id), 'admin', 'bot']);
 const ROUTE_ALIAS = {
-  pulse: ['monitor'],
-  uptime: ['monitor'],
-  audit: ['monitor'],
-  garden: ['notes', 'notes'],
-  links: ['notes', 'links'],
-  rss: ['notes', 'notes'],
-  digest: ['notes', 'notes'],
-  toolbox: ['tools', 'dev'],
+  monitor: ['admin', 'monitor'],
+  pulse: ['admin', 'monitor'],
+  uptime: ['admin', 'monitor'],
+  audit: ['admin', 'monitor'],
+  links: ['admin', 'links'],
+  todos: ['admin', 'content'],
+  garden: ['notes'],
+  rss: ['notes'],
+  digest: ['admin', 'content'],
+  toolbox: ['tools', 'drop'],
+  drop: ['tools', 'drop'],
   vault: ['tools', 'vault'],
-  scratch: ['tools', 'clip'],
+  scratch: ['tools', 'drop'],
   nomad: ['tools', 'nomad'],
   focus: ['tools', 'pomo'],
+  games: ['play'],
+  arcade: ['play'],
 };
 
 let current = 'home';
@@ -114,14 +101,24 @@ function resolveRoute(raw) {
     const [target, sub] = ROUTE_ALIAS[v];
     return { view: target, sub };
   }
-  return { view: VIEWS.some((x) => x.id === v) ? v : 'home' };
+  return { view: ALL_VIEW_IDS.has(v) ? v : 'home' };
+}
+
+function parseInitialPath() {
+  const p = location.pathname;
+  let m;
+  if ((m = p.match(/^\/p\/([^/]+)\/?$/))) return { view: 'notes', noteSlug: decodeURIComponent(m[1]) };
+  if ((m = p.match(/^\/app\/([^/]+)\/?$/))) return { view: 'home', activeApp: decodeURIComponent(m[1]).toLowerCase() };
+  if ((m = p.match(/^\/d\/([A-Za-z0-9]{4,12})\/?$/))) return { view: 'tools', toolTab: 'drop', dropCode: m[1].toUpperCase() };
+  if ((m = p.match(/^\/(play|notes|tools|admin|bot)\/?$/))) return { view: m[1] };
+  return null;
 }
 
 function show(rawId) {
   const res = resolveRoute(rawId);
   if (res.palette) return openPalette();
   const id = res.view;
-  if (id === 'notes' && res.sub) ctx.ui.notesTab = res.sub;
+  if (id === 'admin' && res.sub) ctx.ui.adminTab = res.sub;
   if (id === 'tools' && res.sub) ctx.ui.toolTab = res.sub;
 
   current = id;
@@ -132,10 +129,14 @@ function show(rawId) {
   else rerender();
 
   window.scrollTo({ top: 0 });
-  if (id === 'monitor') {
-    refreshTelemetry();
-    every('monitor', () => refreshTelemetry(), 8000);
-    if (!state.probe) act.probeAllSites({ silent: true });
+  if (id === 'admin') {
+    refreshAuthStatus().then((a) => {
+      if (current === 'admin') rerender();
+      if (!a.configured || a.authenticated) {
+        loadAdminData();
+        every('admin', () => refreshTelemetry(), 10000);
+      }
+    });
   }
 }
 
@@ -147,10 +148,86 @@ function rerender() {
 function navigateView(id) {
   const res = resolveRoute(id);
   if (res.palette) return openPalette();
-  if (res.view === 'notes' && res.sub) ctx.ui.notesTab = res.sub;
+  if (res.view === 'admin' && res.sub) ctx.ui.adminTab = res.sub;
   if (res.view === 'tools' && res.sub) ctx.ui.toolTab = res.sub;
+  if (location.pathname !== '/' && location.pathname !== '/index.html') {
+    history.replaceState(null, '', `/#${res.view}`);
+  } else if (location.hash !== '#' + res.view) {
+    location.hash = res.view;
+  }
   show(res.view);
-  if (location.hash !== '#' + res.view) location.hash = res.view;
+}
+
+// ---------- 鉴权与云端数据同步 ----------
+async function refreshAuthStatus() {
+  try {
+    const r = await fetch('/api/auth/status', { cache: 'no-store' });
+    if (r.ok) ctx.auth = { ...(await r.json()), loaded: true };
+    else ctx.auth.loaded = true;
+  } catch {
+    ctx.auth.loaded = true;
+  }
+  return ctx.auth;
+}
+
+async function loginAdmin(token) {
+  try {
+    const r = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ token }),
+    });
+    if (!r.ok) return false;
+    await refreshAuthStatus();
+    toast('已登录站长控制台', 'ok');
+    await loadAdminData();
+    rerender();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function logoutAdmin() {
+  try { await fetch('/api/auth/logout', { method: 'POST' }); } catch {}
+  ctx.auth.authenticated = false;
+  toast('已退出控制台');
+  rerender();
+}
+
+async function loadPublicNotes() {
+  try {
+    const r = await fetch('/api/notes', { cache: 'no-store' });
+    if (r.ok) {
+      const j = await r.json();
+      if (Array.isArray(j.notes) && j.notes.length) ctx.cloud.notes = j.notes;
+    }
+  } catch {}
+  if (current === 'home' || current === 'notes') rerender();
+}
+
+async function refreshPublicStatus(notify = false) {
+  try {
+    const r = await fetch('/api/public-status', { cache: 'no-store' });
+    if (r.ok) {
+      ctx.publicStatus = await r.json();
+      if (notify) toast(`站点状态已更新：${ctx.publicStatus.up}/${ctx.publicStatus.total} 在线`, 'ok');
+      if (current === 'home') rerender();
+    }
+  } catch {}
+}
+
+async function loadAdminData() {
+  if (ctx.auth.configured && !ctx.auth.authenticated) return;
+  await Promise.all([
+    refreshTelemetry(),
+    fetch('/api/shortlinks', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.shortlinks) ctx.cloud.shortlinks = j.shortlinks; }).catch(() => {}),
+    fetch('/api/notes', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.notes) ctx.cloud.notes = j.notes; }).catch(() => {}),
+    fetch('/api/todos', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.todos) ctx.cloud.todos = j.todos; }).catch(() => {}),
+    fetch('/api/alerts', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j?.rules) ctx.cloud.alertRules = j.rules; }).catch(() => {}),
+  ]);
+  if (!state.probe) act.probeAllSites({ silent: true });
+  if (current === 'admin') rerender();
 }
 
 // ---------- 真实遥测（零假种子） ----------
@@ -193,7 +270,7 @@ function mergeSnapshots(local, remote) {
     bySite,
     recentEvents,
     alerts: [...(local.alerts || []), ...(remote.alerts || [])],
-    source: 'VanProbe + /api/telemetry',
+    source: 'VanProbe + 云端 D1',
   };
 }
 
@@ -216,7 +293,7 @@ async function getTelemetry() {
 
 async function refreshTelemetry() {
   ctx.lastSnapshot = await getTelemetry();
-  if (current === 'monitor') rerender();
+  if (current === 'admin' && ctx.ui.adminTab === 'monitor') rerender();
   return ctx.lastSnapshot;
 }
 
@@ -239,7 +316,6 @@ function recordError(message, stack) {
   });
   state.errors = state.errors.slice(0, 50);
   save();
-  if (current === 'monitor') rerender();
 }
 
 window.addEventListener('error', (e) => recordError(e.message || '资源加载失败', e.error?.stack || `${e.filename || ''}:${e.lineno || ''}`));
@@ -252,7 +328,7 @@ function subscribeProbe() {
   try {
     window.VanProbe.subscribe((payload) => {
       const list = (Array.isArray(payload) ? payload : payload?.events || (payload?.type ? [payload] : [])).filter(Boolean);
-      if (current === 'monitor' && list.length) {
+      if (current === 'admin' && ctx.ui.adminTab === 'monitor' && list.length) {
         const ul = $('#event-stream');
         if (ul) {
           ul.insertAdjacentHTML('afterbegin', list.slice(0, 5).map(evRow).join(''));
@@ -282,7 +358,8 @@ function fireAlert(rule, alert, test = false) {
 }
 
 function evaluateRules({ probe = state.probe?.results || [], snap = ctx.lastSnapshot } = {}) {
-  for (const r of state.alertRules) {
+  const rules = ctx.cloud.alertRules?.length ? ctx.cloud.alertRules : state.alertRules;
+  for (const r of rules) {
     const sites = r.site === '*' ? ['hub', ...SITES.map((s) => s.slug)] : [r.site];
     for (const site of sites) {
       const v = r.metric === 'latency'
@@ -326,7 +403,7 @@ function tickPomo() {
   if (mode) mode.textContent = pomo.mode === 'break' ? '休息' : '专注';
   const btn = $('#pomo-toggle');
   if (btn) btn.textContent = pomo.running ? '暂停' : pomo.remaining ? '继续' : '开始专注';
-  document.title = pomo.running ? `${fmtClock(pomo.remaining)} · ${pomo.mode === 'break' ? '休息' : '专注'} · vancats.me` : 'vancats.me';
+  document.title = pomo.running ? `${fmtClock(pomo.remaining)} · ${pomo.mode === 'break' ? '休息' : '专注'} · VanCats` : 'VanCats · 独立开发者与原生工具套件';
 }
 
 function resumePomo() {
@@ -412,7 +489,7 @@ function importBackup(file) {
       ctx.state = state;
       save();
       applyTheme(state.theme);
-      toast('数据快照已恢复', 'ok');
+      toast('本地偏好已恢复', 'ok');
       rerender();
     } catch (e) {
       toast('导入失败：' + e.message, 'warn');
@@ -433,6 +510,66 @@ function ask(text) {
   return false;
 }
 
+// ---------- 云端写操作封装 ----------
+async function saveCloudNote({ id, slug, title, body, tags, is_public = 1 }) {
+  try {
+    const r = await fetch('/api/notes', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id, slug, title, body, tags, is_public }),
+    });
+    const j = await r.json();
+    if (!r.ok) { toast(j.error || '保存文章失败', 'warn'); return null; }
+    const idx = ctx.cloud.notes.findIndex((x) => x.id === j.note.id);
+    if (idx > -1) ctx.cloud.notes[idx] = j.note;
+    else ctx.cloud.notes.unshift(j.note);
+    toast(`已保存文章：${j.note.title}`, 'ok');
+    return j.note;
+  } catch (e) {
+    toast('云端保存失败：' + e.message, 'warn');
+    return null;
+  }
+}
+
+async function deleteNote(id) {
+  const r = await fetch(`/api/notes/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (r.ok) {
+    ctx.cloud.notes = ctx.cloud.notes.filter((n) => n.id !== id);
+    toast('文章已从云端删除');
+  } else {
+    toast('删除失败，请检查登录状态', 'warn');
+  }
+}
+
+async function deleteShortlink(slug) {
+  const r = await fetch(`/api/shortlinks/${encodeURIComponent(slug)}`, { method: 'DELETE' });
+  if (r.ok) {
+    ctx.cloud.shortlinks = ctx.cloud.shortlinks.filter((l) => l.slug !== slug);
+    toast(`短链 /go/${slug} 已删除`);
+  } else {
+    toast('删除失败，请检查登录状态', 'warn');
+  }
+}
+
+async function deleteTodo(id) {
+  const r = await fetch(`/api/todos/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (r.ok) ctx.cloud.todos = ctx.cloud.todos.filter((t) => t.id !== id);
+}
+
+async function clearCompletedTodos() {
+  const r = await fetch('/api/todos', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ action: 'clear_completed' }),
+  });
+  if (r.ok) ctx.cloud.todos = ctx.cloud.todos.filter((t) => !t.done);
+}
+
+async function deleteAlertRule(id) {
+  const r = await fetch(`/api/alerts/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (r.ok) ctx.cloud.alertRules = ctx.cloud.alertRules.filter((x) => x.id !== id);
+}
+
 // ---------- 全局桥接契约 window.VanHubBridge ----------
 const findSite = (slug) => {
   const q = String(slug || '').toLowerCase().trim();
@@ -444,6 +581,7 @@ const act = {
     sites: SITES.map((s) => ({ ...s, url: siteUrl(s, state.urlMode), onlineUrl: siteUrl(s, 'online') })),
     apps: APPS,
     labs: LABS,
+    games: MINI_GAMES,
     themes: THEMES,
     views: VIEWS,
   }),
@@ -465,85 +603,57 @@ const act = {
   },
   closeSplit,
   async probeAllSites({ silent = false } = {}) {
-    const targets = [
-      { slug: 'hub', name: '主站 Hub', url: isLocalEnv() ? '/' : 'https://vancats.me/' },
-      ...SITES.map((s) => ({ slug: s.slug, name: s.name, url: siteUrl(s, state.urlMode) })),
-    ];
-    let server = [];
     try {
       const r = await fetch('/api/probe', { cache: 'no-store' });
       if (r.ok) {
         const j = await r.json();
-        server = Array.isArray(j) ? j : j.results || j.data || [];
+        const results = Array.isArray(j) ? j : j.results || [];
+        state.probe = { at: Date.now(), results };
+        save();
+        evaluateRules({ probe: results });
+        if (!silent) {
+          const down = results.filter((x) => !x.ok).length;
+          toast(down ? `拨测完成：${down} 个站点异常` : `拨测完成：${results.length} 个站点全部在线`, down ? 'warn' : 'ok');
+        }
+        if (current === 'admin') rerender();
+        return results;
       }
     } catch {}
-
-    const results = await Promise.all(targets.map(async (t) => {
-      const srv = server.find((x) => x.slug === t.slug && (!x.local === !isLocalEnv())) || server.find((x) => x.slug === t.slug);
-      const ctl = new AbortController();
-      const timer = setTimeout(() => ctl.abort(), 5000);
-      const t0 = performance.now();
-      let ok = false, status = 0;
-      try {
-        const sameOrigin = new URL(t.url, location.href).origin === location.origin;
-        const r = await fetch(t.url, { cache: 'no-store', signal: ctl.signal, mode: sameOrigin ? 'same-origin' : 'no-cors' });
-        ok = r.type === 'opaque' || r.ok;
-        status = r.status;
-      } catch {}
-      clearTimeout(timer);
-
-      const finalOk = ok || !!srv?.ok;
-      const finalStatus = status || srv?.status || (finalOk ? 200 : 0);
-      const finalLat = ok ? Math.round(performance.now() - t0) : (srv?.ok && typeof srv.latencyMs === 'number' ? Math.round(srv.latencyMs) : null);
-      return {
-        slug: t.slug, name: t.name, url: t.url,
-        ok: finalOk, status: finalStatus, latencyMs: finalLat,
-        checkedAt: Date.now(),
-        server: srv ? { ok: srv.ok, status: srv.status, latencyMs: srv.latencyMs } : null,
-      };
-    }));
-
-    state.probe = { at: Date.now(), results };
-    save();
-    evaluateRules({ probe: results });
-    if (!silent) {
-      const down = results.filter((r) => !r.ok).length;
-      toast(down ? `拨测完成：${down} 个站点异常` : `拨测完成：${results.length} 个站点全部在线`, down ? 'warn' : 'ok');
-    }
-    if (current === 'monitor' || current === 'home') rerender();
-    return results;
+    return [];
   },
-  addNote({ title, content, body, tags = [] } = {}) {
-    const t = String(title || '').trim().slice(0, 80) || '未命名笔记';
-    const b = String(content ?? body ?? '').slice(0, 20000);
-    const n = {
-      id: uid('n'), title: t, body: b,
-      tags: (Array.isArray(tags) ? tags : String(tags).split(/[,，]/)).map((x) => String(x).trim()).filter(Boolean).slice(0, 6),
-      date: new Date().toISOString().slice(0, 10),
-    };
-    state.notes.unshift(n);
-    save();
-    toast(`已保存笔记：${t}`, 'ok');
-    if (current === 'notes') rerender();
-    return n;
+  async addNote({ title, content, body, tags = [], is_public = 1 } = {}) {
+    return saveCloudNote({
+      title: String(title || '').trim().slice(0, 80) || '未命名文章',
+      body: String(content ?? body ?? '').slice(0, 50000),
+      tags,
+      is_public,
+    });
   },
-  addTodo(text) {
-    const t = String(text?.text ?? text ?? '').trim().slice(0, 120);
+  async addTodo(text) {
+    const t = String(text?.text ?? text ?? '').trim().slice(0, 160);
     if (!t) return null;
-    const item = { id: uid('t'), text: t, done: false };
-    state.todos.unshift(item);
-    save();
-    toast(`已添加待办：${t}`, 'ok');
-    if (current === 'notes' && ctx.ui.notesTab === 'todos') rerender();
-    return item;
+    try {
+      const r = await fetch('/api/todos', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ text: t }),
+      });
+      const j = await r.json();
+      if (!r.ok) { toast(j.error || '添加待办失败', 'warn'); return null; }
+      ctx.cloud.todos.unshift(j.todo);
+      toast(`已添加待办：${t}`, 'ok');
+      return j.todo;
+    } catch { return null; }
   },
-  toggleTodo(id) {
-    const t = state.todos.find((x) => x.id === id);
-    if (!t) return null;
-    t.done = !t.done;
-    save();
-    if (current === 'notes' && ctx.ui.notesTab === 'todos') rerender();
-    return t;
+  async toggleTodo(id) {
+    try {
+      const r = await fetch(`/api/todos/${encodeURIComponent(id)}`, { method: 'PATCH' });
+      const j = await r.json();
+      if (!r.ok) return null;
+      const idx = ctx.cloud.todos.findIndex((x) => x.id === id);
+      if (idx > -1) ctx.cloud.todos[idx] = j.todo;
+      return j.todo;
+    } catch { return null; }
   },
   startPomodoro(minutes = 25) {
     const m = Math.min(180, Math.max(1, Math.round(+minutes || 25)));
@@ -555,7 +665,7 @@ const act = {
     toast(`专注 ${m} 分钟开始`, 'ok');
     return { minutes: m, endsAt: Date.now() + m * 60000 };
   },
-  createShortlink({ slug, target } = {}) {
+  async createShortlink({ slug, target, title = '' } = {}) {
     const s = slugify(slug), tg = String(target || '').trim();
     if (!s) { toast('短链代号仅支持字母、数字与短横线', 'warn'); return null; }
     const site = findSite(tg);
@@ -564,31 +674,35 @@ const act = {
       toast('目标必须是 http(s):// 地址或以 / 开头的站内路径', 'warn');
       return null;
     }
-    state.shortlinks = state.shortlinks.filter((l) => l.slug !== s);
-    const link = { slug: s, target: finalTarget, clicks: 0, ts: Date.now() };
-    state.shortlinks.unshift(link);
-    save();
-    toast(`短链已创建：/go/${s}`, 'ok');
-    if (current === 'notes' && ctx.ui.notesTab === 'links') rerender();
-    return { ...link, url: `${isLocalEnv() ? location.origin : 'https://vancats.me'}/go/${s}` };
+    try {
+      const r = await fetch('/api/shortlinks', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ slug: s, target: finalTarget, title }),
+      });
+      const j = await r.json();
+      if (!r.ok) { toast(j.error || '创建短链失败', 'warn'); return null; }
+      ctx.cloud.shortlinks = [j.link, ...ctx.cloud.shortlinks.filter((l) => l.slug !== s)];
+      toast(`云端短链已创建：/go/${s}`, 'ok');
+      return { ...j.link, url: `${location.origin}/go/${s}` };
+    } catch (e) {
+      toast('创建失败：' + e.message, 'warn');
+      return null;
+    }
   },
-  addAlertRule({ site = '*', metric = 'latency', threshold, channel = 'feishu', webhook = '' } = {}) {
-    const m = metric === 'errors' ? 'errors' : 'latency';
-    const th = Number(threshold ?? (m === 'latency' ? 1000 : 5));
-    if (!isFinite(th) || th < 0) { toast('阈值必须是非负数字', 'warn'); return null; }
-    const r = {
-      id: uid('r'),
-      site: site === 'all' ? '*' : site,
-      metric: m,
-      threshold: th,
-      channel: ['feishu', 'telegram', 'discord'].includes(channel) ? channel : 'feishu',
-      webhook: /^https:\/\//.test(webhook) ? webhook : '',
-    };
-    state.alertRules.push(r);
-    save();
-    toast(`告警规则已添加：${m === 'latency' ? '延迟' : '错误'} > ${th}`, 'ok');
-    if (current === 'monitor') rerender();
-    return r;
+  async addAlertRule({ site = '*', metric = 'latency', threshold, channel = 'feishu', webhook = '' } = {}) {
+    try {
+      const r = await fetch('/api/alerts', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ site, metric, threshold, channel, webhook }),
+      });
+      const j = await r.json();
+      if (!r.ok) { toast(j.error || '保存告警失败', 'warn'); return null; }
+      ctx.cloud.alertRules.push(j.rule);
+      toast(`云端告警已添加：${j.rule.metric === 'errors' ? '错误' : '延迟'} > ${j.rule.threshold}`, 'ok');
+      return j.rule;
+    } catch { return null; }
   },
   setTheme(id) {
     const t = id === 'light' || id === 'paper' ? 'light' : 'dark';
@@ -599,7 +713,7 @@ const act = {
     return t;
   },
   exportBackup() {
-    const data = { app: 'vancats-hub', version: 2, exportedAt: new Date().toISOString(), state };
+    const data = { app: 'vancats-hub', version: 3, exportedAt: new Date().toISOString(), state };
     const a = Object.assign(document.createElement('a'), {
       href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })),
       download: `vancats-backup-${new Date().toISOString().slice(0, 10)}.json`,
@@ -608,7 +722,7 @@ const act = {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast('数据快照已导出', 'ok');
+    toast('本地快照已导出', 'ok');
     return data;
   },
   notify: (msg, type = 'info') => {
@@ -617,41 +731,28 @@ const act = {
   },
 };
 
-// ---------- 短链跳转 ----------
-function followShortlink(slug, newTab = false) {
-  const l = state.shortlinks.find((x) => x.slug === slug);
-  const site = !l && findSite(slug);
-  const target = l?.target || (site && siteUrl(site, state.urlMode));
-  if (!target) return false;
-  if (l) { l.clicks = (l.clicks || 0) + 1; save(); }
-  try { window.VanProbe?.track?.('shortlink_click', { slug }); } catch {}
-  if (newTab) {
-    window.open(target, '_blank', 'noopener');
-    if (current === 'notes' && ctx.ui.notesTab === 'links') rerender();
-  } else {
-    location.replace(target);
-  }
-  return true;
-}
-
 // ---------- ⌘K 命令面板 ----------
 let palItems = [], palIdx = 0;
 function paletteSource() {
   return [
+    ...APPS.map((a) => ({
+      title: `macOS 套件 · ${a.name} (v${a.version})`, sub: a.tagline, k: `${a.id} install curl macos 安装`,
+      run: () => { ctx.ui.activeApp = a.id; navigateView('home'); copyText(a.install).then(() => toast(`已复制 ${a.name} 安装命令`, 'ok')); },
+    })),
+    ...MINI_GAMES.map((g) => ({
+      title: `游乐场 · ${g.name}`, sub: g.en, k: `play game ${g.id} ${g.name} 小游戏`,
+      run: () => { ctx.ui.gameTab = g.id; navigateView('play'); },
+    })),
     ...SITES.flatMap((s) => [
       { title: `预览 · ${s.name}`, sub: `${s.subdomain}.vancats.me`, k: `${s.slug} ${s.subdomain} ${s.en} ${s.tag} 预览`, run: () => act.openSite(s.slug) },
       { title: `访问 · ${s.name}`, sub: '新标签打开', k: `${s.slug} ${s.subdomain} ${s.en} open`, run: () => act.openSite(s.slug, { mode: 'tab' }) },
     ]),
-    ...APPS.map((a) => ({
-      title: `复制安装命令 · ${a.name}`, sub: `v${a.version}`, k: `${a.id} install curl macos 安装`,
-      run: () => copyText(a.install).then(() => toast('安装命令已复制', 'ok')),
-    })),
-    ...state.notes.map((n) => ({
-      title: `笔记 · ${n.title}`, sub: n.date || '', k: `note ${(n.tags || []).join(' ')}`,
-      run: () => { ctx.ui.notesTab = 'notes'; ctx.ui.noteId = n.id; ctx.ui.editingNote = false; ctx.ui.creatingNote = false; navigateView('notes'); },
+    ...(ctx.cloud.notes || []).map((n) => ({
+      title: `文章 · ${n.title}`, sub: n.date || '', k: `note ${(n.tags || []).join(' ')}`,
+      run: () => { ctx.ui.noteSlug = n.slug || n.id; navigateView('notes'); },
     })),
     ...[
-      ['dev', '开发编解码'], ['vault', '加密保险箱'], ['clip', '随手剪贴板'], ['nomad', '时区与汇率'], ['pomo', '极简番茄钟'],
+      ['drop', '跨设备速传 (Cloud Drop)'], ['dev', '开发编解码 & 二维码'], ['vault', '加密保险箱'], ['nomad', '时区与汇率'], ['pomo', '极简番茄钟'],
     ].map(([id, name]) => ({
       title: `工具 · ${name}`, sub: '#tools', k: `tool ${id} ${name}`,
       run: () => { ctx.ui.toolTab = id; navigateView('tools'); },
@@ -661,12 +762,14 @@ function paletteSource() {
       run: () => navigateView(v.id),
     })),
     {
+      title: '前往 · 站长控制台', sub: '#admin (需鉴权)', k: 'admin monitor probe shortlinks 控制台 监控',
+      run: () => navigateView('admin'),
+    },
+    {
       title: `切换主题 · ${state.theme === 'dark' ? '浅色模式' : '深色模式'}`, sub: 'Dark / Light', k: 'theme dark light 主题 浅色 深色',
       run: () => act.setTheme(state.theme === 'dark' ? 'light' : 'dark'),
     },
-    { title: '立即拨测全部站点', sub: '/api/probe', k: 'probe monitor 拨测 监控', run: () => act.probeAllSites() },
     { title: '开始 25 分钟专注', sub: '番茄钟', k: 'focus pomo pomodoro 番茄', run: () => act.startPomodoro(25) },
-    { title: '导出数据快照', sub: 'JSON', k: 'export backup 备份', run: () => act.exportBackup() },
   ];
 }
 
@@ -710,12 +813,36 @@ function runPalette(i) { const it = palItems[i]; if (!it) return; closePalette()
 // ---------- 上下文 ----------
 const ctx = {
   state, save, act,
-  ui: { siteFilter: '全部', notesTab: 'notes', toolTab: 'dev', noteId: state.notes[0]?.id || null, noteQ: '', noteTag: '', editingNote: false, creatingNote: false, audits: {} },
+  auth: { configured: false, authenticated: false, loaded: false },
+  publicStatus: null,
+  cloud: {
+    notes: SEED_NOTES.map((n) => ({ ...n })),
+    shortlinks: [],
+    todos: [],
+    alertRules: [],
+  },
+  ui: {
+    activeApp: 'cleanbar',
+    cleanbarHidden: false,
+    siteFilter: '全部',
+    gameTab: 'orbital',
+    noteSlug: SEED_NOTES[0]?.slug || null,
+    noteQ: '',
+    noteTag: '',
+    toolTab: 'drop',
+    dropCode: '',
+    adminTab: 'monitor',
+    adminNoteId: null,
+    adminCreatingNote: false,
+    audits: {},
+  },
   lastSnapshot: null,
   github: null,
   pomo,
   rerender, refreshTelemetry, collectErrors, fireAlert, importBackup,
-  tickPomo, resumePomo, pausePomo, resetPomo, followShortlink, ask,
+  tickPomo, resumePomo, pausePomo, resetPomo, ask,
+  refreshPublicStatus, loginAdmin, logoutAdmin,
+  saveCloudNote, deleteNote, deleteShortlink, deleteTodo, clearCompletedTodos, deleteAlertRule,
 };
 
 // ---------- 初始化 ----------
@@ -723,21 +850,20 @@ function init() {
   window.VanHubBridge = act;
   window.VanHubCtx = ctx;
 
-  // 顶栏 5 项单行导航
-  $('#nav').innerHTML = VIEWS.map((v) => `<a href="#${v.id}" data-nav="${v.id}">${v.name}</a>`).join('');
+  // 顶栏 4 项公开导航
+  $('#nav').innerHTML = VIEWS.map((v) => `<a href="/#${v.id}" data-nav="${v.id}">${v.name}</a>`).join('');
 
-  // 明暗双主题
   applyTheme(state.theme);
   $('#theme-toggle').onclick = () => act.setTheme(state.theme === 'dark' ? 'light' : 'dark');
+  $('#foot-env').textContent = isLocalEnv() ? '本地预览 · /<slug>/' : 'Edge · *.vancats.me';
 
-  $('#foot-env').textContent = isLocalEnv() ? '本地预览 · /<slug>/' : '线上 · *.vancats.me';
-
-  // 全局点击委托
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-go],[data-palette],[data-bot],[data-split],[data-copy],[data-ask]');
     if (!t) return;
-    if (t.dataset.go) navigateView(t.dataset.go);
-    else if (t.hasAttribute('data-palette')) openPalette();
+    if (t.dataset.go) {
+      e.preventDefault();
+      navigateView(t.dataset.go);
+    } else if (t.hasAttribute('data-palette')) openPalette();
     else if (t.hasAttribute('data-bot')) {
       if (window.VanBot?.openDrawer) window.VanBot.openDrawer();
       else navigateView('bot');
@@ -749,7 +875,6 @@ function init() {
   $('#open-palette').onclick = openPalette;
   $('#summon-bot').onclick = () => (window.VanBot?.toggleDrawer ? window.VanBot.toggleDrawer() : navigateView('bot'));
 
-  // 命令面板交互
   $('#palette-input').oninput = () => { palIdx = 0; drawPalette(); };
   $('#palette-input').onkeydown = (e) => {
     if (e.key === 'ArrowDown') { palIdx = Math.min(palItems.length - 1, palIdx + 1); drawPalette(); e.preventDefault(); }
@@ -759,7 +884,6 @@ function init() {
   $('#palette-list').onclick = (e) => { const li = e.target.closest('[data-i]'); if (li) runPalette(+li.dataset.i); };
   $('#palette').onclick = (e) => { if (e.target.id === 'palette') closePalette(); };
 
-  // 分屏预览抽屉交互
   $('#split-close').onclick = closeSplit;
   $('#split-reload').onclick = () => {
     const f = $('#split-frame'), s = f.src;
@@ -774,7 +898,6 @@ function init() {
     };
   });
 
-  // 键盘快捷键
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -791,20 +914,28 @@ function init() {
     if (!res.palette && current !== res.view) show(h);
   });
 
-  // 短链 /go/<slug> 或 ?go=<slug> 跳转
-  const go = new URLSearchParams(location.search).get('go') || (location.pathname.match(/^\/go\/([^/]+)/) || [])[1];
-  if (go && followShortlink(slugify(go))) return;
+  // 解析路径路由 (/p/:slug, /app/:id, /d/:code, /play, /admin ...)
+  const pathRoute = parseInitialPath();
+  if (pathRoute) {
+    if (pathRoute.noteSlug) ctx.ui.noteSlug = pathRoute.noteSlug;
+    if (pathRoute.activeApp) ctx.ui.activeApp = pathRoute.activeApp;
+    if (pathRoute.toolTab) ctx.ui.toolTab = pathRoute.toolTab;
+    if (pathRoute.dropCode) ctx.ui.dropCode = pathRoute.dropCode;
+    show(pathRoute.view);
+  } else {
+    show(location.hash.slice(1) || 'home');
+  }
 
   subscribeProbe();
   window.addEventListener('load', subscribeProbe);
-  show(location.hash.slice(1) || 'home');
 
-  // 启动后台真实探测与 GitHub 动态拉取
-  act.probeAllSites({ silent: true });
+  // 非阻塞拉取公开状态、公开文章与 GitHub 动态
+  refreshPublicStatus(false);
+  loadPublicNotes();
   loadGithub();
-  refreshTelemetry();
+  refreshAuthStatus();
 
-  window.dispatchEvent(new CustomEvent('vanhub:ready', { detail: { version: 2 } }));
+  window.dispatchEvent(new CustomEvent('vanhub:ready', { detail: { version: 3 } }));
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

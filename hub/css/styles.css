@@ -1252,9 +1252,395 @@ textarea { resize: vertical; font-family: var(--mono); font-size: 13px; line-hei
   animation: view-in 0.16s ease-out both;
 }
 
+/* ---------- Hero Enhancements & Showcase ---------- */
+.hero {
+  position: relative;
+}
+.hero-glow {
+  position: absolute;
+  top: -40px;
+  left: -20px;
+  width: 360px;
+  height: 200px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.sec-sub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- macOS C-位 Suite Spotlight & 5-App Grid ---------- */
+.mac-spotlight {
+  padding: 18px;
+  margin-bottom: 14px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 6%, var(--panel)), var(--panel) 55%);
+  border-color: var(--line-strong);
+}
+.mac-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.mac-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.mac-tab:hover { border-color: var(--line-strong); background: var(--panel-hover); }
+.mac-tab.on {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--bg-elev));
+}
+.mac-tab strong { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mac-tab small { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+
+.mac-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.mac-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mac-info h3 { font-size: 18px; letter-spacing: -0.02em; }
+.mac-bullets {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.mac-visual {
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(145deg, #171923, #0e1015);
+  padding: 14px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ededef;
+  box-shadow: var(--shadow-sm);
+}
+.mac-screen { display: flex; flex-direction: column; gap: 12px; }
+.mac-menubar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mac-apple { font-size: 13px; }
+.mac-menu-bold { font-weight: 600; }
+.mac-tray { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.tray-ic { opacity: 0.78; font-size: 11px; }
+.tray-toggle {
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(110, 168, 254, 0.6);
+  background: rgba(110, 168, 254, 0.18);
+  color: #93c5fd;
+  font-size: 10.5px;
+  font-family: var(--mono);
+  cursor: pointer;
+}
+.tray-capsule {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 10px;
+}
+.tray-capsule.muted-cap { background: rgba(255, 255, 255, 0.1); color: #9ca3af; }
+.mac-stage-body { padding: 14px 6px 4px; text-align: center; }
+
+.qb-box {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(18, 20, 26, 0.96);
+  overflow: hidden;
+}
+.qb-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 12.5px;
+}
+.qb-input span:nth-child(2) { flex: 1; }
+.qb-mag { color: #6ea8fe; font-weight: 600; }
+.qb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.qb-row.on { background: rgba(110, 168, 254, 0.18); }
+.qb-row strong { font-weight: 550; }
+.qb-row small { margin-left: auto; color: #9ca3af; font-size: 11px; }
+
+.sf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: 132px; }
+.sf-right-col { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; }
+.sf-win {
+  border-radius: 7px;
+  border: 1px solid rgba(110, 168, 254, 0.35);
+  background: rgba(110, 168, 254, 0.1);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sf-win span { font-size: 12px; font-weight: 600; }
+.sf-win small { font-size: 10.5px; font-family: var(--mono); color: #93c5fd; }
+.sf-dock { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.rc-menu {
+  width: min(290px, 100%);
+  margin: 0 auto;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(24, 26, 33, 0.96);
+  padding: 5px;
+}
+.rc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.rc-item.on { background: #2563eb; color: #fff; }
+.rc-item small { font-size: 10.5px; opacity: 0.78; }
+.rc-item.danger { color: #f87171; }
+.rc-sep { height: 1px; background: rgba(255, 255, 255, 0.1); margin: 4px 6px; }
+
+.sc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.sc-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12.5px;
+}
+
+.mac-all-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.app-card.is-current { border-color: var(--brand); }
+
+/* ---------- Bento Sites Matrix ---------- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.bento-grid .site-card { grid-column: span 2; }
+.bento-grid .site-card.bento-feat {
+  grid-column: span 3;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--brand) 7%, var(--panel)), var(--panel) 60%);
+}
+
+/* ---------- Mini-Games & Play View ---------- */
+.game-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 14px;
+  align-items: start;
+}
+.game-main {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  min-width: 0;
+}
+.game-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.game-canvas-wrap {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #0b0c0e;
+}
+.game-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 400;
+  touch-action: manipulation;
+  outline: none;
+}
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 12, 14, 0.78);
+  backdrop-filter: blur(5px);
+}
+.game-ov-card {
+  max-width: 380px;
+  text-align: center;
+  color: #ededef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.game-ov-card h3 { font-size: 19px; color: #ffffff; }
+.game-ov-card p { margin: 0; font-size: 13px; color: #a1a7b3; line-height: 1.55; }
+.game-final-score {
+  font-family: var(--mono);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.game-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.game-board li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+}
+.gb-rank {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--panel-hover);
+  color: var(--muted);
+}
+.gb-nick { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gb-meta { font-size: 11px; color: var(--subtle); }
+.gb-score { font-family: var(--mono); color: var(--brand); }
+
+.chroma-stage {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: #0f1116;
+  padding: 20px;
+}
+.chroma-grid {
+  width: min(340px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  gap: 6px;
+}
+.chroma-tile {
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.chroma-tile:active { transform: scale(0.95); }
+.chroma-tile.wrong { outline: 2px solid var(--err); }
+.chroma-tile.reveal { outline: 2px solid #ffffff; }
+
+/* ---------- Cloud Drop & Auth Card ---------- */
+.drop-result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev);
+}
+.drop-qr {
+  width: 92px;
+  height: 92px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.drop-code {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--brand);
+}
+.auth-card {
+  max-width: 440px;
+  margin: 18px auto;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3, .mac-all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mac-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mac-stage { grid-template-columns: 1fr; }
+  .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-grid .site-card, .bento-grid .site-card.bento-feat { grid-column: span 1; }
+  .game-shell { grid-template-columns: 1fr; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .clock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .notes-layout { grid-template-columns: 1fr; }
@@ -1284,6 +1670,8 @@ textarea { resize: vertical; font-family: var(--mono); font-size: 13px; line-hei
   .hero-meta { align-items: flex-start; width: 100%; }
   .grid-2,
   .grid-3,
+  .mac-all-grid,
+  .bento-grid,
   .form-grid { grid-template-columns: 1fr; }
   .split { width: 100vw; border-left: 0; }
   .split-bar .seg { display: none; }

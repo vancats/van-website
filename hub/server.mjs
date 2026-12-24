@@ -83,8 +83,25 @@ export async function startServer({ port = 4321, host = '127.0.0.1', quiet = fal
         res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' });
         return req.method === 'HEAD' ? res.end() : res.end(svg);
       }
-      // 与 _redirects 一致：短链交给前端 followShortlink 计数并跳转
-      if (url.pathname.startsWith('/go/')) {
+      // 短链 /go/<slug>：优先服务端 302 跳转（与线上 Worker 一致）
+      const goMatch = url.pathname.match(/^\/go\/([^/]+)\/?$/);
+      if (goMatch) {
+        const slug = decodeURIComponent(goMatch[1]).toLowerCase().replace(/[^a-z0-9-]/g, '');
+        const listRes = await api(new Request(new URL('/api/shortlinks', origin)));
+        if (listRes.ok) {
+          const j = await listRes.json().catch(() => ({}));
+          const hitLink = (j.shortlinks || []).find((x) => x.slug === slug);
+          if (hitLink?.target) {
+            const target = hitLink.target.startsWith('/') ? new URL(hitLink.target, origin).href : hitLink.target;
+            return send(res, 302, '', { location: target });
+          }
+        }
+        const html = fs.readFileSync(path.join(HUB, 'index.html'));
+        res.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-cache' });
+        return req.method === 'HEAD' ? res.end() : res.end(html);
+      }
+      // 清洁路由：/p/:slug, /app/:id, /d/:code, /play, /notes, /tools, /admin, /bot
+      if (/^\/(p\/[^/]+|app\/[^/]+|d\/[A-Za-z0-9]+|play|notes|tools|admin|bot)\/?$/.test(url.pathname)) {
         const html = fs.readFileSync(path.join(HUB, 'index.html'));
         res.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-cache' });
         return req.method === 'HEAD' ? res.end() : res.end(html);

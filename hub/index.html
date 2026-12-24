@@ -4,14 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b0c0e">
-  <meta name="description" content="vancats.me — 个人门户、实时站点监控、笔记与实用工具箱。">
-  <title>vancats.me</title>
+  <title>VanCats · 独立开发者与原生工具套件</title>
+  <meta name="description" content="vancats.me — VanCats 独立开发作品集：5 款零依赖原生 macOS Swift 工具、交互式 Web 实验、小游戏游乐场与跨设备实用工具箱。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VanCats">
+  <meta property="og:title" content="VanCats · 独立开发者与原生工具套件">
+  <meta property="og:description" content="5 款纯 Swift macOS 效率工具、交互式 Web 实验、游乐场与跨设备云端速传工具箱。">
+  <meta property="og:url" content="https://vancats.me/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VanCats · 独立开发者与原生工具套件">
+  <meta name="twitter:description" content="5 款纯 Swift macOS 效率工具、交互式 Web 实验与跨设备云端速传工具箱。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Cpath d='M9 10h3.2l3.8 10.2L19.8 10H23l-5.6 13.5h-2.8z' fill='%23ededef'/%3E%3C/svg%3E">
   <script>try{var t=JSON.parse(localStorage.getItem('vanhub_state_v1')||'{}').theme;if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/bot/vanbot.css">
-  <link rel="alternate" type="application/rss+xml" title="vancats.me RSS" href="/feed.xml">
-  <link rel="alternate" type="application/feed+json" title="vancats.me JSON Feed" href="/feed.json">
+  <link rel="alternate" type="application/rss+xml" title="VanCats RSS" href="/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="VanCats JSON Feed" href="/feed.json">
   <script defer src="/sdk/van-probe.js" data-site="hub" onerror="this.onerror=null;this.src='https://vancats.me/sdk/van-probe.js'"></script>
 </head>
 <body>
@@ -19,7 +27,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#home"><span class="brand-dot"></span>vancats<span class="brand-tld">.me</span></a>
+      <a class="brand" href="/#home"><span class="brand-dot"></span>vancats<span class="brand-tld">.me</span></a>
       <nav id="nav" class="top-nav" aria-label="主导航"></nav>
       <div class="top-actions">
         <button class="kbd-btn" id="open-palette" type="button" aria-label="打开命令面板"><span>搜索</span><kbd>⌘K</kbd></button>
@@ -31,9 +39,10 @@
 
   <main class="main" id="main" tabindex="-1">
     <section class="view" data-view="home"></section>
-    <section class="view" data-view="monitor"></section>
+    <section class="view" data-view="play"></section>
     <section class="view" data-view="notes"></section>
     <section class="view" data-view="tools"></section>
+    <section class="view" data-view="admin"></section>
     <section class="view" data-view="bot">
       <div class="view-head">
         <div>
@@ -51,7 +60,9 @@
     <div class="foot-inner">
       <span>© VanCats · vancats.me</span>
       <span id="foot-env"></span>
-      <span class="foot-meta"><kbd>⌘K</kbd> 搜索 · <kbd>⌘J</kbd> VanBot · <a href="/feed.xml">RSS</a></span>
+      <span class="foot-meta">
+        <kbd>⌘K</kbd> 搜索 · <kbd>⌘J</kbd> VanBot · <a href="/feed.xml">RSS</a> · <a href="#admin" data-go="admin">控制台</a>
+      </span>
     </div>
   </footer>
 
@@ -76,7 +87,7 @@
 
   <div class="palette" id="palette" hidden>
     <div class="palette-box" role="dialog" aria-modal="true" aria-label="命令面板">
-      <input id="palette-input" type="text" placeholder="搜索网站、软件、笔记、工具，或输入 > 向 VanBot 提问…" autocomplete="off" spellcheck="false">
+      <input id="palette-input" type="text" placeholder="搜索网站、macOS 软件、文章、工具或进入控制台，> 向 VanBot 提问…" autocomplete="off" spellcheck="false">
       <ul id="palette-list" role="listbox"></ul>
       <div class="palette-foot">
         <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>

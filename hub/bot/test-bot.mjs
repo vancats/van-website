@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { startServer, resolveStatic } from '../server.mjs';
 import { detectIntent, SITES, PERSONAS, TOOLS } from './intent-engine.mjs';
 import { createApiHandler, escapeHtml, auditUrls } from './api-handler.mjs';
+import { APPS as CAT_APPS, LABS as CAT_LABS } from '../js/catalog.js';
 
 let passed = 0;
 const test = async (name, fn) => { try { await fn(); passed++; console.log(`  ✓ ${name}`); } catch (e) { console.error(`  ✗ ${name}\n    ${e.stack || e}`); process.exitCode = 1; } };
@@ -180,6 +181,85 @@ try {
     assert.equal(j.mode, 'local');
     assert.ok(j.llmError);
     assert.equal(j.actions[0].tool, 'analyze_telemetry');
+  });
+
+  await test('目录校验：5 款 macOS 工具完整且已移除 todo-demo', () => {
+    assert.equal(CAT_APPS.length, 5);
+    assert.deepEqual(
+      CAT_APPS.map((a) => `${a.name}@${a.version}`).sort(),
+      ['Van CleanBar@0.1.4', 'Van QuickBar@1.0.12', 'Van RightClick@0.1.5', 'Van Shortcut Launcher@0.1.3', 'Van SnapFlow@0.1.12']
+    );
+    assert.ok(!CAT_LABS.some((l) => l.id === 'todo-demo'));
+  });
+
+  await test('跨设备云端速传 /api/drop：创建、预览锁定、阅后即焚销毁与异常校验', async () => {
+    assert.equal((await post('/api/drop', { content: '   ' })).status, 400);
+    assert.equal((await get('/api/drop/NOTEXIST')).status, 404);
+    const created = await (await post('/api/drop', { title: '密钥', content: 'hello-drop', burnAfterRead: true, ttlMinutes: 10 })).json();
+    assert.equal(created.ok, true);
+    assert.equal(created.code.length, 6);
+    const peek = await (await get(`/api/drop/${created.code}`)).json();
+    assert.equal(peek.locked, true);
+    assert.equal(peek.content, undefined, '阅后即焚未 claim 前不泄露内容');
+    const claimed = await (await post(`/api/drop/${created.code}/claim`, {})).json();
+    assert.equal(claimed.content, 'hello-drop');
+    assert.equal((await get(`/api/drop/${created.code}`)).status, 404, '阅后即焚提取后立即销毁');
+  });
+
+  await test('小游戏全球排行榜 /api/game/scores：写入与降序查询', async () => {
+    assert.equal((await post('/api/game/scores', { game: 'orbital', score: -5 })).status, 400);
+    await post('/api/game/scores', { game: 'orbital', nick: 'Alice', score: 120, combo: 4 });
+    await post('/api/game/scores', { game: 'orbital', nick: 'Bob', score: 360, combo: 12 });
+    const board = await (await get('/api/game/scores?game=orbital')).json();
+    assert.equal(board.scores[0].nick, 'Bob');
+    assert.equal(board.scores[0].score, 360);
+  });
+
+  await test('云端短链与服务端 HTTP 302 跳转 /go/:slug', async () => {
+    const cr = await post('/api/shortlinks', { slug: 'demo-go', target: 'https://vancats.me/#play', title: '测试' });
+    assert.equal(cr.status, 201);
+    const redir = await realFetch(`${base}/go/demo-go`, { redirect: 'manual' });
+    assert.equal(redir.status, 302);
+    assert.equal(redir.headers.get('location'), 'https://vancats.me/#play');
+    const del = await realFetch(`${base}/api/shortlinks/demo-go`, { method: 'DELETE' });
+    assert.equal(del.status, 200);
+  });
+
+  await test('站长鉴权与公私分层：未登录拦截私密接口，登录后凭 Cookie 解锁', async () => {
+    const h = createApiHandler({ env: { ADMIN_TOKEN: 'super-secret-token' }, fetch: fakeFetch, skipAutoProbe: true });
+    assert.equal((await h(new Request('http://l/api/auth/status'))).status, 200);
+    assert.equal((await h(new Request('http://l/api/telemetry'))).status, 401);
+    assert.equal((await h(new Request('http://l/api/shortlinks', { method: 'POST', body: JSON.stringify({ slug: 'x', target: 'https://vancats.me' }) }))).status, 401);
+    assert.equal((await h(new Request('http://l/api/todos'))).status, 401);
+    assert.equal((await h(new Request('http://l/api/audit?target=hub'))).status, 401);
+
+    // 未登录访客触发运维指令被拦截
+    const chatDeny = await (await h(new Request('http://l/api/chat', { method: 'POST', body: JSON.stringify({ message: '/probe' }) }))).json();
+    assert.equal(chatDeny.authRequired, true);
+
+    // 错误口令返回 401
+    const badLogin = await h(new Request('http://l/api/auth/login', { method: 'POST', body: JSON.stringify({ token: 'wrong' }) }));
+    assert.equal(badLogin.status, 401);
+
+    // 正确口令登录签发 HttpOnly Cookie
+    const okLogin = await h(new Request('http://l/api/auth/login', { method: 'POST', body: JSON.stringify({ token: 'super-secret-token' }) }));
+    assert.equal(okLogin.status, 200);
+    const setCookie = okLogin.headers.get('set-cookie') || '';
+    assert.match(setCookie, /van_admin=.*HttpOnly/i);
+    const cookieVal = setCookie.split(';')[0];
+
+    // 携带 Cookie 访问私密接口及发布私有文章
+    assert.equal((await h(new Request('http://l/api/telemetry', { headers: { cookie: cookieVal } }))).status, 200);
+    const privNote = await h(new Request('http://l/api/notes', {
+      method: 'POST',
+      headers: { cookie: cookieVal, 'content-type': 'application/json' },
+      body: JSON.stringify({ title: '私密日记', body: '仅站长可见', is_public: 0 }),
+    }));
+    assert.equal(privNote.status, 201);
+    const pubList = await (await h(new Request('http://l/api/notes'))).json();
+    assert.ok(!pubList.notes.some((n) => n.title === '私密日记'), '公开列表不应返回私有文章');
+    const adminList = await (await h(new Request('http://l/api/notes', { headers: { cookie: cookieVal } }))).json();
+    assert.ok(adminList.notes.some((n) => n.title === '私密日记'), '站长列表应包含私有文章');
   });
 } finally {
   await srv.close();
