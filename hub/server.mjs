@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Readable } from 'node:stream';
 import { createApiHandler } from './bot/api-handler.mjs';
+import { SITES } from './js/catalog.js';
 
 const HUB = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HUB, '..');
@@ -83,21 +84,20 @@ export async function startServer({ port = 4321, host = '127.0.0.1', quiet = fal
         res.writeHead(200, { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=86400' });
         return req.method === 'HEAD' ? res.end() : res.end(svg);
       }
-      // 短链 /go/<slug>：优先服务端 302 跳转（与线上 Worker 一致）
+      // 短链 /go/<slug>：优先服务端 302 跳转（与线上 Worker 一致，不走鉴权接口）
       const goMatch = url.pathname.match(/^\/go\/([^/]+)\/?$/);
       if (goMatch) {
         const slug = decodeURIComponent(goMatch[1]).toLowerCase().replace(/[^a-z0-9-]/g, '');
-        const listRes = await api(new Request(new URL('/api/shortlinks', origin)));
-        if (listRes.ok) {
-          const j = await listRes.json().catch(() => ({}));
-          const hitLink = (j.shortlinks || []).find((x) => x.slug === slug);
-          if (hitLink?.target) {
-            const target = hitLink.target.startsWith('/') ? new URL(hitLink.target, origin).href : hitLink.target;
-            return send(res, 302, '', { location: target });
-          }
+        const link = await api.db?.getShortlink?.(slug);
+        if (link?.target) {
+          const target = link.target.startsWith('/') ? new URL(link.target, origin).href : link.target;
+          api.db?.incrementShortlinkClick?.(slug).catch(() => {});
+          return send(res, 302, '', { location: target });
         }
+        const site = SITES.find((s) => s.slug === slug || s.subdomain === slug);
+        if (site) return send(res, 302, '', { location: `/${site.slug}/` });
         const html = fs.readFileSync(path.join(HUB, 'index.html'));
-        res.writeHead(200, { 'content-type': MIME['.html'], 'cache-control': 'no-cache' });
+        res.writeHead(404, { 'content-type': MIME['.html'], 'cache-control': 'no-cache' });
         return req.method === 'HEAD' ? res.end() : res.end(html);
       }
       // 清洁路由：/p/:slug, /app/:id, /d/:code, /play, /notes, /tools, /admin, /bot

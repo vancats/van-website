@@ -314,7 +314,7 @@ function renderMonitorPane(root, ctx) {
   `;
 
   $('#mon-probe', root).onclick = () => ctx.act.probeAllSites();
-  $('#mon-refresh', root).onclick = () => ctx.refreshTelemetry().then(() => ctx.act.notify('遥测已刷新', 'ok'));
+  $('#mon-refresh', root).onclick = () => ctx.refreshTelemetry(true).then(() => ctx.act.notify('遥测已刷新', 'ok'));
 
   $$('[data-audit]', root).forEach((b) => {
     b.onclick = async () => {

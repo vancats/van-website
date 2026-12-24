@@ -332,17 +332,17 @@ function renderHome(el, ctx) {
       renderHome(el, ctx);
     };
   });
-  $('#mock-cleanbar-btn', el)?.addEventListener('click', () => {
-    ui.cleanbarHidden = !ui.cleanbarHidden;
-    const box = $('#mac-visual-box', el);
-    if (box) {
-      box.innerHTML = renderMacMockup('cleanbar', ui.cleanbarHidden);
-      $('#mock-cleanbar-btn', box)?.addEventListener('click', () => {
-        ui.cleanbarHidden = !ui.cleanbarHidden;
-        renderHome(el, ctx);
-      });
-    }
-  });
+  const bindCleanbarMock = () => {
+    $('#mock-cleanbar-btn', el)?.addEventListener('click', () => {
+      ui.cleanbarHidden = !ui.cleanbarHidden;
+      const box = $('#mac-visual-box', el);
+      if (box) {
+        box.innerHTML = renderMacMockup('cleanbar', ui.cleanbarHidden);
+        bindCleanbarMock();
+      }
+    });
+  };
+  bindCleanbarMock();
   $$('[data-cat]', el).forEach((b) => {
     b.onclick = () => { ui.siteFilter = b.dataset.cat; renderHome(el, ctx); };
   });
@@ -420,8 +420,11 @@ function renderNotes(el, ctx) {
     if (!q) return true;
     return (n.title + ' ' + n.body + ' ' + (n.tags || []).join(' ')).toLowerCase().includes(q);
   });
-  const active = filtered.find((n) => n.slug === ui.noteSlug || n.id === ui.noteSlug) || filtered[0] || null;
-  if (active) ui.noteSlug = active.slug || active.id;
+  const exact = filtered.find((n) => n.slug === ui.noteSlug || n.id === ui.noteSlug) || null;
+  const loadingTarget = Boolean(ui.noteSlug && !exact && !ctx.cloud.notesLoaded);
+  const missingTarget = Boolean(ui.noteSlug && !exact && !q && !tag && ctx.cloud.notesLoaded);
+  const active = exact || (loadingTarget || missingTarget ? null : (filtered[0] || null));
+  if (active && !ui.noteSlug) ui.noteSlug = active.slug || active.id;
   const rssUrl = `${location.origin}/feed.xml`;
 
   el.innerHTML = `
@@ -466,19 +469,32 @@ function renderNotes(el, ctx) {
           </div>
           <hr class="divider" style="margin:4px 0">
           <article class="md">${md(active.body)}</article>
-        ` : '<div class="empty-state">暂无公开文章。</div>'}
+        ` : loadingTarget
+          ? '<div class="empty-state">正在加载云端文章…</div>'
+          : missingTarget
+            ? `<div class="empty-state"><p style="margin:0 0 12px">未找到文章「${esc(ui.noteSlug)}」，可能已设为私密或已被删除。</p><button class="btn sm primary" type="button" id="note-reset-slug">查看全部公开文章</button></div>`
+            : '<div class="empty-state">暂无公开文章。</div>'}
       </div>
     </div>
   `;
 
   const qInput = $('#note-q', el);
-  qInput.oninput = () => {
+  let imeComposing = false;
+  const applyNoteFilter = () => {
     ui.noteQ = qInput.value;
     renderNotes(el, ctx);
     const i = $('#note-q', el);
     i?.focus();
     i?.setSelectionRange(i.value.length, i.value.length);
   };
+  qInput.addEventListener('compositionstart', () => { imeComposing = true; });
+  qInput.addEventListener('compositionend', () => { imeComposing = false; applyNoteFilter(); });
+  qInput.oninput = () => { if (!imeComposing) applyNoteFilter(); };
+  $('#note-reset-slug', el)?.addEventListener('click', () => {
+    ui.noteSlug = filtered[0]?.slug || filtered[0]?.id || null;
+    if (location.pathname.startsWith('/p/')) history.replaceState(null, '', '/notes');
+    renderNotes(el, ctx);
+  });
   $$('[data-ntag]', el).forEach((b) => { b.onclick = () => { ui.noteTag = b.dataset.ntag; renderNotes(el, ctx); }; });
   $$('[data-nid]', el).forEach((b) => {
     b.onclick = () => {

@@ -121,6 +121,7 @@ export function mountOrbitalGame(container, { onToast, onCleanup }) {
   fit();
 
   let state = 'ready'; // ready | playing | over
+  let overAt = 0;
   let angle = -Math.PI / 2;
   let targetRing = 1; // 0 = inner, 1 = outer
   let radius = R_OUT;
@@ -190,6 +191,7 @@ export function mountOrbitalGame(container, { onToast, onCleanup }) {
 
   async function gameOver() {
     state = 'over';
+    overAt = Date.now();
     playTone(220, 0.32, 'sawtooth', 0.14, 70);
     const px = CX + Math.cos(angle) * radius;
     const py = CY + Math.sin(angle) * radius;
@@ -461,10 +463,12 @@ export function mountOrbitalGame(container, { onToast, onCleanup }) {
 
   const onKey = (e) => {
     if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'ArrowDown') {
-      if (document.activeElement === nickIn) return;
+      const ae = document.activeElement;
+      if (ae && (['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName) || ae.isContentEditable)) return;
+      if (!document.getElementById('palette')?.hidden || document.querySelector('.vg-scope.vg-open')) return;
       e.preventDefault();
       if (state === 'playing') flipRing();
-      else resetGame();
+      else if (state !== 'over' || Date.now() - overAt > 450) resetGame();
     }
   };
   canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); if (state === 'playing') flipRing(); });

@@ -1383,6 +1383,7 @@ textarea { resize: vertical; font-family: var(--mono); font-size: 13px; line-hei
 }
 .tray-capsule.muted-cap { background: rgba(255, 255, 255, 0.1); color: #9ca3af; }
 .mac-stage-body { padding: 14px 6px 4px; text-align: center; }
+.mac-visual .muted { color: #a1a7b3; }
 
 .qb-box {
   border-radius: 10px;

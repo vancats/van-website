@@ -210,7 +210,7 @@ const STARTED = Date.now();
 export function createApiHandler(options = {}) {
   const env = options.env || (typeof process !== 'undefined' ? process.env : {}) || {};
   const fetchImpl = options.fetch || ((...a) => fetch(...a));
-  const db = createDbAdapter(env.DB, { telemetryCore: options.telemetryCore || bundledTelemetryCore });
+  const db = options.db || createDbAdapter(env.DB, { telemetryCore: options.telemetryCore || bundledTelemetryCore });
   const probeFn = options.telemetryCore?.probeSites || bundledTelemetryCore?.probeSites || fallbackProbe;
   let lastProbe = null;
   let ghCache = null;
@@ -271,6 +271,25 @@ export function createApiHandler(options = {}) {
   async function runAudit(target, origin) {
     const urls = auditUrls(target, origin);
     if (!urls) return null;
+    const hasAssets = Boolean(env?.ASSETS && typeof env.ASSETS.fetch === 'function');
+    const sameZoneAssetPath = { hub: '/', arcade: '/arcade/', pixel: '/pixel/', synth: '/synth/', oracle: '/oracle/', 'lawn-defense': '/lawn-defense/' }[target];
+    if (hasAssets && sameZoneAssetPath) {
+      const t0 = Date.now();
+      try {
+        const assetRes = await env.ASSETS.fetch(new Request(new URL(sameZoneAssetPath, 'https://vancats.me'), { method: 'GET' }));
+        // 补齐 Worker 统一安全响应头以反映真实线上响应
+        const h = new Headers(assetRes.headers);
+        h.set('x-content-type-options', 'nosniff');
+        h.set('referrer-policy', 'strict-origin-when-cross-origin');
+        if (target !== 'hub') h.set('content-security-policy', "frame-ancestors 'self' https://vancats.me https://*.vancats.me");
+        const wrapped = new Response(assetRes.body, { status: assetRes.status, statusText: assetRes.statusText, headers: h });
+        const html = (await wrapped.text()).slice(0, 2e6);
+        const siteObj = SITES.find((s) => s.slug === target);
+        return analyzeAudit(target, siteObj?.onlineUrl ? `${siteObj.onlineUrl}/` : urls[0], wrapped, html, Date.now() - t0);
+      } catch (e) {
+        return { target, url: urls[0], ok: false, status: 0, latencyMs: Date.now() - t0, sizeBytes: 0, score: 0, headers: { csp: null, xContentTypeOptions: null, referrerPolicy: null, cors: null }, seo: { title: null, hasDescription: false, hasIcon: false, hasViewport: false, hasVanProbe: false }, recommendations: ['同 Zone 资产读取失败'], error: String(e?.message || e), checkedAt: new Date().toISOString() };
+      }
+    }
     let last = null;
     for (const u of urls) {
       const t0 = Date.now();
@@ -388,7 +407,7 @@ export function createApiHandler(options = {}) {
     return json({ reply, actions, metricsSnapshot, persona, mode: 'local', intent: { tool: intent.tool, confidence: intent.confidence, via: intent.via }, ...(ctx.llmError ? { llmError: ctx.llmError } : {}) });
   }
 
-  return async function handle(request) {
+  const handle = async function handle(request) {
     const url = new URL(request.url);
     const m = url.pathname.match(/\/api(\/.*)?$/);
     const route = (m?.[1] || '/').replace(/\/+$/, '') || '/';
@@ -440,7 +459,8 @@ export function createApiHandler(options = {}) {
       // ---------- 公开脱敏站点状态 ----------
       if (route === '/public-status' && method === 'GET') {
         let cached = await db.getProbeCache();
-        const freshEnough = cached.length && cached.some((c) => Date.now() - (c.checkedAt || 0) < 5 * 60_000);
+        const tsOf = (c) => (typeof c.checkedAt === 'number' ? c.checkedAt : Date.parse(c.checkedAt) || 0);
+        const freshEnough = cached.length && cached.some((c) => Date.now() - tsOf(c) < 5 * 60_000);
         if (!freshEnough && !options.skipAutoProbe) {
           // 线上仅探测 8 个子站/主站，避免慢阻塞
           const r = await runProbe(ctx.origin, isLocalUrl(ctx.origin) ? 'local' : 'remote');
@@ -639,6 +659,8 @@ export function createApiHandler(options = {}) {
       return json({ error: '服务器内部错误', detail: String(e?.message || e) }, 500);
     }
   };
+  handle.db = db;
+  return handle;
 }
 
 function isLocalUrl(origin) {

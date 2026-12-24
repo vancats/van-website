@@ -459,7 +459,9 @@ export function createDbAdapter(d1, { telemetryCore } = {}) {
         return { code: row.code, title: row.title, burnAfterRead: true, locked: true, views: row.views, expiresAt: row.expires_at, createdAt: row.created_at };
       }
       if (row.burn_after_read && claim) {
-        await d1.prepare('DELETE FROM cloud_drops WHERE code = ?').bind(code).run();
+        // 原子删除防并发双取：仅 changes > 0 的请求能拿到阅后即焚内容
+        const del = await d1.prepare('DELETE FROM cloud_drops WHERE code = ? AND burn_after_read = 1').bind(code).run();
+        if ((del?.meta?.changes ?? 0) === 0) return null;
       } else {
         await d1.prepare('UPDATE cloud_drops SET views = views + 1 WHERE code = ?').bind(code).run();
       }
@@ -665,22 +667,26 @@ export function createDbAdapter(d1, { telemetryCore } = {}) {
     async saveProbeResults(results) {
       const list = (results || []).filter((r) => r && !(r.local && !r.ok));
       if (!list.length) return;
+      const now = Date.now();
       if (!hasD1) {
         if (mem.telStore) mem.telStore.ingestProbe(list);
-        for (const r of list) mem.probes.set(r.slug, { ...r, ts: Date.now() });
+        for (const r of list) mem.probes.set(r.slug, { ...r, checkedAt: now });
         return;
       }
       const stmts = list.map((r) =>
         d1.prepare(
           'INSERT INTO probe_cache (slug, name, url, ok, status, latency_ms, error, checked_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(slug) DO UPDATE SET name=excluded.name, url=excluded.url, ok=excluded.ok, status=excluded.status, latency_ms=excluded.latency_ms, error=excluded.error, checked_at=excluded.checked_at'
-        ).bind(r.slug, r.name || r.slug, r.url || '', r.ok ? 1 : 0, r.status || 0, r.latencyMs ?? null, r.error || '', Date.now())
+        ).bind(r.slug, r.name || r.slug, r.url || '', r.ok ? 1 : 0, r.status || 0, r.latencyMs ?? null, r.error || '', now)
       );
       await d1.batch(stmts);
     },
 
     async getProbeCache() {
       if (!hasD1) {
-        return [...mem.probes.values()];
+        return [...mem.probes.values()].map((r) => ({
+          ...r,
+          checkedAt: typeof r.checkedAt === 'number' ? r.checkedAt : (Date.parse(r.checkedAt) || r.ts || 0),
+        }));
       }
       const { results } = await d1.prepare('SELECT slug, name, url, ok, status, latency_ms, error, checked_at FROM probe_cache').all();
       return (results || []).map((r) => ({

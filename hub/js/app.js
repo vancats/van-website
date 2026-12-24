@@ -111,6 +111,7 @@ function parseInitialPath() {
   if ((m = p.match(/^\/app\/([^/]+)\/?$/))) return { view: 'home', activeApp: decodeURIComponent(m[1]).toLowerCase() };
   if ((m = p.match(/^\/d\/([A-Za-z0-9]{4,12})\/?$/))) return { view: 'tools', toolTab: 'drop', dropCode: m[1].toUpperCase() };
   if ((m = p.match(/^\/(play|notes|tools|admin|bot)\/?$/))) return { view: m[1] };
+  if ((m = p.match(/^\/go\/([^/]+)\/?$/))) return { view: 'home', missingGo: decodeURIComponent(m[1]) };
   return null;
 }
 
@@ -203,6 +204,7 @@ async function loadPublicNotes() {
       if (Array.isArray(j.notes) && j.notes.length) ctx.cloud.notes = j.notes;
     }
   } catch {}
+  ctx.cloud.notesLoaded = true;
   if (current === 'home' || current === 'notes') rerender();
 }
 
@@ -291,9 +293,14 @@ async function getTelemetry() {
   return mergeSnapshots(local, remote) || emptySnapshot();
 }
 
-async function refreshTelemetry() {
+async function refreshTelemetry(forceRender = false) {
   ctx.lastSnapshot = await getTelemetry();
-  if (current === 'admin' && ctx.ui.adminTab === 'monitor') rerender();
+  if (current === 'admin' && ctx.ui.adminTab === 'monitor') {
+    const ae = document.activeElement;
+    const editingAdmin = Boolean(ae && ae.closest('.view[data-view="admin"]') && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName));
+    const hasOpenAudits = Object.keys(ctx.ui.audits || {}).length > 0;
+    if (forceRender || (!editingAdmin && !hasOpenAudits)) rerender();
+  }
   return ctx.lastSnapshot;
 }
 
@@ -817,6 +824,7 @@ const ctx = {
   publicStatus: null,
   cloud: {
     notes: SEED_NOTES.map((n) => ({ ...n })),
+    notesLoaded: false,
     shortlinks: [],
     todos: [],
     alertRules: [],
@@ -858,11 +866,11 @@ function init() {
   $('#foot-env').textContent = isLocalEnv() ? '本地预览 · /<slug>/' : 'Edge · *.vancats.me';
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-go],[data-palette],[data-bot],[data-split],[data-copy],[data-ask]');
+    const t = e.target.closest('[data-go],[data-nav],[data-palette],[data-bot],[data-split],[data-copy],[data-ask]');
     if (!t) return;
-    if (t.dataset.go) {
+    if (t.dataset.go || t.dataset.nav) {
       e.preventDefault();
-      navigateView(t.dataset.go);
+      navigateView(t.dataset.go || t.dataset.nav);
     } else if (t.hasAttribute('data-palette')) openPalette();
     else if (t.hasAttribute('data-bot')) {
       if (window.VanBot?.openDrawer) window.VanBot.openDrawer();
@@ -922,6 +930,7 @@ function init() {
     if (pathRoute.toolTab) ctx.ui.toolTab = pathRoute.toolTab;
     if (pathRoute.dropCode) ctx.ui.dropCode = pathRoute.dropCode;
     show(pathRoute.view);
+    if (pathRoute.missingGo) toast(`短链 /go/${pathRoute.missingGo} 不存在或已失效`, 'warn');
   } else {
     show(location.hash.slice(1) || 'home');
   }

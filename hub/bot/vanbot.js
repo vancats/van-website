@@ -238,23 +238,27 @@ const EXEC = {
     const content = args.content || `# ${title}\n\n> 生成时间：${new Date().toLocaleString('zh-CN')}\n\n## 当前真实遥测\n- PV ${fmt(t.pv)} / UV ${fmt(t.uv)} / 在线 ${fmt(t.online)} / 错误 ${fmt(t.errors)}\n\n## 上下文\n${recent || '- （暂无）'}\n`;
     const tags = args.tags || ['VanBot'];
     const note = { id: uid(), title, content, tags, createdAt: new Date().toISOString() };
-    const viaBridge = await safe(() => B()?.addNote ? Promise.resolve(B().addNote({ title, content, tags })).then(() => true) : false);
+    const bridgeRes = await safe(() => B()?.addNote ? Promise.resolve(B().addNote({ title, content, tags })) : null);
+    const viaBridge = Boolean(bridgeRes);
     if (!viaBridge) save(LS.notes, [note, ...load(LS.notes, [])].slice(0, 100));
+    const authLocked = Boolean(window.VanHubCtx?.auth?.configured && !window.VanHubCtx?.auth?.authenticated);
     return {
-      ok: true, title: `笔记已写入 ·《${title}》`,
-      html: `<pre class="vg-pre">${esc(content)}</pre><div class="vg-note">目标：${viaBridge ? '主站笔记库' : '本地存储 vanbot_garden_notes'} · 标签：${esc(tags.join(', '))}</div>`,
-      summary: `笔记《${title}》已写入`,
-      chips: [{ label: '复制 Markdown', copy: content }, { label: '打开笔记库', nav: 'garden' }]
+      ok: true, title: viaBridge ? `笔记已写入云端 ·《${title}》` : `本地草稿已保存 ·《${title}》`,
+      html: `<pre class="vg-pre">${esc(content)}</pre><div class="vg-note">目标：${viaBridge ? '主站云端笔记库' : (authLocked ? '本地草稿（未登录站长控制台，未写入云端）' : '本地存储 vanbot_garden_notes')} · 标签：${esc(tags.join(', '))}</div>`,
+      summary: viaBridge ? `笔记《${title}》已写入云端` : `笔记《${title}》已保存为本地草稿`,
+      chips: [{ label: '复制 Markdown', copy: content }, { label: '打开文章页', nav: 'notes' }]
     };
   },
 
   async manage_todo(args = {}) {
     const text = String(args.text || '待办事项').slice(0, 120);
-    const viaBridge = await safe(() => B()?.addTodo ? Promise.resolve(B().addTodo(text)).then(() => true) : false);
+    const bridgeRes = await safe(() => B()?.addTodo ? Promise.resolve(B().addTodo(text)) : null);
+    const viaBridge = Boolean(bridgeRes);
     if (!viaBridge) save(LS.todos, [{ id: uid(), text, done: false, ts: Date.now() }, ...load(LS.todos, [])].slice(0, 200));
+    const authLocked = Boolean(window.VanHubCtx?.auth?.configured && !window.VanHubCtx?.auth?.authenticated);
     return {
-      ok: true, title: '已添加今日待办',
-      html: `<div>☐ ${esc(text)}</div><div class="vg-note">保存至：${viaBridge ? '主站待办清单' : '本地存储 vanbot_todos'}</div>`,
+      ok: true, title: viaBridge ? '已添加云端待办' : '已添加本地待办',
+      html: `<div>☐ ${esc(text)}</div><div class="vg-note">保存至：${viaBridge ? '主站云端待办清单' : (authLocked ? '本地待办（未登录站长控制台，未同步云端）' : '本地存储 vanbot_todos')}</div>`,
       summary: `待办「${text}」已添加`
     };
   },
@@ -262,14 +266,16 @@ const EXEC = {
   async create_shortlink(args = {}) {
     const slug = String(args.slug || uid().slice(0, 5)).toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 32);
     const target = args.target || '/';
-    const viaBridge = await safe(() => B()?.createShortlink ? Promise.resolve(B().createShortlink({ slug, target })).then(() => true) : false);
+    const bridgeRes = await safe(() => B()?.createShortlink ? Promise.resolve(B().createShortlink({ slug, target })) : null);
+    const viaBridge = Boolean(bridgeRes);
     if (!viaBridge) save(LS.links, { ...load(LS.links, {}), [slug]: { target, clicks: 0, createdAt: Date.now() } });
+    const authLocked = Boolean(window.VanHubCtx?.auth?.configured && !window.VanHubCtx?.auth?.authenticated);
     const full = `${location.origin}/go/${slug}`;
     return {
-      ok: true, title: `短链 · /go/${slug}`,
-      html: kv([['短链', `/go/${slug}`], ['目标', target]]) + `<div class="vg-note">保存至：${viaBridge ? '主站短链库' : '本地存储 vanbot_shortlinks'}</div>`,
-      summary: `/go/${slug} → ${target}`,
-      chips: [{ label: '复制短链', copy: full }]
+      ok: viaBridge || !authLocked, title: viaBridge ? `云端短链 · /go/${slug}` : (authLocked ? `需要站长登录 · /go/${slug}` : `本地短链 · /go/${slug}`),
+      html: kv([['短链', `/go/${slug}`], ['目标', target]]) + `<div class="vg-note">${viaBridge ? '保存至：主站云端短链库（边缘 302 生效）' : (authLocked ? '未登录站长控制台，仅记录于本机缓存，线上 /go 跳转不会生效。请先登录「控制台」。' : '保存至：本地存储 vanbot_shortlinks')}</div>`,
+      summary: viaBridge ? `/go/${slug} → ${target}` : (authLocked ? '创建云端短链需先登录站长控制台' : `/go/${slug} → ${target}`),
+      chips: viaBridge ? [{ label: '复制短链', copy: full }] : [{ label: '前往控制台登录', nav: 'admin' }]
     };
   },
 

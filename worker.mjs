@@ -114,8 +114,9 @@ export default {
       if (site) {
         return Response.redirect(`https://${site.subdomain || site.slug}.vancats.me`, 302);
       }
-      const res = await env.ASSETS.fetch(new Request(new URL('/', url.origin), { method: 'GET' }));
-      return withHeaders(res);
+      const res = withHeaders(await env.ASSETS.fetch(new Request(new URL('/', url.origin), { method: 'GET' })));
+      const notFoundRes = new Response(res.body, { status: 404, statusText: 'Not Found', headers: res.headers });
+      return rewriteOgHtml(notFoundRes, { title: '短链未找到 · VanCats', description: '该短链不存在或已失效', url: url.href, noindex: true });
     }
 
     // 独立子域名重写到 dist 对应子目录

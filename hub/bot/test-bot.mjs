@@ -215,14 +215,53 @@ try {
     assert.equal(board.scores[0].score, 360);
   });
 
-  await test('云端短链与服务端 HTTP 302 跳转 /go/:slug', async () => {
+  await test('云端短链与服务端 HTTP 302 跳转 /go/:slug（含 404 与 ADMIN_TOKEN 启用场景）', async () => {
     const cr = await post('/api/shortlinks', { slug: 'demo-go', target: 'https://vancats.me/#play', title: '测试' });
     assert.equal(cr.status, 201);
     const redir = await realFetch(`${base}/go/demo-go`, { redirect: 'manual' });
     assert.equal(redir.status, 302);
     assert.equal(redir.headers.get('location'), 'https://vancats.me/#play');
+    const missing = await realFetch(`${base}/go/not-exist-xyz`, { redirect: 'manual' });
+    assert.equal(missing.status, 404);
     const del = await realFetch(`${base}/api/shortlinks/demo-go`, { method: 'DELETE' });
     assert.equal(del.status, 200);
+
+    // 验证配置 ADMIN_TOKEN 后本地 server /go/:slug 仍可免鉴权 302 跳转
+    const prevToken = process.env.ADMIN_TOKEN;
+    process.env.ADMIN_TOKEN = 'lock-token-xyz';
+    const srvAuth = await startServer({ port: 0, quiet: true });
+    try {
+      const r302 = await realFetch(`http://127.0.0.1:${srvAuth.port}/go/cleanbar`, { redirect: 'manual' });
+      assert.equal(r302.status, 302);
+      assert.equal(r302.headers.get('location'), 'https://github.com/vancats/van-cleanbar');
+    } finally {
+      await srvAuth.close();
+      if (prevToken === undefined) delete process.env.ADMIN_TOKEN;
+      else process.env.ADMIN_TOKEN = prevToken;
+    }
+  });
+
+  await test('同 Zone ASSETS 体检与 /public-status 缓存命中验证', async () => {
+    let networkCalls = 0;
+    const h = createApiHandler({
+      env: {
+        ASSETS: {
+          fetch: async () => new Response('<html><head><title>VanCats</title><meta name="description" content="ok"><meta name="viewport" content="width=device-width"><link rel="icon" href="/favicon.ico"><script src="/sdk/van-probe.js"></script></head><body></body></html>', { status: 200, headers: { 'content-type': 'text/html' } }),
+        },
+      },
+      fetch: async () => { networkCalls++; return new Response('ok', { status: 200 }); },
+    });
+    const auditRes = await (await h(new Request('https://vancats.me/api/audit?target=hub'))).json();
+    assert.equal(auditRes.ok, true);
+    assert.equal(auditRes.status, 200);
+    assert.equal(auditRes.seo.title, 'VanCats');
+    assert.equal(auditRes.headers.xContentTypeOptions, 'nosniff');
+    assert.equal(networkCalls, 0, '同 Zone 体检应走 ASSETS 而非外网自调用');
+
+    await h(new Request('https://vancats.me/api/public-status'));
+    const callsAfterFirst = networkCalls;
+    await h(new Request('https://vancats.me/api/public-status'));
+    assert.equal(networkCalls, callsAfterFirst, '5 分钟内第二次 /public-status 应命中探测缓存');
   });
 
   await test('站长鉴权与公私分层：未登录拦截私密接口，登录后凭 Cookie 解锁', async () => {
