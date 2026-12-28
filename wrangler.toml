@@ -12,7 +12,9 @@ routes = [
   { pattern = "pixel.vancats.me", custom_domain = true },
   { pattern = "synth.vancats.me", custom_domain = true },
   { pattern = "oracle.vancats.me", custom_domain = true },
-  { pattern = "lawn.vancats.me", custom_domain = true }
+  { pattern = "lawn.vancats.me", custom_domain = true },
+  { pattern = "travel.vancats.me", custom_domain = true },
+  { pattern = "pbz.vancats.me", custom_domain = true }
 ]
 
 [observability]
