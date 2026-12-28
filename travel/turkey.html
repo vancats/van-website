@@ -633,6 +633,44 @@
       gap: 18px
     }
 
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0 0 16px
+    }
+
+    .triage-card {
+      background: #f8f5ee;
+      border: 1px solid #e4ddd0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #2f3b38
+    }
+
+    .triage-card h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .triage-card ul {
+      margin: 0;
+      padding-left: 16px
+    }
+
+    .triage-card li {
+      margin-bottom: 5px
+    }
+
+    .triage-card li:last-child {
+      margin-bottom: 0
+    }
+
     .badge-warn {
       display: inline-block;
       background: #fbefe2;
@@ -781,6 +819,7 @@
       }
 
       .guidegrid,
+      .triage-grid,
       .staygrid {
         grid-template-columns: 1fr;
         gap: 12px
@@ -1200,7 +1239,37 @@
         <div class="panel" style="margin-bottom:18px">
           <span class="badge-warn">按时间轴排序 · 预约 vs 现场买</span>
           <h3>全程可能涉及的门票与预约清单（2号—9号）</h3>
-          <p class="sub" style="margin-bottom:10px">纯景点门票均非强制预约；真正需提前约的是接送机、老爷车与体验项目。淡季（11–3月）景点现场直接买即可，旺季（4–10月）建议网上买免排队票。</p>
+          <p class="sub" style="margin-bottom:10px">1月属土耳其淡季（11–3月）：纯景点门票均不强制提前买；真正需提前约的是接送机、老爷车与体验项目。以下按「提前买 / 提前预约 / 当场买」三类汇总，下方为完整时间轴明细。</p>
+          <div class="triage-grid">
+            <div class="triage-card">
+              <h4>① 提前买门票 <span class="pill-gate">0 强制</span></h4>
+              <ul>
+                <li><strong>无强制提前购买的景点</strong>，淡季现场买基本不排队。</li>
+                <li><strong>可选网购（省窗口时间）</strong>：托普卡帕宫（2号，€49–54；25岁以下 <strong>ISIC 学生票 400 TL 仅限现场核验</strong>）。</li>
+                <li><strong>可选网购</strong>：地下水宫（2号晚备选，日 ~1,950 TL / 夜 ~3,000 TL，通票不可用）。</li>
+              </ul>
+            </div>
+            <div class="triage-card">
+              <h4>② 提前预约 <span class="pill-book">重点</span></h4>
+              <ul>
+                <li><strong>3号 07:45 IST 送机专车</strong>（提前 1–3 天，赶 <code>TK2320</code>，确认老城上车点）。</li>
+                <li><strong>5号 23:25 开塞利深夜接机</strong>（<strong>必订专车别拼车</strong>，同步告知酒店 Late Check-in）。</li>
+                <li><strong>7号 06:45 老爷车追气球</strong>（到店前/提前几天直订可讲价，€50–120/车；8号预备）。</li>
+                <li><strong>7号红线/北线包车</strong>（提前 1–2 天）&amp; <strong>玫瑰谷骑马/ATV</strong>（提前 1 天）。</li>
+                <li><strong>8号 08:15–08:45 格雷梅→ASR 送机</strong>（ASR 无自助值机；若想保住 8号老爷车预备，机票建议改下午/晚班）。</li>
+                <li><strong>可选</strong>：2/8号 IST 接机专车；卡帕网红餐厅（Dibek / Topdeck / Pumpkin）提前 1–2 天订位。</li>
+              </ul>
+            </div>
+            <div class="triage-card">
+              <h4>③ 当场买 / 刷卡 <span class="pill-gate">绝大多数</span></h4>
+              <ul>
+                <li><strong>免费/现买景点</strong>：蓝色 &amp; 苏莱曼尼耶清真寺、世界中心、圣索菲亚外围免费（入内 €25）；切什梅城堡 €6、露天博物馆 €20（黑暗教堂 €6–7）、帕夏贝 €12、地下城 €13。</li>
+                <li><strong>格雷梅日落观景台</strong>：30 TL，<strong>仅可刷卡</strong>。</li>
+                <li><strong>交通卡</strong>：<code>Istanbulkart</code>（165 TL）&amp; <code>İzmirim Kart</code>（200 TL，5号去 ADB 无需订送机）。</li>
+                <li><strong>现金/刷卡提醒</strong>：切什梅大巴（370 TL）&amp; Dolmuş、短线游船（~300 TL）<strong>备现金</strong>；<code>Havaist HVL-13</code>（420–470 TL）<strong>不收现金只刷卡</strong>；缆车 / T2 / 跨欧亚渡轮直接刷公交卡。</li>
+              </ul>
+            </div>
+          </div>
           <div class="spot-table-wrap">
             <table class="info-table">
               <thead>
