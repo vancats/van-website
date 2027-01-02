@@ -671,6 +671,56 @@
       margin-bottom: 0
     }
 
+    .map-card {
+      background: #f8f5ee;
+      border: 1px solid #e4ddd0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0 0
+    }
+
+    .map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #5b6965
+    }
+
+    .map-head b {
+      color: #1f2b28;
+      font-size: 13px
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      background: #f1ede3;
+      border: 1px solid #e6dfd2
+    }
+
+    .map-node-btn {
+      cursor: pointer
+    }
+
+    .map-node-btn:hover circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: brightness(0.92)
+    }
+
+    .map-caption {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #5c6a66;
+      line-height: 1.5
+    }
+
     .badge-warn {
       display: inline-block;
       background: #fbefe2;
@@ -1123,6 +1173,60 @@
             </thead>
             <tbody id="summaryRows"></tbody>
           </table>
+        </div>
+        <div class="map-card" id="overviewMapWrap">
+          <div class="map-head">
+            <b>🗺 全程 8 天大致走向（点击城市跳转对应天）</b>
+            <span>虚线 = 航班 · 实线 = 陆路/海湾 · N ↑</span>
+          </div>
+          <svg class="map-svg" viewBox="0 0 720 230" role="img" aria-label="土耳其8天7晚全程大致走向示意图">
+            <rect width="720" height="230" fill="#e6eff0"/>
+            <!-- 简化土耳其轮廓 -->
+            <path d="M55,68 L112,56 L188,52 L280,46 L395,42 L515,48 L632,58 L675,88 L660,145 L622,175 L525,178 L420,185 L312,178 L215,186 L125,176 L88,150 L72,115 Z" fill="#f3efe5" stroke="#cfc6b3" stroke-width="1.5"/>
+            <!-- 马尔马拉海 & 博斯普鲁斯示意 -->
+            <ellipse cx="152" cy="70" rx="26" ry="10" fill="#d7e6e8" stroke="#b9d0d3" stroke-width="1"/>
+            <path d="M168,53 L172,66" stroke="#a6c3c7" stroke-width="2.5"/>
+            <!-- 水域与方位文字 -->
+            <text x="355" y="27" font-size="11" fill="#5e7f84" text-anchor="middle" letter-spacing="2">黑海 · Black Sea</text>
+            <text x="38" y="132" font-size="11" fill="#5e7f84" text-anchor="middle" transform="rotate(-90 38 132)">爱琴海</text>
+            <text x="340" y="208" font-size="11" fill="#5e7f84" text-anchor="middle" letter-spacing="2">地中海 · Mediterranean</text>
+            <text x="692" y="26" font-size="11" font-weight="700" fill="#355b50" text-anchor="middle">N ↑</text>
+            <!-- 航线与陆路 -->
+            <path d="M170,58 Q106,86 112,130" fill="none" stroke="#c06944" stroke-width="2.2" stroke-dasharray="6,4"/>
+            <text x="108" y="88" font-size="10.5" fill="#9a4e2f" font-weight="700" text-anchor="end">① TK2320 飞</text>
+            <path d="M112,130 L74,136" fill="none" stroke="#355b50" stroke-width="2.2"/>
+            <path d="M112,130 Q256,168 410,126" fill="none" stroke="#c06944" stroke-width="2.2" stroke-dasharray="6,4"/>
+            <text x="260" y="160" font-size="10.5" fill="#9a4e2f" font-weight="700" text-anchor="middle">② PC3190 晚飞 (22:00)</text>
+            <path d="M410,126 Q315,72 178,56" fill="none" stroke="#2d5f72" stroke-width="2.2" stroke-dasharray="6,4"/>
+            <text x="312" y="82" font-size="10.5" fill="#255163" font-weight="700" text-anchor="middle">③ 8号返程飞 IST</text>
+            <!-- 城市节点（点击跳转） -->
+            <g class="map-node-btn" data-jump-day="2">
+              <circle cx="172" cy="56" r="8" fill="#1e443b" stroke="#fff" stroke-width="2"/>
+              <rect x="122" y="20" width="114" height="24" rx="12" fill="#1e443b"/>
+              <text x="179" y="36" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">2号/8-9号 伊斯坦布尔</text>
+            </g>
+            <g class="map-node-btn" data-jump-day="3">
+              <circle cx="112" cy="130" r="8" fill="#c06944" stroke="#fff" stroke-width="2"/>
+              <rect x="124" y="116" width="96" height="23" rx="11.5" fill="#fff" stroke="#c06944" stroke-width="1.3"/>
+              <text x="172" y="131.5" font-size="11" font-weight="700" fill="#8f4526" text-anchor="middle">3-5号 伊兹密尔</text>
+            </g>
+            <g class="map-node-btn" data-jump-day="4">
+              <circle cx="72" cy="136" r="6.5" fill="#2e7366" stroke="#fff" stroke-width="2"/>
+              <rect x="48" y="150" width="84" height="21" rx="10.5" fill="#fff" stroke="#2e7366" stroke-width="1.2"/>
+              <text x="90" y="164" font-size="10.5" font-weight="700" fill="#23574d" text-anchor="middle">4号 阿拉恰特</text>
+            </g>
+            <g class="map-node-btn" data-jump-day="6">
+              <circle cx="410" cy="126" r="9" fill="#355b50" stroke="#fff" stroke-width="2"/>
+              <rect x="424" y="110" width="118" height="24" rx="12" fill="#355b50"/>
+              <text x="483" y="126" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5-8号 卡帕(格雷梅)</text>
+              <text x="483" y="148" font-size="10" fill="#4f5f5a" text-anchor="middle">6露台 · 7老爷车 · 8预备</text>
+            </g>
+            <!-- 安卡拉参考点 -->
+            <circle cx="305" cy="96" r="3" fill="#9c9382"/>
+            <text x="305" y="109" font-size="9.5" fill="#7d7669" text-anchor="middle">安卡拉</text>
+            <!-- 返程提示 -->
+            <text x="588" y="180" font-size="10.5" fill="#5c6a66" text-anchor="middle">9号 23:00 从 IST 回国</text>
+          </svg>
         </div>
       </div>
     </section>
@@ -1736,6 +1840,206 @@
 
     let activeCustomDay = '2';
 
+    const DAY_MAPS = {
+      '2': {
+        title: '老城闭环走向（全程顺时针，不走回头路）',
+        hint: '实线 = 步行 · 虚线 = 打车省爬坡',
+        bg: `<path d="M520,0 Q545,80 560,210 L680,210 L680,0 Z" fill="#d7e6e8"/><path d="M0,44 Q280,58 532,32 L532,0 L0,0 Z" fill="#dce9eb"/><text x="615" y="105" font-size="11" fill="#53767b" text-anchor="middle">博斯普鲁斯</text><text x="260" y="24" font-size="11" fill="#53767b" text-anchor="middle">金角湾 · Golden Horn</text>`,
+        nodes: [
+          { x: 430, y: 74, label: 'Erboy 酒店', sub: 'Sirkeci', color: '#1e443b' },
+          { x: 458, y: 126, label: '蓝清·世界中心·圣索菲亚', sub: '09:30–12:00', dy: 28 },
+          { x: 378, y: 156, label: '老城午餐', sub: '12:00–13:15', dy: 28 },
+          { x: 525, y: 112, label: '托普卡帕宫', sub: '主角 2.5h', dy: -16 },
+          { x: 255, y: 92, label: '苏莱曼尼耶清真寺', sub: '打车 6-8m 省坡', dy: -16 },
+          { x: 332, y: 126, label: '回老城 / 地下水宫', sub: '夜场备选', dy: 28 }
+        ],
+        edges: [
+          { a: 0, b: 1, style: 'solid' },
+          { a: 1, b: 2, style: 'solid' },
+          { a: 2, b: 3, style: 'solid' },
+          { a: 3, b: 4, style: 'dash', label: 'Uber 6-8m' },
+          { a: 4, b: 5, style: 'solid' }
+        ],
+        caption: '关键：从托普卡帕宫去苏莱曼尼耶清真寺建议打车 6–8 分钟直接到门口，省掉刚逛完大皇宫后的爬坡。'
+      },
+      '3': {
+        title: 'IST 飞抵伊兹密尔 → 城铁北上入住 → 海湾日落',
+        hint: '虚线 = 专车/航班 · 实线 = 城铁/市内',
+        bg: `<path d="M220,0 L220,115 Q265,130 335,108 Q365,140 315,210 L220,210 Z" fill="#d7e6e8"/><text x="278" y="160" font-size="11" fill="#53767b" text-anchor="middle">伊兹密尔湾</text>`,
+        nodes: [
+          { x: 78, y: 62, label: 'Erboy 酒店', sub: '07:45 专车', color: '#1e443b' },
+          { x: 175, y: 48, label: 'IST 机场', sub: 'TK2320 11:00', dy: 28 },
+          { x: 425, y: 176, label: 'ADB 机场', sub: '12:10 落地', dy: -16 },
+          { x: 472, y: 92, label: 'Canopy 酒店', sub: 'Halkapınar', color: '#c06944', dy: -16 },
+          { x: 374, y: 112, label: '科纳克钟楼', sub: 'M1 直达', dy: -16 },
+          { x: 356, y: 148, label: '历史电梯日落', sub: '免费看海湾', dy: 28 },
+          { x: 420, y: 62, label: 'Kordon 晚餐', sub: '海滨大道', dy: -15 }
+        ],
+        edges: [
+          { a: 0, b: 1, style: 'dash', label: '55-70m' },
+          { a: 1, b: 2, style: 'dash', label: '飞 1h10m' },
+          { a: 2, b: 3, style: 'solid', label: 'İZBAN 25m' },
+          { a: 3, b: 4, style: 'solid' },
+          { a: 4, b: 5, style: 'solid' },
+          { a: 5, b: 6, style: 'dash' }
+        ],
+        caption: '全程一条直线：ADB 下机走连廊坐 İZBAN 北上直接到 Halkapınar 站（出站必拍橙色 Para İade 退费机）。'
+      },
+      '4': {
+        title: '爱琴海半岛东→西一线（去程右侧看海，回程左侧看日落）',
+        hint: '实线 = M1/大巴 · 虚线 = Dolmuş 小巴',
+        bg: `<path d="M0,0 L430,0 Q360,55 345,92 Q255,62 195,95 Q110,70 40,120 L0,120 Z" fill="#d7e6e8"/><path d="M0,150 Q140,192 260,175 Q360,165 430,210 L0,210 Z" fill="#d7e6e8"/><text x="120" y="34" font-size="11" fill="#53767b" text-anchor="middle">爱琴海</text><text x="145" y="196" font-size="11" fill="#53767b" text-anchor="middle">爱琴海</text>`,
+        nodes: [
+          { x: 580, y: 108, label: 'Canopy 酒店', sub: 'Halkapınar', color: '#c06944' },
+          { x: 472, y: 122, label: 'Fahrettin Altay', sub: 'M1 转直达大巴', dy: 28 },
+          { x: 278, y: 132, label: '阿拉恰特', sub: '风车·石屋·午餐', dy: 28 },
+          { x: 205, y: 98, label: '伊利卡海滩', sub: '免费玻璃海', dy: -16 },
+          { x: 96, y: 122, label: '切什梅城堡', sub: '€6 · 码头日落', color: '#2e7366', dy: -16 }
+        ],
+        edges: [
+          { a: 0, b: 1, style: 'solid', label: 'M1' },
+          { a: 1, b: 2, style: 'solid', label: '大巴 370TL' },
+          { a: 2, b: 3, style: 'dash', label: '小巴 5m' },
+          { a: 3, b: 4, style: 'dash', label: '小巴 10m' }
+        ],
+        caption: '不换房轻装往返：傍晚从切什梅始发站直接坐直达大巴回 Fahrettin Altay，再换 M1 回酒店。'
+      },
+      '5': {
+        title: '伊兹密尔慢逛全天 → 晚间直飞开塞利 → 专车深夜入格雷梅',
+        hint: '实线 = 市内/İZBAN · 虚线 = 航班/专车接机',
+        bg: `<path d="M0,0 L160,0 Q130,65 110,120 L0,120 Z" fill="#d7e6e8"/><text x="64" y="34" font-size="11" fill="#53767b" text-anchor="middle">爱琴海</text>`,
+        nodes: [
+          { x: 162, y: 88, label: 'Canopy 酒店', sub: '寄行李', color: '#c06944' },
+          { x: 118, y: 118, label: '韩屋·集市', sub: '周二开门！', dy: 28 },
+          { x: 96, y: 54, label: 'Bostanlı 渡轮', sub: '或 İstinyePark', dy: -15 },
+          { x: 204, y: 160, label: 'ADB 机场', sub: '19:15 İZBAN', dy: 26 },
+          { x: 468, y: 76, label: 'ASR 机场', sub: '23:25 落地', dy: -16 },
+          { x: 576, y: 138, label: 'Gedik 洞穴酒店', sub: '专车 ~01:00', color: '#355b50', dy: 28 }
+        ],
+        edges: [
+          { a: 0, b: 1, style: 'solid' },
+          { a: 1, b: 2, style: 'dash', label: '35TL' },
+          { a: 0, b: 3, style: 'solid', label: '无需送机' },
+          { a: 3, b: 4, style: 'dash', label: 'PC3190 22:00飞' },
+          { a: 4, b: 5, style: 'dash', label: '专车 70m' }
+        ],
+        caption: '伊兹密尔无需订送机（19:15 坐 İZBAN 25–30m 直达）；重点是开塞利深夜落地提前订好专车直达格雷梅。'
+      },
+      '6': {
+        title: '格雷梅镇内小闭环（零折腾，留足中午回笼觉）',
+        hint: '实线 = 步行/短途打车',
+        bg: `<path d="M90,175 Q260,120 420,168 T640,145 L680,210 L0,210 Z" fill="#e5dfd0"/><text x="340" y="196" font-size="11" fill="#77715f" text-anchor="middle">格雷梅山谷地形 · 全程镇内短距</text>`,
+        nodes: [
+          { x: 215, y: 112, label: 'Gedik 洞穴酒店', sub: '露台看球+补觉', color: '#355b50', dy: -18 },
+          { x: 482, y: 120, label: '格雷梅露天博物馆', sub: '午后 €20', dy: -18 },
+          { x: 356, y: 66, label: 'Sunset Point', sub: '30 TL 只刷卡', color: '#c06944', dy: -16 },
+          { x: 245, y: 148, label: '瓦罐牛肉晚餐', sub: '早睡备战7号', dy: 28 }
+        ],
+        edges: [
+          { a: 0, b: 1, style: 'solid', label: '镇内短距' },
+          { a: 1, b: 2, style: 'solid' },
+          { a: 2, b: 3, style: 'solid' }
+        ],
+        caption: '今天所有点都围着格雷梅小镇 10–15 分钟半径转，不跑远线，全力把精力留给 7 号老爷车追气球。'
+      },
+      '7': {
+        title: '卡帕红线/北线精华走向（老爷车主力日 + 玫瑰谷日落）',
+        hint: '实线 = 包车/接送 · 虚线 = 追球/日落点',
+        bg: `<path d="M40,185 Q240,130 430,175 T660,150 L680,210 L0,210 Z" fill="#e5dfd0"/><text x="330" y="197" font-size="11" fill="#77715f" text-anchor="middle">卡帕多奇亚北线 / 红线方位示意</text>`,
+        nodes: [
+          { x: 315, y: 132, label: '格雷梅酒店', sub: '06:45 出发', color: '#355b50', dy: 28 },
+          { x: 205, y: 92, label: '爱情谷/观景点', sub: '老爷车第1次', color: '#c06944', dy: -16 },
+          { x: 145, y: 152, label: '乌奇希萨尔', sub: '城堡制高点', dy: 28 },
+          { x: 430, y: 86, label: '帕夏贝 & Zelve', sub: '€12 联票', dy: -16 },
+          { x: 425, y: 38, label: '阿瓦诺斯', sub: '红河午餐', dy: 24 },
+          { x: 545, y: 132, label: '玫瑰谷 / 红谷', sub: '骑马/ATV 日落', color: '#c06944', dy: 28 }
+        ],
+        edges: [
+          { a: 0, b: 1, style: 'dash', label: '追气球' },
+          { a: 1, b: 2, style: 'solid' },
+          { a: 2, b: 3, style: 'solid' },
+          { a: 3, b: 4, style: 'solid' },
+          { a: 4, b: 5, style: 'dash' }
+        ],
+        caption: '躺平党可跳过北线包车，中午在镇内猫咖 La Petite Pause 休息，下午直接接玫瑰谷骑马看日落。'
+      },
+      '8': {
+        title: '卡帕飞返 IST → HVL-13 进城 → T5 金角湾一线夜景',
+        hint: '虚线 = 航班/大巴 · 实线 = T5 滨海电车',
+        bg: `<path d="M350,48 Q455,66 565,54 L565,0 L350,0 Z" fill="#dce9eb"/><text x="458" y="28" font-size="11" fill="#53767b" text-anchor="middle">金角湾一线（T5 直达）</text>`,
+        nodes: [
+          { x: 64, y: 146, label: '格雷梅', sub: '8号预备/退房', color: '#355b50', dy: 28 },
+          { x: 158, y: 106, label: 'ASR 机场', sub: '无自助值机', dy: -16 },
+          { x: 300, y: 68, label: 'IST 机场', sub: '13:10 落地', dy: -16 },
+          { x: 562, y: 122, label: '东方银行酒店', sub: 'Sirkeci / 入住', color: '#1e443b', dy: 28 },
+          { x: 468, y: 98, label: '巴拉特 Balat', sub: '晚到可跳过', dy: -16 },
+          { x: 392, y: 74, label: '皮埃尔·洛蒂山', sub: '缆车蓝调夜景', color: '#c06944', dy: 28 }
+        ],
+        edges: [
+          { a: 0, b: 1, style: 'dash', label: '70-75m' },
+          { a: 1, b: 2, style: 'dash', label: '飞 1h40m' },
+          { a: 2, b: 3, style: 'dash', label: 'HVL-13/专车' },
+          { a: 3, b: 4, style: 'solid', label: 'T5 12m' },
+          { a: 4, b: 5, style: 'solid', label: 'T5+缆车' }
+        ],
+        caption: '提醒：1 月日落早(~17:45)，若坐 HVL-13 大巴到店晚于 15:30，跳过巴拉特直奔山顶缆车看蓝调夜景。'
+      },
+      '9': {
+        title: '新城区顺下坡 → 博斯普鲁斯游船 → 跨海峡亚洲区 → 回国',
+        hint: '实线 = 下坡/步行 · 虚线 = 游船/渡轮',
+        bg: `<path d="M356,0 Q378,95 344,210 L432,210 Q456,105 426,0 Z" fill="#d7e6e8"/><path d="M0,126 Q180,148 352,130 L356,108 Q180,124 0,104 Z" fill="#dce9eb"/><text x="394" y="106" font-size="11" fill="#53767b" text-anchor="middle" transform="rotate(-84 394 106)">博斯普鲁斯海峡</text><text x="160" y="24" font-size="11" fill="#53767b" text-anchor="middle">新欧洲区</text><text x="556" y="24" font-size="11" fill="#53767b" text-anchor="middle">亚洲区</text>`,
+        nodes: [
+          { x: 224, y: 52, label: '塔克西姆广场', sub: 'T2 叮叮车起点', color: '#1e443b', dy: -14 },
+          { x: 266, y: 92, label: '加拉塔高空平替', sub: '顺下坡省 €30', dy: -14 },
+          { x: 312, y: 146, label: 'Eminönü 码头', sub: '游船/渡轮枢纽', dy: 28 },
+          { x: 404, y: 56, label: '海峡短线游船', sub: '12:30 (1.5h)', color: '#2d5f72', dy: -14 },
+          { x: 524, y: 158, label: 'Kadıköy / Moda', sub: '16:10 前返程', color: '#c06944', dy: 28 },
+          { x: 108, y: 162, label: '17:45 赴 IST', sub: '23:00 飞回国', color: '#355b50', dy: 28 }
+        ],
+        edges: [
+          { a: 0, b: 1, style: 'solid', label: '下坡' },
+          { a: 1, b: 2, style: 'solid' },
+          { a: 2, b: 3, style: 'dash', label: '游船' },
+          { a: 2, b: 4, style: 'dash', label: '渡轮 65TL' },
+          { a: 2, b: 5, style: 'dash', label: '返机场' }
+        ],
+        caption: '全部围绕 Eminönü 枢纽展开：先从高处塔克西姆一路顺下坡到码头，游船+亚洲区后取箱去 IST 回国。'
+      }
+    };
+
+    function renderDayMap(dayNum) {
+      const m = DAY_MAPS[String(dayNum)];
+      if (!m) return '';
+      const edgesSvg = m.edges.map(e => {
+        const a = m.nodes[e.a], b = m.nodes[e.b];
+        const dash = e.style === 'dash' ? ' stroke-dasharray="6,4"' : '';
+        const stroke = e.style === 'dash' ? '#c06944' : '#355b50';
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 7;
+        const pw = e.label ? Math.max(50, e.label.length * 7.8 + 12) : 0;
+        const lbl = e.label ? `<rect x="${mx - pw / 2}" y="${my - 10}" width="${pw}" height="14" rx="7" fill="#fffdf8" opacity="0.94"/><text x="${mx}" y="${my + 0.5}" font-size="9.5" font-weight="700" fill="${stroke}" text-anchor="middle">${e.label}</text>` : '';
+        return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"${dash}/>${lbl}`;
+      }).join('');
+      const nodesSvg = m.nodes.map((n, i) => {
+        const fill = n.color || '#2e5950';
+        const dy = n.dy !== undefined ? n.dy : -16;
+        const textY = dy > 0 ? n.y + 26 : n.y - 26;
+        const subY = dy > 0 ? n.y + 38 : n.y - 15;
+        const label = n.label;
+        const sub = n.sub ? `<text x="${n.x}" y="${subY}" font-size="9.5" fill="#5b6965" text-anchor="middle">${n.sub}</text>` : '';
+        return `<g>
+          <circle cx="${n.x}" cy="${n.y}" r="11" fill="${fill}" stroke="#fff" stroke-width="2"/>
+          <text x="${n.x}" y="${n.y + 4}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${i + 1}</text>
+          <text x="${n.x}" y="${textY}" font-size="11" font-weight="700" fill="#1e2d29" text-anchor="middle">${label}</text>
+          ${sub}
+        </g>`;
+      }).join('');
+      return `<div class="map-card">
+        <div class="map-head"><b>🗺 当日大致走向 · ${m.title}</b><span>${m.hint} · N ↑</span></div>
+        <svg class="map-svg" viewBox="0 0 680 210" role="img" aria-label="${m.title}">${m.bg}${edgesSvg}${nodesSvg}<text x="656" y="22" font-size="11" font-weight="700" fill="#355b50" text-anchor="middle">N ↑</text></svg>
+        <div class="map-caption">${m.caption}</div>
+      </div>`;
+    }
+
     function renderCustomDay(dayNum) {
       const idx = plan.days.findIndex(d => d.dayNum === String(dayNum));
       const d = plan.days[idx >= 0 ? idx : 0];
@@ -1755,6 +2059,7 @@
               <tbody>${d.brief.map(r => `<tr><td class="nowrap"><b>${r[0]}</b></td><td class="nowrap"><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody>
             </table>
           </div>
+          ${renderDayMap(d.dayNum)}
         </div>
         <details class="day-details" id="custom-day-${d.dayNum}">
           <summary class="day-summary">
@@ -1809,6 +2114,15 @@
       const activeBtn = document.querySelector('#customDayBar .custom-day-btn.active');
       if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       try { history.replaceState(null, '', '#custom-' + row.dataset.jumpDay) } catch (err) { }
+    });
+    document.querySelector('#overviewMapWrap').addEventListener('click', e => {
+      const node = e.target.closest('[data-jump-day]');
+      if (!node) return;
+      renderCustomDay(node.dataset.jumpDay);
+      activateTab('custom', document.querySelector('#custom'));
+      const activeBtn = document.querySelector('#customDayBar .custom-day-btn.active');
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      try { history.replaceState(null, '', '#custom-' + node.dataset.jumpDay) } catch (err) { }
     });
 
     // PDF 下拉菜单与移动端兼容分块导出
